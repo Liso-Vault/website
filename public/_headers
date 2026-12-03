@@ -22,6 +22,10 @@
   Content-Type: application/xml; charset=utf-8
   Cache-Control: public, max-age=3600
 
+/rss.xml
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
 /b4ebbd96b104d3b898168d8307005596.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
@@ -94,6 +98,14 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
 
+/blog.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/blog/*.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
@@ -156,6 +168,21 @@
 
 /guides/cloudflare-workers-password-manager
   Link: </llms.txt>; rel="describedby"; type="text/markdown", </guides/cloudflare-workers-password-manager.md>; rel="alternate"; type="text/markdown"
+
+/blog
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </blog.md>; rel="alternate"; type="text/markdown", </rss.xml>; rel="alternate"; type="application/rss+xml"
+
+/blog/best-open-source-password-managers-2026
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </blog/best-open-source-password-managers-2026.md>; rel="alternate"; type="text/markdown"
+
+/blog/why-password-managers-should-not-require-email
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </blog/why-password-managers-should-not-require-email.md>; rel="alternate"; type="text/markdown"
+
+/blog/stop-putting-api-keys-in-env-files-for-ai-agents
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </blog/stop-putting-api-keys-in-env-files-for-ai-agents.md>; rel="alternate"; type="text/markdown"
+
+/blog/inside-liso-2-architecture-libsodium-cloudflare-mcp
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </blog/inside-liso-2-architecture-libsodium-cloudflare-mcp.md>; rel="alternate"; type="text/markdown"
 
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains

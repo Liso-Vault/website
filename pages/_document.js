@@ -11,6 +11,7 @@ export default class MyDocument extends Document {
           <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
           <link rel="manifest" href="/manifest.json" />
           <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+          <link rel="alternate" type="application/rss+xml" title="Liso Blog RSS" href="/rss.xml" />
           <link rel="describedby" type="text/markdown" title="llms.txt" href="/llms.txt" />
           <link rel="ai-catalog" type="application/json" href="/.well-known/ai-catalog.json" />
         </Head>

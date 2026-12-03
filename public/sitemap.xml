@@ -95,4 +95,29 @@
     <lastmod>2026-12-03</lastmod>
     <priority>0.85</priority>
   </url>
+  <url>
+    <loc>https://lisovault.com/blog</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lisovault.com/blog/best-open-source-password-managers-2026</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lisovault.com/blog/why-password-managers-should-not-require-email</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lisovault.com/blog/stop-putting-api-keys-in-env-files-for-ai-agents</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lisovault.com/blog/inside-liso-2-architecture-libsodium-cloudflare-mcp</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>

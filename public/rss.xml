@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Liso Blog — Zero-Knowledge Security, Self-Hosting &amp; MCP</title>
+    <link>https://lisovault.com/blog</link>
+    <description>Engineering deep dives, open-source password manager comparisons, zero-email cryptography, Cloudflare self-hosting, and AI agent MCP security from Stackwares.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://lisovault.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Best Open-Source Password Managers in 2026 (Honest Guide)</title>
+      <link>https://lisovault.com/blog/best-open-source-password-managers-2026</link>
+      <guid isPermaLink="true">https://lisovault.com/blog/best-open-source-password-managers-2026</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Comparisons</category>
+      <description>The best open-source password manager in 2026 depends on your threat model and workflow: choose Liso 2 for zero-email accounts, an integrated encrypted file vault, $0 Cloudflare Workers self-hosting, and approval-gated MCP for AI agents; Bitwarden for multi-year external audit history and $10/yr cloud TOTP; Vaultwarden for LAN-only Docker homelabs; KeePassXC for classic offline .kdbx files; and Proton Pass if you already live inside Proton Unlimited.</description>
+    </item>
+    <item>
+      <title>Why Your Password Manager Shouldn&apos;t Require an Email</title>
+      <link>https://lisovault.com/blog/why-password-managers-should-not-require-email</link>
+      <guid isPermaLink="true">https://lisovault.com/blog/why-password-managers-should-not-require-email</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Security &amp; Privacy</category>
+      <description>Tying your password vault to an email address creates a circular dependency (your email password lives inside the vault), exposes a high-value phishing target, and leaks a permanent personal identifier into server databases and breach lists. Liso 2 eliminates email addresses entirely using random UUIDv7 account IDs, a random 256-bit Account Master Key (AMK), and a rotatable 12-word BIP-39 recovery phrase.</description>
+    </item>
+    <item>
+      <title>Stop Putting API Keys in .env Files for AI Coding Agents</title>
+      <link>https://lisovault.com/blog/stop-putting-api-keys-in-env-files-for-ai-agents</link>
+      <guid isPermaLink="true">https://lisovault.com/blog/stop-putting-api-keys-in-env-files-for-ai-agents</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Developer &amp; AI Security</category>
+      <description>AI coding tools like Claude Code, Cursor, VS Code Copilot, Windsurf, and Codex routinely read workspace files, run terminal commands, and send context to remote LLMs. Leaving plaintext API keys in .env files turns a single prompt injection or accidental tool call into a credential leak. Liso&apos;s Apache-2.0 liso mcp server fixes this with scoped la1 agent tokens, human biometric/OS approvals, run_with_secrets output redaction, and cryptographic hard blocks on master keys.</description>
+    </item>
+    <item>
+      <title>Inside Liso 2: Libsodium, Cloudflare Edge Sync &amp; MCP</title>
+      <link>https://lisovault.com/blog/inside-liso-2-architecture-libsodium-cloudflare-mcp</link>
+      <guid isPermaLink="true">https://lisovault.com/blog/inside-liso-2-architecture-libsodium-cloudflare-mcp</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Engineering</category>
+      <description>Liso 2 is a complete cryptographic and architectural rewrite designed around three engineering invariants: one C libsodium core verified identically across Dart and TypeScript test vectors, a serverless zero-knowledge sync protocol built on Cloudflare SQLite Durable Objects that self-hosts on the free tier, and native developer tooling (CLI, declarative data-only Packs, and a 36-tool approval-gated MCP server).</description>
+    </item>
+  </channel>
+</rss>

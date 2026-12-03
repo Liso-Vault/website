@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { label: "Self-Host", href: "/self-host" },
   { label: "Compare", href: "/compare" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Support", href: "/support" },
+  { label: "Blog", href: "/blog" },
 ];
 
 function SunIcon() {
@@ -253,6 +253,7 @@ export default function Layout({ children, githubStats }) {
             <div className="lg:col-span-2">
               <p className="text-sm font-semibold text-[#141414] dark:text-white">Guides &amp; Trust</p>
               <ul className="mt-3 space-y-2.5 text-sm text-[#4B5751] dark:text-[#9FA8A3]">
+                <li><Link href="/blog" className="hover:text-[#00A465] dark:hover:text-[#02F297]">Blog</Link></li>
                 <li><Link href="/cryptography" className="hover:text-[#00A465] dark:hover:text-[#02F297]">Cryptography (v2)</Link></li>
                 <li><Link href="/compare" className="hover:text-[#00A465] dark:hover:text-[#02F297]">Compare Managers</Link></li>
                 <li><Link href="/migrate" className="hover:text-[#00A465] dark:hover:text-[#02F297]">Migration Guide</Link></li>

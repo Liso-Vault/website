@@ -37,6 +37,7 @@ import {
   SUPPORT_FAQS,
 } from "../lib/seoData.mjs";
 import { DEV_GUIDES, VS_COMPARISONS } from "../lib/clusterContent.mjs";
+import { BLOG_POSTS } from "../lib/blogPosts.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -452,6 +453,69 @@ ${formatFaqMd(g.faqs)}
   return md;
 });
 
+// 4d. Blog index & post Markdown mirrors (/blog.md, /blog/*.md) + RSS feed (/rss.xml)
+const blogIndexMd = `# Liso Engineering & Privacy Blog
+
+> Last updated: ${LAST_UPDATED} | Canonical URL: ${SITE_META.url}/blog | RSS: ${SITE_META.url}/rss.xml
+
+${BLOG_POSTS.map(
+  (post) =>
+    `- [${post.title}](${SITE_META.url}${post.path}) (${post.datePublished}, ${post.category}) — ${post.description}`
+).join("\n")}
+`;
+writeOut("blog.md", blogIndexMd);
+
+const blogMdDocs = BLOG_POSTS.map((post) => {
+  const tableMd = post.quickTable
+    ? `\n## Quick Comparison Table (2026)\n\n| ${post.quickTable.headers.join(" | ")} |\n| ${post.quickTable.headers.map(() => "---").join(" | ")} |\n${post.quickTable.rows.map((r) => `| ${r.join(" | ")} |`).join("\n")}\n`
+    : "";
+  const md = `# ${post.title}
+
+> Published: ${post.datePublished} | Updated: ${post.dateModified} | Author: ${post.author} | Canonical URL: ${SITE_META.url}${post.path}
+
+${post.summary}
+${tableMd}
+${post.sections.map((s) => `## ${s.heading}\n\n${s.paragraphs.join("\n\n")}`).join("\n\n")}
+
+## Article FAQ
+
+${formatFaqMd(post.faqs)}
+`;
+  writeOut(post.mdPath.replace(/^\//, ""), md);
+  return md;
+});
+
+const xmlEscape = (str) =>
+  String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+
+const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Liso Blog — Zero-Knowledge Security, Self-Hosting &amp; MCP</title>
+    <link>${SITE_META.url}/blog</link>
+    <description>Engineering deep dives, open-source password manager comparisons, zero-email cryptography, Cloudflare self-hosting, and AI agent MCP security from Stackwares.</description>
+    <language>en-us</language>
+    <lastBuildDate>${new Date(`${LAST_UPDATED}T00:00:00Z`).toUTCString()}</lastBuildDate>
+    <atom:link href="${SITE_META.url}/rss.xml" rel="self" type="application/rss+xml" />
+${BLOG_POSTS.map(
+  (post) => `    <item>
+      <title>${xmlEscape(post.title)}</title>
+      <link>${SITE_META.url}${post.path}</link>
+      <guid isPermaLink="true">${SITE_META.url}${post.path}</guid>
+      <pubDate>${new Date(`${post.datePublished}T00:00:00Z`).toUTCString()}</pubDate>
+      <category>${xmlEscape(post.category)}</category>
+      <description>${xmlEscape(post.summary)}</description>
+    </item>`
+).join("\n")}
+  </channel>
+</rss>`;
+writeOut("rss.xml", rssXml);
+
 // ---------------------------------------------------------------------------
 // 5. llms.txt (llmstxt.org compliant, concise 60-120 lines)
 // ---------------------------------------------------------------------------
@@ -554,6 +618,10 @@ ${vsMdDocs.join("\n\n---\n\n")}
 ---
 
 ${guideMdDocs.join("\n\n---\n\n")}
+
+---
+
+${blogMdDocs.join("\n\n---\n\n")}
 
 ---
 
