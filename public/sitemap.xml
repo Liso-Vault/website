@@ -120,4 +120,24 @@
     <lastmod>2026-12-03</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://lisovault.com/tools</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lisovault.com/tools/password-generator</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lisovault.com/tools/password-strength-checker</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lisovault.com/tools/2fa-qr-viewer</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>

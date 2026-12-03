@@ -250,6 +250,34 @@
       "markdown_url": "https://lisovault.com/blog/inside-liso-2-architecture-libsodium-cloudflare-mcp.md",
       "description": "How we built Liso 2: XChaCha20-Poly1305 & Argon2id cross-platform vectors, Cloudflare Durable Objects sync, 64 KiB chunked files, and 36-tool liso mcp.",
       "updated_at": "2026-12-03"
+    },
+    {
+      "title": "Free Tools",
+      "url": "https://lisovault.com/tools",
+      "markdown_url": "https://lisovault.com/",
+      "description": "Hub of 100% browser-side, zero-network security utilities from Liso: cryptographic password/passphrase generator, entropy strength checker, and local TOTP code tester.",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "title": "Password Generator",
+      "url": "https://lisovault.com/tools/password-generator",
+      "markdown_url": "https://lisovault.com/",
+      "description": "Client-side cryptographic password and Diceware passphrase generator using window.crypto.getRandomValues() with zero network requests.",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "title": "Strength Checker",
+      "url": "https://lisovault.com/tools/password-strength-checker",
+      "markdown_url": "https://lisovault.com/",
+      "description": "Client-side password entropy calculator and crack-time estimator comparing fast GPU hashing against memory-hard Argon2id.",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "title": "2FA TOTP Tester",
+      "url": "https://lisovault.com/tools/2fa-qr-viewer",
+      "markdown_url": "https://lisovault.com/",
+      "description": "Local browser-only RFC 6238 TOTP code generator and otpauth:// URI parser using Web Crypto HMAC-SHA1/SHA256/SHA512.",
+      "updated_at": "2026-12-03"
     }
   ]
 }

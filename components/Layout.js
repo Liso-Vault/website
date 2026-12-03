@@ -246,6 +246,7 @@ export default function Layout({ children, githubStats }) {
                 <li><Link href="/pricing" className="hover:text-[#00A465] dark:hover:text-[#02F297]">Pricing &amp; Plans</Link></li>
                 <li><Link href="/cli-mcp" className="hover:text-[#00A465] dark:hover:text-[#02F297]">CLI &amp; MCP Server</Link></li>
                 <li><Link href="/self-host" className="hover:text-[#00A465] dark:hover:text-[#02F297]">Self-Hosting</Link></li>
+                <li><Link href="/tools" className="hover:text-[#00A465] dark:hover:text-[#02F297]">Free Tools</Link></li>
                 <li><Link href="/#downloads" className="hover:text-[#00A465] dark:hover:text-[#02F297]">Downloads</Link></li>
               </ul>
             </div>
