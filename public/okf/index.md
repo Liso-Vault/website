@@ -4,7 +4,7 @@ title: "Liso Open Knowledge Format (OKF) Bundle"
 description: "Cross-linked Markdown concept index for Liso 2 (lisovault.com): zero-knowledge password manager, encrypted file vault, CLI/MCP server, Cloudflare self-hosting, cryptography, and pricing."
 resource: https://lisovault.com/
 tags: [liso, okf, password-manager, zero-knowledge, mcp, self-hosted]
-timestamp: 2026-12-03T00:00:00Z
+timestamp: 2026-12-04T00:00:00Z
 ---
 
 # Liso Open Knowledge Format (OKF v0.1) Index

@@ -4,12 +4,12 @@ title: "Liso CLI & MCP Server — Scoped Secrets for AI Agents"
 description: "Technical documentation for the liso native CLI and 36-tool MCP server: one-command setup for 6 AI coding clients, scoped agent tokens, 4 approval modes, and cryptographic hard blocks."
 resource: https://lisovault.com/cli-mcp
 tags: [cli, mcp, ai-agents, claude-code, cursor, codex, secrets-management]
-timestamp: 2026-12-03T00:00:00Z
+timestamp: 2026-12-04T00:00:00Z
 ---
 
 # Liso CLI & MCP Server — Scoped, Approval-Gated Secrets for AI Agents
 
-> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/cli-mcp | License: Apache-2.0
+> Last updated: 2026-12-04 | Canonical URL: https://lisovault.com/cli-mcp | License: Apache-2.0
 
 `liso mcp` is a Model Context Protocol server built into the open-source `liso` CLI (`dart/cli`). It gives AI coding assistants (Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, OpenAI Codex) scoped, human-approved access to your end-to-end encrypted Liso vault across **36 MCP tools**, over stdio or Streamable HTTP on `127.0.0.1`.
 

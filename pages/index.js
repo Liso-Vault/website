@@ -65,9 +65,9 @@ const CRYPTO_TABLE = [
   { layer: "Records & key wraps", primitive: "XChaCha20-Poly1305-IETF (24-byte random nonce, bound AAD)" },
   { layer: "Encrypted files", primitive: "Chunked 64 KiB streaming AEAD, per-file random 256-bit DEK" },
   { layer: "Master password KDF", primitive: "Argon2id v1.3 via libsodium (64 MiB memory, 3 passes default)" },
-  { layer: "Recovery phrase", primitive: "Standard BIP-39 (12 words default / 24 optional) + HKDF-SHA256" },
-  { layer: "Device auth & sharing", primitive: "Ed25519 device & identity keys, X25519 sealed boxes + Safety Numbers" },
-  { layer: "Implementations", primitive: "Shared libsodium C library across Dart (liso_crypto) and TypeScript (@liso/crypto-ts)" },
+  { layer: "Recovery phrase", primitive: "Standard BIP-39 (24 words default / 12 accepted) + HKDF-SHA256" },
+  { layer: "Post-quantum sharing & auth", primitive: "X-Wing (X25519 + ML-KEM-768) SealPQ, hybrid Ed25519 + ML-DSA-65, Safety Numbers v2" },
+  { layer: "Implementations", primitive: "Shared libsodium C library + ML-DSA-65 across Dart (liso_crypto) and TypeScript (@liso/crypto-ts)" },
 ];
 
 const SYNC_ROWS = [
@@ -249,11 +249,11 @@ export default function HomePage({ githubStats }) {
             <dl className="mt-10 pt-6 border-t border-black/10 dark:border-white/10 grid grid-cols-3 gap-4 max-w-lg text-xs sm:text-sm">
               <div>
                 <dt className="text-[#6B7670] dark:text-[#7D8782]">Cryptography</dt>
-                <dd className="mt-1 font-medium text-[#141414] dark:text-white">XChaCha20 &amp; Argon2id</dd>
+                <dd className="mt-1 font-medium text-[#141414] dark:text-white">Post-quantum &amp; libsodium</dd>
               </div>
               <div>
                 <dt className="text-[#6B7670] dark:text-[#7D8782]">Account model</dt>
-                <dd className="mt-1 font-medium text-[#141414] dark:text-white">12-word phrase, no email</dd>
+                <dd className="mt-1 font-medium text-[#141414] dark:text-white">24-word phrase, no email</dd>
               </div>
               <div>
                 <dt className="text-[#6B7670] dark:text-[#7D8782]">App telemetry</dt>
@@ -283,7 +283,7 @@ export default function HomePage({ githubStats }) {
                 Most password managers tie your vault to an email address and can verify your password on their servers. Liso doesn&apos;t ask for an email, a username, or a phone number.
               </p>
               <p className="mt-4 text-sm sm:text-base text-[#4B5751] dark:text-[#A5B1AA] leading-relaxed">
-                When you create a vault, your device generates a random 256-bit Account Master Key wrapped by your master password and a 12-word recovery phrase. Everything—item titles, passwords, notes, 2FA secrets, and files—is encrypted locally before a single byte is synced. Even if a server were compromised, there is nothing readable to steal.
+                When you create a vault, your device generates a random 256-bit Account Master Key wrapped by your master password and a 24-word recovery phrase. Everything—item titles, passwords, notes, 2FA secrets, and files—is encrypted locally before a single byte is synced. Even if a server were compromised, there is nothing readable to steal.
               </p>
               <p className="mt-4 text-sm text-[#6B7670] dark:text-[#8E9993]">
                 The trade-off is honest: Liso cannot reset your master password or recover a lost phrase. Print or save your Emergency Kit PDF during setup.
@@ -296,7 +296,7 @@ export default function HomePage({ githubStats }) {
                   Stays on your devices
                 </h3>
                 <ul className="mt-4 space-y-2.5 text-sm text-[#3E4843] dark:text-[#B5C0BA]">
-                  <li>12-word BIP-39 recovery phrase</li>
+                  <li>24-word BIP-39 recovery phrase</li>
                   <li>Master password &amp; device-local PIN</li>
                   <li>Hardware-bound biometric keys</li>
                   <li>Plaintext passwords, notes, item titles &amp; 2FA secrets</li>

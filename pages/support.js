@@ -39,12 +39,12 @@ const QUICK_SOLUTIONS = [
   {
     problem: "Forgot master password",
     solution:
-      "On a synced vault, tap 'Forgot Password?' on the unlock screen, enter your 12-word (or 24-word) BIP-39 recovery phrase, and set a new master password. Your existing items and files decrypt seamlessly because the phrase re-wraps your random Account Master Key.",
+      "On a synced vault, tap 'Forgot Password?' on the unlock screen, enter your 24-word (or 12-word) BIP-39 recovery phrase, and set a new master password. Your existing items and files decrypt seamlessly because the phrase re-wraps your random Account Master Key.",
   },
   {
     problem: "Lost recovery phrase while still signed in",
     solution:
-      "Open Settings → Security → Rotate Recovery Phrase on any unlocked device. Liso generates a brand-new 12-word phrase and re-wraps your Account Master Key without changing your Liso ID, shared vaults, or Safety Numbers.",
+      "Open Settings → Security → Rotate Recovery Phrase on any unlocked device. Liso generates a brand-new 24-word phrase and re-wraps your Account Master Key without changing your Liso ID, shared vaults, or Safety Numbers.",
   },
   {
     problem: "AI agent denied or disconnected in liso mcp",

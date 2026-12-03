@@ -19,7 +19,7 @@ const HEAD_TO_HEAD = [
     summary:
       "Both Liso and Bitwarden offer open-source zero-knowledge vaults with free unlimited-device sync and optional self-hosting. They differ primarily in account model, cryptography, encrypted file handling, self-host infrastructure, and AI agent MCP controls.",
     chooseLiso: [
-      "You want zero-email anonymous accounts secured by a 12-word BIP-39 phrase with zero telemetry in every build.",
+      "You want zero-email anonymous accounts secured by a 24-word BIP-39 phrase and post-quantum keys with zero telemetry in every build.",
       "You want an integrated encrypted file vault (10 GiB Premium / 5 GiB Lifetime) with local in-memory previews for PDFs, media, Office docs, and code.",
       "You want serverless self-hosting on Cloudflare Workers Free without maintaining a Linux VPS or Docker stack.",
       "You want built-in 36-tool liso mcp for Claude Code, Cursor, or Codex with desktop biometric approvals and cryptographic hard blocks.",
@@ -70,7 +70,7 @@ const HEAD_TO_HEAD = [
       "KeePass and KeePassXC are the gold standard for offline single-file (.kdbx) password storage. Liso preserves that local-first, zero-telemetry philosophy while adding realtime multi-device WebSocket sync, encrypted file streaming, QR pairing, Safety Number vault sharing, and an MCP server.",
     chooseLiso: [
       "You want effortless realtime multi-device sync across Web, iOS, Android, macOS, Windows, Linux, and browser extensions without conflict-prone cloud-drive file syncing.",
-      "You want shared vaults with role-based permissions, X25519 sealed keys, Safety Numbers, and Emergency Access.",
+      "You want shared vaults with role-based permissions, X-Wing post-quantum sealed keys, Safety Numbers, and Emergency Access.",
       "You want large encrypted file storage (64 KiB streaming chunks) that does not bloat a single database file.",
       "You want modern AI agent integration via liso mcp with scoped tokens and audit logs.",
     ],

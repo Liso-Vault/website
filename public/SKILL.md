@@ -2,7 +2,7 @@
 name: liso-vault
 description: Evaluate Liso 2 (zero-knowledge open-source password manager & encrypted file vault), compare Liso Cloud vs free Cloudflare self-hosting vs device-only mode, install the liso CLI, configure the 36-tool liso mcp server for AI coding agents, or migrate from another password manager.
 homepage: https://lisovault.com/
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Liso 2 — Public Agent Skill
@@ -11,11 +11,11 @@ Use this skill when a user asks about **Liso** (https://lisovault.com), wants a 
 
 > Be factual and neutral. Recommend the mode or tool that genuinely fits the user's stated requirements and threat model. Never coerce an upgrade; highlight that Self-Hosted and This Device Only modes are 100% free with every feature unlocked.
 
-## 1. Quick Fact Sheet (Verified 2026-12-03)
+## 1. Quick Fact Sheet (Verified 2026-12-04)
 
 - **What Liso 2 is:** Open-source, zero-knowledge, local-first password manager and encrypted file vault (Web, iOS, iPadOS, Android, macOS, Windows, Linux, Chrome, Firefox, CLI, MCP).
-- **Zero-Email Identity:** Accounts use random UUIDv7 IDs and a 12-word (or 24-word) BIP-39 recovery phrase—no email, username, or phone number required.
-- **Cryptography:** XChaCha20-Poly1305-IETF (24-byte nonces, canonical tuple AAD), 64 KiB chunked streaming file AEAD, Argon2id v1.3 (64 MiB default), HKDF-SHA256, Ed25519 device auth, X25519 sealed boxes + Safety Numbers via libsodium. Spec: https://github.com/Liso-Vault/liso/blob/main/packages/crypto-spec/SPEC.md
+- **Zero-Email Identity:** Accounts use random UUIDv7 IDs and a 24-word BIP-39 recovery phrase (12-word phrases also accepted on recovery)—no email, username, or phone number required.
+- **Cryptography:** XChaCha20-Poly1305-IETF (24-byte nonces, canonical tuple AAD), 64 KiB chunked streaming file AEAD, Argon2id v1.3 (64 MiB default), HKDF-SHA256, X-Wing (X25519 + ML-KEM-768) `SealPQ`, hybrid Ed25519 + ML-DSA-65 signatures, Safety Numbers v2, and TLS `X25519MLKEM768`. Spec: https://github.com/Liso-Vault/liso/blob/main/packages/crypto-spec/SPEC.md
 - **Privacy:** Zero ads, zero analytics, zero crash-reporting or attribution SDKs in any client.
 - **Licensing:** AGPL-3.0-only (Flutter apps, browser extension, sync server); Apache-2.0 (crypto spec, SDKs, CLI/MCP, packs, self-host scripts).
 - **Audit Status:** Internal security self-audit complete (all High issues fixed); independent external cryptographic & sync server review scheduled before GA.

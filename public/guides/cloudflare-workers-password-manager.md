@@ -1,6 +1,6 @@
 # How to Self-Host a Zero-Knowledge Password Manager on Cloudflare Workers Free
 
-> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/guides/cloudflare-workers-password-manager
+> Last updated: 2026-12-04 | Canonical URL: https://lisovault.com/guides/cloudflare-workers-password-manager
 
 Most self-hosted password managers require an always-on Linux VPS, Docker Compose, reverse proxy, TLS certificate automation, and database backups. Liso's official AGPL-3.0 sync server (server/sync) runs natively on Cloudflare Workers Free using per-account and per-vault SQLite Durable Objects, D1 lookup indexes, and optional R2 storage (10 GB/mo free, $0 egress)—with zero paywalls, zero license keys, and every Liso 2 feature unlocked free.
 

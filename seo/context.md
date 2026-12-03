@@ -11,9 +11,9 @@ Product: Liso 2 — open-source, zero-knowledge password manager and encrypted f
 - GA4 Account: Stackwares (`184101390`)
 - GA4 Property: Liso (`301679537`)
 - GA4 Web Stream: Liso Website (`13828805389`, Measurement ID `G-BGFBXHM31H`)
-- Google Search Console: `sc-domain:lisovault.com` (verified via Cloudflare DNS TXT `a92d34f2f830002b45f6f4242fa8e25f`; linked to GA4 stream `13828805389`; `sitemap.xml` submitted — 11 URLs discovered)
+- Google Search Console: `sc-domain:lisovault.com` (verified via Cloudflare DNS TXT `a92d34f2f830002b45f6f4242fa8e25f`; linked to GA4 stream `13828805389`; `sitemap.xml` submitted — 28 URLs)
 - Bing Webmaster Tools: `https://lisovault.com/` (verified via Cloudflare DNS CNAME `dfe7f1dadb8cfcadac9fbadebaf841a4` → `verify.bing.com`; `sitemap.xml` submitted)
-- IndexNow: Auto-ping on every deploy (`scripts/indexnow.mjs` → `https://api.indexnow.org/indexnow`, key `b4ebbd96b104d3b898168d8307005596`, HTTP 200 for all 11 URLs) covering Bing, ChatGPT Search, and Microsoft Copilot.
+- IndexNow: Auto-ping on every deploy (`scripts/indexnow.mjs` → `https://api.indexnow.org/indexnow`, key `b4ebbd96b104d3b898168d8307005596`, verified HTTP 200) covering Bing, ChatGPT Search, and Microsoft Copilot.
 - Key Events tracked on `lisovault.com`:
   - `store_click` (Web App `app.lisovault.com`, App Store, Mac App Store, Google Play, GitHub)
   - `cta_click` (shared Stackwares marketing funnel event)
@@ -25,7 +25,7 @@ Product: Liso 2 — open-source, zero-knowledge password manager and encrypted f
 
 - Publisher: Stackwares (`hello@lisovault.com`, `security@lisovault.com`, `privacy@lisovault.com`)
 - Licensing: AGPL-3.0-only (Flutter apps, Chrome/Firefox MV3 extension, `server/sync` Cloudflare Worker); Apache-2.0 (`packages/crypto-spec`, SDKs, `liso` CLI + MCP server, `packs/`, `selfhost/`)
-- Cryptography: XChaCha20-Poly1305-IETF (24-byte nonces, canonical AAD), Argon2id v1.3 (64 MiB default, t=3, p=1), BIP-39 12-word (24-word optional) recovery phrase + HKDF-SHA256, Ed25519 identity/device keys, X25519 sealed boxes + Safety Numbers, 64 KiB chunked streaming file AEAD. Same libsodium C library across Dart and TypeScript with shared test vectors.
+- Cryptography: XChaCha20-Poly1305-IETF (24-byte nonces, canonical AAD), Argon2id v1.3 (64 MiB default, t=3, p=1), BIP-39 24-word (12-word also accepted on recovery) recovery phrase + HKDF-SHA256, hybrid Ed25519 + ML-DSA-65 (FIPS 204) identity/device keys, X-Wing (X25519 + ML-KEM-768, FIPS 203) `SealPQ` + Safety Numbers v2, 64 KiB chunked streaming file AEAD, and TLS `X25519MLKEM768`. Same libsodium C library across Dart and TypeScript with shared test vectors and NIST ACVP ML-DSA-65 vectors.
 - Pricing (`cloud/quotas/src/plans.ts`):
   - Free: $0 forever — unlimited items & devices, 2 owned vaults (1 other member/vault), CLI/MCP, extension, passkey/PIN/biometric unlock, 14-day individual Premium trial (no card).
   - Premium: $19.99/yr ($1.67/mo) or $2.99/mo — built-in 2FA codes, Password Health & HIBP breach alerts, Emergency Access (up to 5 contacts, 1–30 day wait, view-only), 10 GiB encrypted files (2 GiB/file), 100 vaults, unlimited sharing, priority support.
@@ -37,7 +37,7 @@ Product: Liso 2 — open-source, zero-knowledge password manager and encrypted f
 ## Machine-Readable & AI Surfaces
 
 - `/robots.txt` (includes `Content-Signal: search=yes, ai-retrieval=yes, ai-train=yes`)
-- `/sitemap.xml` (11 canonical URLs)
+- `/sitemap.xml` (28 canonical URLs)
 - `/llms.txt` & `/llms-full.txt`
 - `/pricing.md` & `/SKILL.md`
 - `/.well-known/ai-catalog.json` & `/.well-known/security.txt`

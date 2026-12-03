@@ -2,47 +2,47 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lisovault.com/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://lisovault.com/pricing</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://lisovault.com/cli-mcp</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://lisovault.com/self-host</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://lisovault.com/cryptography</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://lisovault.com/compare</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://lisovault.com/migrate</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://lisovault.com/support</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lisovault.com/security</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -57,47 +57,47 @@
   </url>
   <url>
     <loc>https://lisovault.com/vs/bitwarden</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://lisovault.com/vs/vaultwarden</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://lisovault.com/vs/1password</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://lisovault.com/vs/keepassxc</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://lisovault.com/vs/proton-pass</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://lisovault.com/guides/claude-code-mcp-secrets</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://lisovault.com/guides/cursor-mcp-secrets</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://lisovault.com/guides/cloudflare-workers-password-manager</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://lisovault.com/blog</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
@@ -107,7 +107,7 @@
   </url>
   <url>
     <loc>https://lisovault.com/blog/why-password-managers-should-not-require-email</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -122,22 +122,22 @@
   </url>
   <url>
     <loc>https://lisovault.com/tools</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://lisovault.com/tools/password-generator</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://lisovault.com/tools/password-strength-checker</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lisovault.com/tools/2fa-qr-viewer</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>

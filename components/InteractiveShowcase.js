@@ -579,7 +579,7 @@ function SafetyNumbersScene() {
           Shared Vault: Family &amp; Ops
         </h3>
         <p className="mt-1 text-xs text-[#6B7670] dark:text-[#8E9993]">
-          Keys are sealed with X25519 directly to each member&apos;s identity key.
+          Keys are sealed with X-Wing post-quantum KEM directly to each member&apos;s public key.
         </p>
 
         <div className="mt-5 space-y-2.5">

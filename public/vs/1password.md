@@ -1,6 +1,6 @@
 # Liso 2 vs 1Password
 
-> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/vs/1password
+> Last updated: 2026-12-04 | Canonical URL: https://lisovault.com/vs/1password
 
 1Password is a polished, proprietary password manager with a strong enterprise track record, SOC 2 Type II compliance, and mature SCIM/SSO tooling. Liso 2 is a verifiable open-source alternative (AGPL-3.0 apps/sync, Apache-2.0 crypto spec/SDKs/CLI) with a free forever tier, a $99 Lifetime plan, free Cloudflare self-hosting, zero app telemetry, a 10 GiB encrypted file vault, and native approval-gated MCP access for AI coding agents.
 
@@ -12,7 +12,7 @@
 | Free forever tier | Yes — unlimited passwords & devices on Liso Cloud Free, plus free unrestricted Self-Hosted & Device-Only | No free tier (14-day trial only, then paid subscription required) |
 | Individual & Lifetime pricing | Free ($0) · Premium $19.99/yr ($2.99/mo) · Lifetime $99 once | Individual ~$35.88/yr ($2.99/mo billed annually) · No lifetime option |
 | Family pricing | Liso Families $39.99/yr for up to 6 private accounts (10 GiB files each) | Families ~$59.88/yr for up to 5 users (1 GB document storage each) |
-| Account identity & recovery | No email required; 12-word BIP-39 recovery phrase + printable Emergency Kit PDF | Email address + 34-character Secret Key + account password + Emergency Kit |
+| Account identity & recovery | No email required; 24-word BIP-39 recovery phrase + printable Emergency Kit PDF | Email address + 34-character Secret Key + account password + Emergency Kit |
 | Self-hosting & offline mode | Full Cloudflare Workers self-hosting OR completely offline This Device Only mode | 1Password Cloud only (no self-hosting or standalone offline vault mode in 1Password 8) |
 | Encrypted file storage | 10 GiB Premium / 5 GiB Lifetime (up to 2 GiB/file) with local RAM previews for PDFs, media, Office, code | 1 GB document storage on Individual/Families |
 | CLI & AI Agent MCP | Apache-2.0 liso CLI + built-in 36-tool liso mcp with scoped la1 tokens, biometric/OS approvals, output redaction | Official op CLI + Service Accounts + community MCP wrappers |
@@ -60,7 +60,7 @@ Recommended export format: **1Password .1pux export (recommended — preserves c
 
 ### Does Liso have an Emergency Kit like 1Password?
 
-Yes. When you create a Liso 2 vault, Liso generates a printable Emergency Kit PDF containing your 12-word BIP-39 recovery phrase and account details so you can store an offline backup safely.
+Yes. When you create a Liso 2 vault, Liso generates a printable Emergency Kit PDF containing your 24-word BIP-39 recovery phrase and account details so you can store an offline backup safely.
 
 ### How much cheaper is Liso Families than 1Password Families?
 
@@ -72,4 +72,4 @@ Yes. Liso 2 includes a declarative on-device 1Password importer supporting .1pux
 
 ### Does Liso support SSH agent forwarding like 1Password?
 
-Liso 2 focuses on logins, custom templates, 2FA, encrypted files, liso run secret injection, and 36-tool approval-gated MCP access for AI agents. If native OS SSH agent key signing is your primary workflow, 1Password remains ahead there today.
+Yes for POSIX systems (macOS and Linux): the open-source liso CLI includes `liso ssh-agent`, which serves Ed25519 SSH keys directly from your unlocked vault over a local SSH_AUTH_SOCK Unix socket without writing plaintext keys to ~/.ssh. 1Password also supports SSH agent integration natively on Windows and Git commit signing inside its desktop app.

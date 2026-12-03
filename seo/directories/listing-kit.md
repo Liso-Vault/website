@@ -35,7 +35,7 @@ Fill once, reuse accurately across directories without exceeding field character
 - **260-Char Product Hunt / Directory Description (254 chars):**
   `Liso 2 is an open-source, zero-knowledge password manager and encrypted file vault built on XChaCha20-Poly1305 & Argon2id. No email sign-in, zero app tracking, free Cloudflare Workers self-hosting, and a 36-tool approval-gated MCP server for AI agents.`
 - **500-Char Overview (494 chars):**
-  `Liso 2 is an open-source, zero-knowledge password manager and encrypted file vault built on libsodium (XChaCha20-Poly1305-IETF + Argon2id). Accounts require no email address or username—just a 12-word BIP-39 recovery phrase. Store logins, 2FA TOTP codes, and 64 KiB chunked encrypted files with local in-RAM previews. Sync via Liso Cloud (Free, $19.99/yr Premium, $99 Lifetime, $39.99/yr Families for 6), self-host free on Cloudflare Workers, or stay offline—plus a 36-tool MCP server for AI agents.`
+  `Liso 2 is an open-source, post-quantum zero-knowledge password manager and encrypted file vault (XChaCha20-Poly1305, Argon2id, X-Wing, ML-DSA-65). Accounts require no email address—just a 24-word BIP-39 recovery phrase. Store logins, 2FA codes, and 64 KiB chunked encrypted files with local previews. Sync via Liso Cloud (Free, $19.99/yr Premium, $99 Lifetime, $39.99/yr Families for 6), self-host free on Cloudflare Workers, or stay offline—plus a 36-tool MCP server for AI agents.`
 
 ## Pricing Summary (USD)
 - **Model:** Freemium + Open Source (Free Forever tier + Free Self-Hosted + Free Offline)
@@ -52,7 +52,7 @@ Fill once, reuse accurately across directories without exceeding field character
 - **Desktop Vault Screenshot (1600×1000 WebP):** `/Users/nemoryoliver/Desktop/Projects/WebVibe/liso-website/public/images/screenshots/desktop-vault.webp`
 - **Shared Vault & Safety Numbers Screenshot (1600×1000 WebP):** `/Users/nemoryoliver/Desktop/Projects/WebVibe/liso-website/public/images/screenshots/desktop-sharing.webp`
 - **Mobile Vault Screenshot (720×1564 WebP):** `/Users/nemoryoliver/Desktop/Projects/WebVibe/liso-website/public/images/screenshots/mobile-vault.webp`
-- **Chrome Extension Promo Captures:** `/Users/nemoryoliver/Desktop/Projects/FlutterVibe/liso-fluttter/metadata/extension/assets/01-autofill.png` through `04-security-selfhost.png`
+- **Chrome Extension Promo Captures:** `/Users/nemoryoliver/Desktop/Projects/FlutterVibe/liso-flutter/metadata/extension/assets/01-autofill.png` through `04-security-selfhost.png`
 - **Demo Video Captures (MP4):** `/Users/nemoryoliver/Desktop/Projects/Marketing/liso/captures/video/` (`sync-arrive.mp4`, `share-accept.mp4`, `pair-qr.mp4`, `vault-scroll.mp4`, `inline-fill.mp4`)
 
 ## Founder Story (2–3 Sentences)

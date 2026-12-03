@@ -4,12 +4,12 @@ title: "Liso Support — Recovery, Pairing, MCP & Billing Help"
 description: "Troubleshooting hub for recovery phrases, QR device pairing, self-hosted sync setup, Liso Cloud billing, MCP diagnostics, and official support email and GitHub channels."
 resource: https://lisovault.com/support
 tags: [support, troubleshooting, help, recovery, billing, diagnostics]
-timestamp: 2026-12-03T00:00:00Z
+timestamp: 2026-12-04T00:00:00Z
 ---
 
 # Liso Support, Troubleshooting & Contact Channels
 
-> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/support
+> Last updated: 2026-12-04 | Canonical URL: https://lisovault.com/support
 
 ## Official Contact Channels
 
@@ -21,7 +21,7 @@ timestamp: 2026-12-03T00:00:00Z
 
 ## Quick Fixes
 
-- **Forgot Master Password:** Tap *Forgot Password?* on a synced vault and restore with your 12-word (or 24-word) BIP-39 recovery phrase to set a new master password.
+- **Forgot Master Password:** Tap *Forgot Password?* on a synced vault and restore with your 24-word (or 12-word) BIP-39 recovery phrase to set a new master password.
 - **Lost Recovery Phrase (while unlocked):** Open **Settings → Security → Rotate Recovery Phrase** to issue a new phrase without changing your Liso ID or shared vaults.
 - **MCP Diagnostics:** Run `liso mcp doctor` to verify your session, agent token expiry, profile scope, and approver chain.
 - **Self-Hosted Registration Denied:** Default `REGISTRATION_MODE=owner` accepts only the initial setup code; admins mint additional invite codes via `POST /v1/registration-invites`.

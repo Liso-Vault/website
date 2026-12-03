@@ -159,7 +159,7 @@ const indexMd = `# Liso — Zero-Knowledge Password Manager & Encrypted File Vau
 
 > Last updated: ${LAST_UPDATED} | Canonical URL: ${SITE_META.url}/ | Web App: ${SITE_META.webAppUrl}/
 
-Liso 2 is an open-source, zero-knowledge, local-first password manager and encrypted file vault built on **XChaCha20-Poly1305-IETF** and **Argon2id (64 MiB)** via libsodium. It requires **no email address, username, or phone number**, contains **zero ads, analytics, or tracking SDKs**, includes a native **CLI and 36-tool MCP server (\`liso mcp\`)** for AI coding agents, and syncs through **Liso Cloud**, a **free self-hosted Cloudflare Worker**, or **offline on-device only**.
+Liso 2 is an open-source, zero-knowledge, local-first password manager and encrypted file vault built on **XChaCha20-Poly1305-IETF**, **Argon2id (64 MiB)**, **X-Wing (X25519 + ML-KEM-768)**, and **hybrid Ed25519 + ML-DSA-65**. It requires **no email address, username, or phone number**, contains **zero ads, analytics, or tracking SDKs**, includes a native **CLI, \`liso ssh-agent\`, and 36-tool MCP server (\`liso mcp\`)** for AI coding agents, and syncs through **Liso Cloud**, a **free self-hosted Cloudflare Worker**, or **offline on-device only**.
 
 ## Core Capabilities
 
@@ -273,7 +273,7 @@ const cryptographyMd = `# Liso Vault v2 Cryptography & Zero-Knowledge Security A
 
 > Last updated: ${LAST_UPDATED} | Canonical URL: ${SITE_META.url}/cryptography | Spec: ${SITE_META.specUrl}
 
-Liso Vault v2 (\`liso-crypto-v2\`, Apache-2.0) uses exclusively standard, published cryptographic primitives via **libsodium** across both Dart (\`liso_crypto\`) and TypeScript (\`@liso/crypto-ts\`), verified byte-for-byte against shared JSON test vectors.
+Liso Vault v2 (\`liso-crypto-v2\`, v2.2 post-quantum, Apache-2.0) uses exclusively standard, published cryptographic primitives via **libsodium 1.0.22** and NIST post-quantum standards (**ML-KEM-768** via X-Wing and **ML-DSA-65**) across both Dart (\`liso_crypto\`) and TypeScript (\`@liso/crypto-ts\`), verified byte-for-byte against shared JSON test vectors.
 
 ## Primitives & Parameters
 
@@ -284,7 +284,7 @@ ${CRYPTO_SPECS.map((c) => `| ${c.layer} | ${c.primitive} | ${c.details} |`).join
 ## Threat Model & Metadata Disclosure
 
 - **Never visible to the server:** master password, BIP-39 recovery phrase, PINs, biometric keys, AMK, vault keys, file DEKs, item titles, passwords, URLs, notes, tags, 2FA secrets, file names, file contents, local RAM previews, local MCP audit logs, or email addresses.
-- **Visible operational metadata:** random UUIDv7 account/vault/record IDs, public Liso ID, public Ed25519/X25519 keys, record types, ciphertext byte sizes, revision counts and timestamps, device names/platforms/last-seen/revocation, shared-vault membership graph, and transient pairing city/country hint (held max 2 minutes, never persisted).
+- **Visible operational metadata:** random UUIDv7 account/vault/record IDs, public Liso ID, public Ed25519/ML-DSA-65/X-Wing keys, record types, ciphertext byte sizes, revision counts and timestamps, device names/platforms/last-seen/revocation, shared-vault membership graph, and transient pairing city/country hint (held max 2 minutes, never persisted).
 - **Audit Status:** Internal security self-audit completed with all High issues fixed. An independent external cryptographic and protocol audit of \`packages/crypto-spec\` and \`server/sync\` is scheduled before general availability, and the report will be published publicly.
 
 ## Cryptography FAQ
@@ -362,7 +362,7 @@ const supportMd = `# Liso Support, Troubleshooting & Contact Channels
 
 ## Quick Fixes
 
-- **Forgot Master Password:** Tap *Forgot Password?* on a synced vault and restore with your 12-word (or 24-word) BIP-39 recovery phrase to set a new master password.
+- **Forgot Master Password:** Tap *Forgot Password?* on a synced vault and restore with your 24-word (or 12-word) BIP-39 recovery phrase to set a new master password.
 - **Lost Recovery Phrase (while unlocked):** Open **Settings → Security → Rotate Recovery Phrase** to issue a new phrase without changing your Liso ID or shared vaults.
 - **MCP Diagnostics:** Run \`liso mcp doctor\` to verify your session, agent token expiry, profile scope, and approver chain.
 - **Self-Hosted Registration Denied:** Default \`REGISTRATION_MODE=owner\` accepts only the initial setup code; admins mint additional invite codes via \`POST /v1/registration-invites\`.
@@ -648,8 +648,8 @@ Use this skill when a user asks about **Liso** (${SITE_META.url}), wants a zero-
 ## 1. Quick Fact Sheet (Verified ${LAST_UPDATED})
 
 - **What Liso 2 is:** Open-source, zero-knowledge, local-first password manager and encrypted file vault (Web, iOS, iPadOS, Android, macOS, Windows, Linux, Chrome, Firefox, CLI, MCP).
-- **Zero-Email Identity:** Accounts use random UUIDv7 IDs and a 12-word (or 24-word) BIP-39 recovery phrase—no email, username, or phone number required.
-- **Cryptography:** XChaCha20-Poly1305-IETF (24-byte nonces, canonical tuple AAD), 64 KiB chunked streaming file AEAD, Argon2id v1.3 (64 MiB default), HKDF-SHA256, Ed25519 device auth, X25519 sealed boxes + Safety Numbers via libsodium. Spec: ${SITE_META.specUrl}
+- **Zero-Email Identity:** Accounts use random UUIDv7 IDs and a 24-word BIP-39 recovery phrase (12-word phrases also accepted on recovery)—no email, username, or phone number required.
+- **Cryptography:** XChaCha20-Poly1305-IETF (24-byte nonces, canonical tuple AAD), 64 KiB chunked streaming file AEAD, Argon2id v1.3 (64 MiB default), HKDF-SHA256, X-Wing (X25519 + ML-KEM-768) \`SealPQ\`, hybrid Ed25519 + ML-DSA-65 signatures, Safety Numbers v2, and TLS \`X25519MLKEM768\`. Spec: ${SITE_META.specUrl}
 - **Privacy:** Zero ads, zero analytics, zero crash-reporting or attribution SDKs in any client.
 - **Licensing:** AGPL-3.0-only (Flutter apps, browser extension, sync server); Apache-2.0 (crypto spec, SDKs, CLI/MCP, packs, self-host scripts).
 - **Audit Status:** Internal security self-audit complete (all High issues fixed); independent external cryptographic & sync server review scheduled before GA.

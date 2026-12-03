@@ -1,6 +1,6 @@
 # How to Use Liso MCP in Cursor Without Plaintext .env Files
 
-> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/guides/cursor-mcp-secrets
+> Last updated: 2026-12-04 | Canonical URL: https://lisovault.com/guides/cursor-mcp-secrets
 
 AI IDEs like Cursor index workspace files and invoke terminal tools constantlyâ€”making plaintext .env files a high-risk target for accidental prompt inclusion or git commits. Liso's built-in Apache-2.0 liso mcp server connects directly to ~/.cursor/mcp.json in one command, confining Cursor to scoped vaults or folders, prompting you via biometric/OS dialog before sensitive reads, and injecting secrets into test or deploy commands with automatic output redaction.
 
@@ -8,7 +8,7 @@ AI IDEs like Cursor index workspace files and invoke terminal tools constantlyâ€
 
 ### Step 1: Install liso CLI and authenticate your machine
 
-Install the signed liso binary and link your device via QR code pairing or your 12-word recovery phrase.
+Install the signed liso binary and link your device via QR code pairing or your 24-word recovery phrase.
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/Liso-Vault/liso/main/dart/cli/install/install.sh

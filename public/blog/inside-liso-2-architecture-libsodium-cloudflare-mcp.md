@@ -18,7 +18,7 @@ That prevents a compromised server from truncating a file, swapping chunks acros
 
 ## 3. Serverless edge sync on Cloudflare Durable Objects + D1 + optional R2
 
-Instead of running a central Postgres cluster or asking self-hosters to patch a Linux VPS, `server/sync` (AGPL-3.0-only) shards state cleanly onto Cloudflare's edge: `AccountDO` holds wrapped key slots, Ed25519 device keys, 5-minute HMAC access tokens, and 1 hibernated WebSocket per device; `VaultDO` holds SQLite ciphertext records with 20-version / 90-day revisions and optimistic locking; `PairingDO` runs an ephemeral 120-second X25519 QR pairing channel; D1 stores only global lookup indexes; and R2 optionally streams encrypted file chunks.
+Instead of running a central Postgres cluster or asking self-hosters to patch a Linux VPS, `server/sync` (AGPL-3.0-only) shards state cleanly onto Cloudflare's edge: `AccountDO` holds wrapped key slots, hybrid Ed25519 + ML-DSA-65 device keys, 5-minute HMAC access tokens, and 1 hibernated WebSocket per device; `VaultDO` holds SQLite ciphertext records with 20-version / 90-day revisions and optimistic locking; `PairingDO` runs an ephemeral 120-second X-Wing post-quantum QR pairing channel; D1 stores only global lookup indexes; and R2 optionally streams encrypted file chunks.
 
 Because WebSocket hibernation incurs zero idle duration charges and personal/family traffic fits inside 100,000 requests/day, anyone can deploy the exact same open-source sync server on Cloudflare Workers Free with zero billing code and every Liso feature unlocked.
 

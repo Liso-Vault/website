@@ -1,6 +1,6 @@
 # Liso Self-Hosted vs Vaultwarden
 
-> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/vs/vaultwarden
+> Last updated: 2026-12-04 | Canonical URL: https://lisovault.com/vs/vaultwarden
 
 Vaultwarden is the gold-standard community Rust server for self-hosting Bitwarden clients via Docker on a VPS or homelab. Liso's official AGPL-3.0 sync server takes a serverless edge approach: deploy directly to Cloudflare Workers Free (Durable Objects + D1 + optional R2) with no Linux VPS to patch, no reverse proxy or TLS renewals, zero license paywalls, native Safety Numbers vault sharing, and built-in liso mcp AI agent approvals.
 
@@ -16,7 +16,7 @@ Vaultwarden is the gold-standard community Rust server for self-hosting Bitwarde
 | Offline & air-gapped homelab | Runs locally via wrangler dev or This Device Only offline mode; production sync targets Cloudflare | Runs 100% inside a private LAN / Tailscale network with zero cloud dependency |
 | Encrypted file storage | Optional Cloudflare R2 binding (64 KiB chunked streaming AEAD, local RAM previews) | Local disk volume attachments inside Docker container |
 | Feature paywalls | None — 2FA, Password Health, Emergency Access, unlimited vaults & sharing all unlocked free | None — Bitwarden Premium/Organization features unlocked free |
-| Shared vault verification | X25519 sealed keys + out-of-band Safety Numbers + key rotation on removal | Bitwarden Organizations & Collections |
+| Shared vault verification | X-Wing (ML-KEM-768) sealed keys + out-of-band Safety Numbers + key rotation on removal | Bitwarden Organizations & Collections |
 | AI Agent MCP & CLI | Native liso CLI + 36-tool approval-gated liso mcp server included | Bitwarden CLI + community/official MCP wrappers |
 
 ## Choose Liso 2 If

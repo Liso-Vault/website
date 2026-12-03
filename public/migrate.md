@@ -1,6 +1,6 @@
 # Migrate to Liso 2 — Importers, Zero Lock-In Exports & Liso v1 Upgrade
 
-> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/migrate
+> Last updated: 2026-12-04 | Canonical URL: https://lisovault.com/migrate
 
 Liso 2 imports locally on your device from 12+ password managers and browsers with automatic format detection and a full preview before writing a single record.
 

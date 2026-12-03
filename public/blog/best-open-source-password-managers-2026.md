@@ -22,7 +22,7 @@ Below we evaluate five leading open-source options—including our own, Liso 2�
 
 ## 2. Liso 2: Best for zero-email privacy, encrypted files, Cloudflare self-hosting & AI agents
 
-Liso 2 encrypts every item, title, 2FA TOTP secret, and 64 KiB file chunk on-device using XChaCha20-Poly1305-IETF and Argon2id (64 MiB default) via libsodium, backed by a public specification and shared Dart/TypeScript test vectors. Accounts never ask for an email address—identity is a random UUIDv7 ID and a rotatable 12-word BIP-39 recovery phrase.
+Liso 2 encrypts every item, title, 2FA TOTP secret, and 64 KiB file chunk on-device using XChaCha20-Poly1305-IETF and Argon2id (64 MiB default), plus X-Wing (ML-KEM-768) and hybrid Ed25519 + ML-DSA-65 post-quantum keys, backed by a public specification and shared Dart/TypeScript test vectors. Accounts never ask for an email address—identity is a random UUIDv7 ID and a rotatable 24-word BIP-39 recovery phrase.
 
 Where Liso 2 stands out: (1) a dedicated foldered encrypted file vault with local in-memory previews for PDFs, photos, audio/video, Office sheets, and code (10 GiB on Premium and per Families member; 5 GiB on $99 Lifetime); (2) serverless self-hosting on Cloudflare Workers Free (Durable Objects + D1 + optional R2) with every feature unlocked free; and (3) an Apache-2.0 CLI and 36-tool MCP server (liso mcp) with scoped la1 tokens and biometric/OS confirmation prompts for Claude Code, Cursor, VS Code, Windsurf, and Codex.
 

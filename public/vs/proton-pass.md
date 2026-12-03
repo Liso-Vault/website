@@ -1,6 +1,6 @@
 # Liso 2 vs Proton Pass
 
-> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/vs/proton-pass
+> Last updated: 2026-12-04 | Canonical URL: https://lisovault.com/vs/proton-pass
 
 Proton Pass is an open-source password manager tightly integrated with the Proton ecosystem (Proton Mail, VPN, Drive, and SimpleLogin email aliases) with free cloud TOTP and a Cure53 audit. Liso 2 is built for users who want standalone zero-email identity (not tied to any email account), free unrestricted self-hosting on Cloudflare Workers, completely offline device-only mode, lower standalone pricing ($19.99/yr Premium, $39.99/yr Families for 6), and a built-in 36-tool approval-gated MCP server for AI agents.
 
@@ -8,7 +8,7 @@ Proton Pass is an open-source password manager tightly integrated with the Proto
 
 | Criterion | Liso 2 | Proton Pass |
 | --- | --- | --- |
-| Account identity & ecosystem | Standalone zero-email account (random UUIDv7 + 12-word BIP-39 recovery phrase) | Requires a Proton account (tied to Proton ecosystem login) |
+| Account identity & ecosystem | Standalone zero-email account (random UUIDv7 + 24-word BIP-39 recovery phrase) | Requires a Proton account (tied to Proton ecosystem login) |
 | Self-hosting & offline mode | Free unrestricted Cloudflare Workers self-hosting OR completely offline This Device Only mode | Proton Cloud only (no self-hosting) |
 | Cryptography | XChaCha20-Poly1305-IETF + Argon2id (64 MiB) via libsodium (public SPEC.md + shared test vectors) | AES-256-GCM + OpenPGP (Argon2 / bcrypt) |
 | Encrypted file storage | Foldered encrypted file vault (10 GiB Premium & per Families seat / 5 GiB Lifetime) with local RAM previews | File attachments (10 GB on Pass Plus) |

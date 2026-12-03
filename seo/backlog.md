@@ -1,6 +1,6 @@
 # Liso SEO / AEO / GEO Backlog
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 ## Completed
 - [x] SSR / agent-readability fixes across FAQ (`<details>`), Dev/MCP tabs, Pricing (annual + monthly static HTML), and ScreenshotPlaceholder
@@ -22,12 +22,14 @@ Last updated: 2026-12-03
 
 - [x] Submitted `https://lisovault.com/` to Brave Search (`search.brave.com/submit-url`), launched `/blog` + 4 posts + `/rss.xml`, and shipped 4 free client-side tools (`/tools/*`, 28 sitemap URLs)
 - [x] Localized App Store & Google Play metadata for top 10 global markets (11 locales total) and synced to App Store Connect (`1.3.6` iOS & macOS drafts) and Google Play (`com.liso.app`)
-- [x] Exported `glama.json` + `server.json` to `Liso-Vault/liso` and opened `awesome-selfhosted/awesome-selfhosted-data` PR #3390
-
-- [x] Redesigned & replaced App Store (`IPHONE_67`, `IPAD_PRO_3GEN_129`, `DESKTOP`) and Google Play (`phoneScreenshots`, `sevenInchScreenshots`, `tenInchScreenshots`, `featureGraphic`) screenshots with the **Midnight Glow Pro** (Liso Emerald) suite using real Apple frames and native Liso 2 captures
+- [x] Exported `glama.json` + `server.json` to `Liso-Vault/liso` (`server.json` passes `mcp-publisher validate`)
+- [x] Redesigned & replaced App Store (`IPHONE_67`, `IPAD_PRO_3GEN_129`, `DESKTOP`) and Google Play (`phoneScreenshots`, `sevenInchScreenshots`, `tenInchScreenshots`, `featureGraphic`) plus Browser Extension (`1280x800`, `440x280`, `1400x560`) and Windows/Linux 16:9 (`2560x1440` + `1440x480` Snap banner) screenshots with the **Midnight Glow Pro** suite
+- [x] Added full SEO & GEO to `liso-flutter/docs-site/` (`sitemap.xml`, `robots.txt` with `Content-Signal`, `llms.txt`, `llms-full.txt`, per-page `.md` mirrors, canonical/OG/Twitter tags, JSON-LD `@graph`, Cloudflare `_headers`) and added `public-root/media/screenshot.png` to `public-root/README.md`
+- [x] Synced `lisovault.com` (`lib/seoData.mjs`, `lib/schema.js`, `lib/clusterContent.mjs`, `lib/blogPosts.mjs`, pages, `llms.txt`, `SKILL.md`) and `docs-site` to Liso `2.1.0` / `liso-crypto-v2` v2.2 post-quantum facts (X-Wing ML-KEM-768, hybrid Ed25519 + ML-DSA-65, 24-word BIP-39 default, TLS `X25519MLKEM768`, `liso ssh-agent`)
 
 ## Next High-Impact Growth Opportunities
-- [ ] Execute remaining directory submissions from `seo/directories/submission-tracker.csv` (claim Glama → open `punkpeye/awesome-mcp-servers` PR, run `mcp-publisher publish`, post Dev.to/Hashnode cross-posts from `seo/distribution/`, then AlternativeTo, SaaSHub, Product Hunt, Show HN, r/selfhosted)
+- [ ] Deploy `liso-website` (`npm run deploy`) and wire `docs.lisovault.com` Cloudflare Pages/Workers + DNS, then submit `https://docs.lisovault.com/sitemap.xml` in GSC & Bing
+- [ ] Execute human-gated directory submissions from `seo/directories/submission-tracker.csv`: sign into Glama (`glama.ai/mcp/servers`) to claim `@Liso-Vault/liso` + add backlink in `README.md` → open `punkpeye/awesome-mcp-servers` PR; run `mcp-publisher login github && mcp-publisher publish` after tagging v2 CLI release; submit `awesome-selfhosted` manually (human-only per their `CONTRIBUTING.md`, PR #3390 was closed); submit Smithery, MCP.so, MCP Market, `directory.llmstxt.cloud`, AlternativeTo, SaaSHub, Selfh.st, Crunchbase, Wikidata, Dev.to/Hashnode cross-posts, Product Hunt, Show HN
 - [ ] Flip `available: true` in `lib/siteConfig.js` as Windows, Linux, Chrome/Firefox extension, and `liso` CLI releases ship
 - [ ] Publish Stackwares' Google OAuth client (`578003999476`) out of Testing mode in Google Cloud Console so OpenSEO's GSC/GA4 tokens don't expire weekly
 - [ ] Publish the independent third-party security audit report when completed before GA and link it from `/cryptography`, `/security`, `/compare`, and `sameAs`/OKF

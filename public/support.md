@@ -1,6 +1,6 @@
 # Liso Support, Troubleshooting & Contact Channels
 
-> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/support
+> Last updated: 2026-12-04 | Canonical URL: https://lisovault.com/support
 
 ## Official Contact Channels
 
@@ -12,7 +12,7 @@
 
 ## Quick Fixes
 
-- **Forgot Master Password:** Tap *Forgot Password?* on a synced vault and restore with your 12-word (or 24-word) BIP-39 recovery phrase to set a new master password.
+- **Forgot Master Password:** Tap *Forgot Password?* on a synced vault and restore with your 24-word (or 12-word) BIP-39 recovery phrase to set a new master password.
 - **Lost Recovery Phrase (while unlocked):** Open **Settings → Security → Rotate Recovery Phrase** to issue a new phrase without changing your Liso ID or shared vaults.
 - **MCP Diagnostics:** Run `liso mcp doctor` to verify your session, agent token expiry, profile scope, and approver chain.
 - **Self-Hosted Registration Denied:** Default `REGISTRATION_MODE=owner` accepts only the initial setup code; admins mint additional invite codes via `POST /v1/registration-invites`.

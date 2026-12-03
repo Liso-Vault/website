@@ -11,8 +11,8 @@ export default function CryptographyPage({ githubStats }) {
   return (
     <Layout githubStats={githubStats}>
       <SeoHead
-        title="Liso Vault v2 Cryptography & Zero-Knowledge Architecture"
-        description="Inside Liso Vault v2: XChaCha20-Poly1305-IETF, Argon2id (64 MiB), BIP-39 recovery phrases, 64 KiB chunked file AEAD, Safety Numbers, and server metadata bounds."
+        title="Liso Vault v2.2 Cryptography & Post-Quantum Architecture"
+        description="Inside Liso Vault v2.2 post-quantum cryptography: XChaCha20-Poly1305-IETF, Argon2id (64 MiB), X-Wing (ML-KEM-768), Ed25519 + ML-DSA-65, 24-word BIP-39 recovery, and metadata bounds."
         path="/cryptography"
         markdownPath="/cryptography.md"
         breadcrumbLabel="Cryptography"
@@ -27,13 +27,13 @@ export default function CryptographyPage({ githubStats }) {
       <article className="mx-auto max-w-6xl px-5 sm:px-8 pt-10 pb-12">
         <header className="max-w-3xl">
           <p className="text-xs font-mono uppercase tracking-wider text-[#00A465] dark:text-[#02F297]">
-            Spec ID: liso-crypto-v2 · Apache-2.0 · libsodium
+            Spec ID: liso-crypto-v2 (v2.2 Post-Quantum) · Apache-2.0 · libsodium
           </p>
           <h1 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#141414] dark:text-white leading-[1.08]">
-            Liso Vault v2 Cryptography &amp; Security Architecture
+            Liso Vault v2 Cryptography &amp; Post-Quantum Security
           </h1>
           <p className="aeo-summary mt-5 text-base sm:text-lg text-[#4B5751] dark:text-[#A5B1AA] leading-relaxed">
-            Liso Vault v2 encrypts every password, item title, note, 2FA secret, and file on your device using standard, published algorithms via <strong>libsodium</strong>—specifically <strong>XChaCha20-Poly1305-IETF</strong>, <strong>Argon2id (64 MiB)</strong>, <strong>HKDF-SHA256</strong>, <strong>Ed25519</strong>, and <strong>X25519 sealed boxes</strong>. Both the Dart (<code className="font-mono">liso_crypto</code>) and TypeScript (<code className="font-mono">@liso/crypto-ts</code>) implementations pass 100% of shared known-answer test vectors.
+            Liso Vault v2 encrypts every password, item title, note, 2FA secret, and file on your device using standard, published algorithms via <strong>libsodium 1.0.22</strong> and NIST post-quantum standards—specifically <strong>XChaCha20-Poly1305-IETF</strong>, <strong>Argon2id (64 MiB)</strong>, <strong>HKDF-SHA256</strong>, <strong>X-Wing (X25519 + ML-KEM-768)</strong>, and hybrid <strong>Ed25519 + ML-DSA-65</strong> signatures. Classical-only data is refused. Both Dart (<code className="font-mono">liso_crypto</code>) and TypeScript (<code className="font-mono">@liso/crypto-ts</code>) pass 100% of shared test vectors and NIST FIPS 204 vectors.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a
@@ -56,19 +56,19 @@ export default function CryptographyPage({ githubStats }) {
             Key hierarchy: random Account Master Key, rotatable recovery phrase
           </h2>
           <p className="aeo-answer mt-3 text-sm sm:text-base text-[#4B5751] dark:text-[#A5B1AA] max-w-3xl leading-relaxed">
-            Your Account Master Key (AMK), Ed25519 identity key, and X25519 sharing key are generated randomly—not derived deterministically from your recovery phrase. Your BIP-39 phrase, master password, and device-local quick unlock methods only wrap the AMK, letting you change your password or rotate an exposed recovery phrase without re-encrypting your vault or altering your Liso ID and Safety Numbers.
+            Your Account Master Key (AMK), hybrid Ed25519 + ML-DSA-65 identity keys, and X-Wing sharing keypair are generated randomly—not derived deterministically from your recovery phrase. Your BIP-39 phrase, master password, and device-local quick unlock methods only wrap the AMK, letting you change your password or rotate an exposed recovery phrase without re-encrypting your vault or altering your Liso ID and Safety Numbers.
           </p>
 
           <pre className="mt-6 rounded-2xl bg-[#141414] text-[#D9FBE9] border border-white/10 p-5 overflow-x-auto text-xs sm:text-[13px] leading-6 font-mono">
-            <code className="language-text">{`Recovery Phrase (BIP-39, 12 words default / 24 optional)
+            <code className="language-text">{`Recovery Phrase (BIP-39, 24 words default / 12 accepted)
   └─ PBKDF2-HMAC-SHA512 (2048 iter) → 64-byte seed
        ├─ HKDF-SHA256("liso/v2/recovery-kek")  → Recovery KEK ──┐
-       └─ HKDF-SHA256("liso/v2/recovery-auth") → Recovery Auth Ed25519 key (challenge/response)
+       └─ HKDF-SHA256("liso/v2/recovery-auth") → Hybrid Recovery Auth (Ed25519 + ML-DSA-65)
                                                                  │
 Master Password → Argon2id (64 MiB, t=3, p=1, 16B salt) → Password KEK ──┼─ wraps ─▶ Account Master Key (random 256-bit)
 Quick Unlock (device-local, never synced):                       │                       │
-  • Biometrics (Secure Enclave / Android Keystore) ──────────────┤                       ├─ wraps ─▶ Account Keyset (random Ed25519 + X25519)
-  • PIN (6–12 digits, Argon2id, 5 tries then wiped) ─────────────┤                       │             └─ crypto_box_seal ─▶ Shared Vault Keys
+  • Biometrics (Secure Enclave / Android Keystore) ──────────────┤                       ├─ wraps ─▶ Account Keyset (Ed25519 + ML-DSA-65 + X-Wing)
+  • PIN (6–12 digits, Argon2id, 5 tries then wiped) ─────────────┤                       │             └─ SealPQ (X-Wing) ─▶ Shared Vault Keys
   • Passkey (WebAuthn PRF → HKDF "liso/v2/passkey-kek") ─────────┘                       │
                                                                                          └─ wraps ─▶ Personal Vault Keys (per key_epoch)
                                                                                                        ├─ HKDF("liso/v2/record")    → Item AEAD (XChaCha20-Poly1305)
@@ -127,7 +127,7 @@ Quick Unlock (device-local, never synced):                       │            
             <div className="rounded-2xl p-6 bg-white dark:bg-[#1B1B1B] border border-black/10 dark:border-white/10">
               <h3 className="text-base font-semibold text-[#141414] dark:text-white">Operational metadata visible to the sync server</h3>
               <ul className="mt-4 space-y-2 text-sm text-[#4B5751] dark:text-[#9FA8A3] list-disc pl-5">
-                <li>Random account UUIDv7, public Liso ID, and public Ed25519 / X25519 keys</li>
+                <li>Random account UUIDv7, public Liso ID, and public Ed25519 / ML-DSA-65 / X-Wing keys</li>
                 <li>Vault IDs, record IDs, record types (item/folder/template), ciphertext byte sizes, revision counts, and timestamps</li>
                 <li>Device names, platforms, last-seen times, and revocation status</li>
                 <li>Shared-vault membership graph and roles (Owner, Admin, Editor, Viewer)</li>

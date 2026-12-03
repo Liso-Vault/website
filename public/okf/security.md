@@ -4,7 +4,7 @@ title: "Liso Security Policy & Vulnerability Disclosure"
 description: "Responsible vulnerability disclosure policy, response SLA (3 business days acknowledgment), in-scope cryptographic and sync components, and researcher safe harbor."
 resource: https://lisovault.com/security
 tags: [security, vulnerability-disclosure, safe-harbor, security-txt]
-timestamp: 2026-12-03T00:00:00Z
+timestamp: 2026-12-04T00:00:00Z
 ---
 
 # Security Policy

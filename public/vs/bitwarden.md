@@ -1,15 +1,15 @@
 # Liso 2 vs Bitwarden
 
-> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/vs/bitwarden
+> Last updated: 2026-12-04 | Canonical URL: https://lisovault.com/vs/bitwarden
 
-Both Liso 2 and Bitwarden are open-source, zero-knowledge password managers with free unlimited-device sync. Liso 2 differs by removing email logins (12-word BIP-39 phrase), encrypting with XChaCha20-Poly1305 + Argon2id via libsodium, adding a foldered encrypted file vault with local RAM previews, offering serverless Cloudflare Workers self-hosting, and shipping a 36-tool approval-gated MCP server for AI agents. Bitwarden remains stronger today if you need an established multi-year external audit history, $10/yr hosted TOTP, or enterprise SSO/SCIM.
+Both Liso 2 and Bitwarden are open-source, zero-knowledge password managers with free unlimited-device sync. Liso 2 differs by removing email logins (24-word BIP-39 phrase), using post-quantum cryptography (XChaCha20-Poly1305 + Argon2id + X-Wing + ML-DSA-65), adding a foldered encrypted file vault with local RAM previews, offering serverless Cloudflare Workers self-hosting, and shipping a 36-tool approval-gated MCP server for AI agents. Bitwarden remains stronger today if you need an established multi-year external audit history, $10/yr hosted TOTP, or enterprise SSO/SCIM.
 
 ## Side-by-Side Comparison
 
 | Criterion | Liso 2 | Bitwarden |
 | --- | --- | --- |
-| Account identity | No email or username (UUIDv7 + 12-word BIP-39 recovery phrase) | Email address + master password |
-| Encryption & KDF | XChaCha20-Poly1305-IETF + Argon2id (64 MiB default) via libsodium | AES-256-CBC + HMAC-SHA256; PBKDF2 or Argon2id |
+| Account identity | No email or username (UUIDv7 + 24-word BIP-39 recovery phrase) | Email address + master password |
+| Encryption & KDF | XChaCha20-Poly1305-IETF + Argon2id (64 MiB) + X-Wing (ML-KEM-768) + ML-DSA-65 | AES-256-CBC + HMAC-SHA256; PBKDF2 or Argon2id |
 | Open-source license | AGPL-3.0 (apps, extension, sync server) + Apache-2.0 (spec, CLI, SDKs) | GPL-3.0 (clients/core server) + source-available commercial server parts |
 | Encrypted file storage | Dedicated foldered file vault (10 GiB Premium / 5 GiB Lifetime), 64 KiB chunked AEAD, in-RAM previews | Per-item file attachments (1 GB included on Premium; extra storage add-on) |
 | Self-hosting architecture | Serverless Cloudflare Workers + Durable Objects + D1 + optional R2 (fits free tier, no VPS) | Official Docker stack (Linux VPS + MSSQL/Postgres) or community Vaultwarden |
@@ -37,7 +37,7 @@ Both Liso 2 and Bitwarden are open-source, zero-knowledge password managers with
 
 ### Zero-email identity & recovery phrase rotation
 
-Bitwarden ties every account to an email address used to derive keys and receive security emails. Liso identifies accounts strictly with random UUIDv7 IDs and public keys. Your 12-word BIP-39 recovery phrase wraps a random 256-bit Account Master Key—meaning you can rotate an exposed recovery phrase in Settings → Security without changing your Liso ID, breaking shared vaults, or resetting Safety Numbers.
+Bitwarden ties every account to an email address used to derive keys and receive security emails. Liso identifies accounts strictly with random UUIDv7 IDs and public keys. Your 24-word BIP-39 recovery phrase wraps a random 256-bit Account Master Key—meaning you can rotate an exposed recovery phrase in Settings → Security without changing your Liso ID, breaking shared vaults, or resetting Safety Numbers.
 
 ### Integrated encrypted file vault vs item attachments
 

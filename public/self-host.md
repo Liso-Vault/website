@@ -1,6 +1,6 @@
 # Self-Host Liso on Cloudflare Workers (Free & Unrestricted)
 
-> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/self-host | License: AGPL-3.0-only
+> Last updated: 2026-12-04 | Canonical URL: https://lisovault.com/self-host | License: AGPL-3.0-only
 
 The open-source Liso sync server (`server/sync`) runs on Cloudflare Workers with Durable Objects (`AccountDO`, `VaultDO`, `PairingDO`), D1 (global indexes only), and optional R2 (encrypted 64 KiB file chunks). A personal or family server fits on Cloudflare's Workers Free plan with zero billing code, no license keys, and every Liso feature unlocked free.
 

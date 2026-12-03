@@ -4,12 +4,12 @@ title: "Liso Pricing — Free Forever, Premium, Lifetime & Families"
 description: "Complete pricing and exact quota limits for Liso Cloud (Free, Premium, Lifetime, Families), 14-day trial rules, downgrade policy, and free unrestricted self-hosting."
 resource: https://lisovault.com/pricing
 tags: [pricing, plans, free-tier, lifetime, families, self-hosted]
-timestamp: 2026-12-03T00:00:00Z
+timestamp: 2026-12-04T00:00:00Z
 ---
 
 # Pricing — Liso Password Manager & Encrypted File Vault
 
-> Last updated: 2026-12-03 | Canonical page: https://lisovault.com/pricing | Currency: USD
+> Last updated: 2026-12-04 | Canonical page: https://lisovault.com/pricing | Currency: USD
 
 Liso offers three deployment modes: **Liso Cloud** (hosted by Stackwares at `api.lisovault.com`), **Self-Hosted** (open-source AGPL-3.0 Cloudflare Worker), and **This Device Only** (fully offline). Self-hosted and local-only setups unlock every Liso feature for $0 with no paywalls.
 

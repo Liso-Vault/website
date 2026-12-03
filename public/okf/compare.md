@@ -4,12 +4,12 @@ title: "Liso vs Bitwarden, 1Password, Proton Pass & KeePass (2026)"
 description: "Balanced, verifiable technical and pricing comparison of Liso 2 against Bitwarden, 1Password, Proton Pass, and KeePass, including honest guidance on when to pick each tool."
 resource: https://lisovault.com/compare
 tags: [comparison, bitwarden, 1password, proton-pass, keepass, alternatives]
-timestamp: 2026-12-03T00:00:00Z
+timestamp: 2026-12-04T00:00:00Z
 ---
 
 # Liso 2 vs Bitwarden, 1Password, Proton Pass & KeePass (2026 Comparison)
 
-> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/compare
+> Last updated: 2026-12-04 | Canonical URL: https://lisovault.com/compare
 
 An honest, side-by-side comparison of Liso 2 against Bitwarden, 1Password, Proton Pass, and KeePass / KeePassXC.
 
@@ -18,8 +18,8 @@ An honest, side-by-side comparison of Liso 2 against Bitwarden, 1Password, Proto
 | Criterion | Liso 2 | Bitwarden | 1Password | Proton Pass | KeePass / XC |
 | --- | --- | --- | --- | --- | --- |
 | Open-source license | AGPL-3.0 (apps, extension, sync server) + Apache-2.0 (spec, SDKs, CLI/MCP, packs) | GPL-3.0 (clients/server) + source-available server features | Proprietary (closed source) | GPL-3.0 (clients) | GPL-2.0 / MIT (varies by client: KeePass, KeePassXC, Strongbox) |
-| Account identity | No email or username (random UUIDv7 + 12-word BIP-39 phrase) | Email address + master password | Email + Secret Key + account password | Proton email account | Local .kdbx file (no account) |
-| Primary encryption & KDF | XChaCha20-Poly1305-IETF + Argon2id (64 MiB) via libsodium | AES-256-CBC + HMAC-SHA256; PBKDF2 or Argon2id | AES-256-GCM + 2SKD (PBKDF2-HMAC-SHA256 + Secret Key) | AES-256-GCM + OpenPGP (Argon2/bcrypt) | AES-256 / ChaCha20 / Twofish + Argon2id / Argon2d |
+| Account identity | No email or username (random UUIDv7 + 24-word BIP-39 phrase) | Email address + master password | Email + Secret Key + account password | Proton email account | Local .kdbx file (no account) |
+| Primary encryption & KDF | XChaCha20-Poly1305-IETF + Argon2id (64 MiB) + X-Wing (ML-KEM-768) + ML-DSA-65 | AES-256-CBC + HMAC-SHA256; PBKDF2 or Argon2id | AES-256-GCM + 2SKD (PBKDF2-HMAC-SHA256 + Secret Key) | AES-256-GCM + OpenPGP (Argon2/bcrypt) | AES-256 / ChaCha20 / Twofish + Argon2id / Argon2d |
 | Encrypted file vault + local preview | Built-in foldered file vault (64 KiB chunked AEAD, in-RAM previews for PDF/media/Office/code) | Item attachments (1 GB Premium) | Item attachments (1 GB Individual) | File attachments (10 GB Plus) | Binary attachments inside .kdbx file |
 | Self-hosting & sync modes | Liso Cloud, free unrestricted Cloudflare Workers self-host (fits free tier), or offline device-only | Cloud or self-hosted (Docker / Vaultwarden community server) | Cloud only (no self-hosting) | Proton Cloud only (no self-hosting) | Local-first; DIY sync via Syncthing, WebDAV, iCloud, or Dropbox |
 | AI Agent MCP server & CLI | Built-in liso CLI + 36-tool liso mcp with scoped la1 tokens, biometric/OS approvals, hard blocks, audit log | Official CLI + @bitwarden/mcp-server (no native desktop biometric approval IPC) | Official CLI (op) + Service Accounts / community MCP wrappers | CLI beta; no built-in approval-gated MCP server | keepassxc-cli; no native MCP server |
@@ -40,7 +40,7 @@ An honest, side-by-side comparison of Liso 2 against Bitwarden, 1Password, Proto
 
 ### How is Liso different from Bitwarden and Vaultwarden?
 
-Liso shares Bitwarden's open-source ethos and free unlimited-device sync tier, but differs in five key ways: (1) zero-email accounts identified by a 12-word BIP-39 phrase instead of an email login; (2) XChaCha20-Poly1305 + Argon2id via libsodium with a unified encrypted file vault and in-RAM previews; (3) serverless self-hosting on Cloudflare Workers Free without running a VPS or Docker host; (4) built-in 36-tool liso mcp with desktop biometric approvals for AI agents; and (5) a $99 Lifetime option. Bitwarden remains stronger today if you need an established multi-year external audit history or enterprise SSO/SCIM.
+Liso shares Bitwarden's open-source ethos and free unlimited-device sync tier, but differs in five key ways: (1) zero-email accounts identified by a 24-word BIP-39 phrase instead of an email login; (2) post-quantum encryption (XChaCha20-Poly1305 + Argon2id + X-Wing + ML-DSA-65) with a unified encrypted file vault and in-RAM previews; (3) serverless self-hosting on Cloudflare Workers Free without running a VPS or Docker host; (4) built-in 36-tool liso mcp with desktop biometric approvals for AI agents; and (5) a $99 Lifetime option. Bitwarden remains stronger today if you need an established multi-year external audit history or enterprise SSO/SCIM.
 
 ### When should I choose 1Password instead of Liso?
 

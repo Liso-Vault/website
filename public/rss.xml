@@ -5,7 +5,7 @@
     <link>https://lisovault.com/blog</link>
     <description>Engineering deep dives, open-source password manager comparisons, zero-email cryptography, Cloudflare self-hosting, and AI agent MCP security from Stackwares.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://lisovault.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Best Open-Source Password Managers in 2026 (Honest Guide)</title>
@@ -21,7 +21,7 @@
       <guid isPermaLink="true">https://lisovault.com/blog/why-password-managers-should-not-require-email</guid>
       <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
       <category>Security &amp; Privacy</category>
-      <description>Tying your password vault to an email address creates a circular dependency (your email password lives inside the vault), exposes a high-value phishing target, and leaks a permanent personal identifier into server databases and breach lists. Liso 2 eliminates email addresses entirely using random UUIDv7 account IDs, a random 256-bit Account Master Key (AMK), and a rotatable 12-word BIP-39 recovery phrase.</description>
+      <description>Tying your password vault to an email address creates a circular dependency (your email password lives inside the vault), exposes a high-value phishing target, and leaks a permanent personal identifier into server databases and breach lists. Liso 2 eliminates email addresses entirely using random UUIDv7 account IDs, a random 256-bit Account Master Key (AMK), and a rotatable 24-word BIP-39 recovery phrase.</description>
     </item>
     <item>
       <title>Stop Putting API Keys in .env Files for AI Coding Agents</title>

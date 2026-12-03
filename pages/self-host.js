@@ -16,7 +16,7 @@ const ARCH_COMPONENTS = [
   },
   {
     component: "AccountDO (Durable Object, 1 per account)",
-    role: "Wrapped key slots, Ed25519 device registry, 5-minute sessions, invites inbox, and 1 hibernated WebSocket per device.",
+    role: "Wrapped key slots, hybrid Ed25519 + ML-DSA-65 device registry, 5-minute sessions, invites inbox, and 1 hibernated WebSocket per device.",
     freeTier: "Hibernation = zero idle duration charges",
   },
   {
@@ -26,7 +26,7 @@ const ARCH_COMPONENTS = [
   },
   {
     component: "PairingDO (Ephemeral Durable Object)",
-    role: "120-second ephemeral X25519 QR device pairing channel with 3-attempt HMAC confirmation.",
+    role: "120-second ephemeral X-Wing post-quantum QR device pairing channel with 3-attempt HMAC confirmation.",
     freeTier: "Ephemeral; self-cleaning TTL",
   },
   {

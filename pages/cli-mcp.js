@@ -59,7 +59,7 @@ const HOW_TO = {
     },
     {
       name: "Sign in and unlock your vault",
-      text: "Run liso login --qr (or liso login with your 12-word recovery phrase), then unlock with export LISO_SESSION=\"$(liso unlock --raw)\".",
+      text: "Run liso login --qr (or liso login with your 24-word recovery phrase), then unlock with export LISO_SESSION=\"$(liso unlock --raw)\".",
       anchor: "install",
     },
     {

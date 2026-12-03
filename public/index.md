@@ -1,18 +1,18 @@
 # Liso — Zero-Knowledge Password Manager & Encrypted File Vault
 
-> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/ | Web App: https://app.lisovault.com/
+> Last updated: 2026-12-04 | Canonical URL: https://lisovault.com/ | Web App: https://app.lisovault.com/
 
-Liso 2 is an open-source, zero-knowledge, local-first password manager and encrypted file vault built on **XChaCha20-Poly1305-IETF** and **Argon2id (64 MiB)** via libsodium. It requires **no email address, username, or phone number**, contains **zero ads, analytics, or tracking SDKs**, includes a native **CLI and 36-tool MCP server (`liso mcp`)** for AI coding agents, and syncs through **Liso Cloud**, a **free self-hosted Cloudflare Worker**, or **offline on-device only**.
+Liso 2 is an open-source, zero-knowledge, local-first password manager and encrypted file vault built on **XChaCha20-Poly1305-IETF**, **Argon2id (64 MiB)**, **X-Wing (X25519 + ML-KEM-768)**, and **hybrid Ed25519 + ML-DSA-65**. It requires **no email address, username, or phone number**, contains **zero ads, analytics, or tracking SDKs**, includes a native **CLI, `liso ssh-agent`, and 36-tool MCP server (`liso mcp`)** for AI coding agents, and syncs through **Liso Cloud**, a **free self-hosted Cloudflare Worker**, or **offline on-device only**.
 
 ## Core Capabilities
 
-- End-to-end zero-knowledge encryption with XChaCha20-Poly1305-IETF and Argon2id via libsodium
-- No email address, username, or phone number required; 12-word or 24-word BIP-39 recovery phrase
+- Post-quantum zero-knowledge encryption with XChaCha20-Poly1305-IETF, Argon2id, X-Wing (X25519 + ML-KEM-768), and hybrid Ed25519 + ML-DSA-65
+- No email address, username, or phone number required; 24-word BIP-39 recovery phrase (12-word phrases also accepted on recovery)
 - Three first-class sync modes: Liso Cloud, free unrestricted Cloudflare self-hosting, or fully offline local-only
 - Encrypted file vault with 64 KiB chunked AEAD and in-memory local previews (PDF, media, Office, Markdown, code)
 - Built-in 2FA authenticator (TOTP/HOTP) with QR code setup and migration
-- liso CLI and 36-tool MCP server (liso mcp) for Claude Code, Cursor, VS Code, Windsurf, and Codex with scoped tokens, human approvals, and hash-chained local audit logs
-- Shared vaults with Owner, Admin, Editor, and Viewer roles, X25519 sealed keys, Safety Numbers, and key rotation on member removal
+- liso CLI, liso ssh-agent, and 36-tool MCP server (liso mcp) for Claude Code, Cursor, VS Code, Windsurf, and Codex with scoped tokens, human approvals, and hash-chained local audit logs
+- Shared vaults with Owner, Admin, Editor, and Viewer roles, X-Wing (SealPQ) post-quantum sealed keys, Safety Numbers, and key rotation on member removal
 - Emergency Access for up to 5 trusted contacts with a 1-30 day waiting period and view-only access
 - Password Health reports and k-anonymity Have I Been Pwned breach checks with padding
 - Hardware-bound biometric unlock, device passcode, PIN unlock, and WebAuthn PRF passkey unlock
@@ -57,7 +57,7 @@ Liso 2 is an open-source, zero-knowledge, local-first password manager and encry
 - [Cloudflare Self-Host Guide](https://lisovault.com/guides/cloudflare-workers-password-manager) ([Markdown](https://lisovault.com/guides/cloudflare-workers-password-manager.md)): Deploy Liso's AGPL-3.0 zero-knowledge sync server on Cloudflare Workers Free with Durable Objects, D1, and optional R2 in under 5 minutes—no VPS or Docker.
 - [Blog](https://lisovault.com/blog) ([Markdown](https://lisovault.com/blog.md)): Liso engineering and security blog covering open-source password manager comparisons, zero-email vaults, AI agent MCP security, and Vault v2 architecture.
 - [Best Open-Source Password Managers (2026)](https://lisovault.com/blog/best-open-source-password-managers-2026) ([Markdown](https://lisovault.com/blog/best-open-source-password-managers-2026.md)): Honest 2026 guide to open-source password managers: Liso 2, Bitwarden, Vaultwarden, KeePassXC, and Proton Pass compared on crypto, files, self-hosting, MCP.
-- [Why Password Managers Shouldn't Require Email](https://lisovault.com/blog/why-password-managers-should-not-require-email) ([Markdown](https://lisovault.com/blog/why-password-managers-should-not-require-email.md)): Email logins add phishing, inbox-takeover, and metadata risks. See how Liso 2 replaces emails with UUIDv7 IDs and rotatable 12-word BIP-39 recovery phrases.
+- [Why Password Managers Shouldn't Require Email](https://lisovault.com/blog/why-password-managers-should-not-require-email) ([Markdown](https://lisovault.com/blog/why-password-managers-should-not-require-email.md)): Email logins add phishing, inbox-takeover, and metadata risks. See how Liso 2 replaces emails with UUIDv7 IDs and rotatable 24-word BIP-39 recovery phrases.
 - [Stop Putting API Keys in .env for AI Agents](https://lisovault.com/blog/stop-putting-api-keys-in-env-files-for-ai-agents) ([Markdown](https://lisovault.com/blog/stop-putting-api-keys-in-env-files-for-ai-agents.md)): Plaintext .env files leak to AI IDE indexes, logs, and prompt injection. Use scoped la1 tokens, biometric approvals, and run_with_secrets via liso mcp instead.
 - [Inside Liso 2 Architecture](https://lisovault.com/blog/inside-liso-2-architecture-libsodium-cloudflare-mcp) ([Markdown](https://lisovault.com/blog/inside-liso-2-architecture-libsodium-cloudflare-mcp.md)): How we built Liso 2: XChaCha20-Poly1305 & Argon2id cross-platform vectors, Cloudflare Durable Objects sync, 64 KiB chunked files, and 36-tool liso mcp.
 - [Free Tools](https://lisovault.com/tools) ([Markdown](https://lisovault.com/)): Hub of 100% browser-side, zero-network security utilities from Liso: cryptographic password/passphrase generator, entropy strength checker, and local TOTP code tester.
@@ -69,11 +69,11 @@ Liso 2 is an open-source, zero-knowledge, local-first password manager and encry
 
 ### Why doesn't Liso ask for an email address or username?
 
-Your Liso account is identified by random UUIDv7 IDs and public cryptographic keys, not personal contact details. When you create a vault, you receive a 12-word BIP-39 recovery phrase shown once. That phrase (or QR pairing with a device you already trust) is how new devices join your vault—so there is no email inbox to hijack and no password-reset backdoor.
+Your Liso account is identified by random UUIDv7 IDs and post-quantum public cryptographic keys, not personal contact details. When you create a vault, you receive a 24-word BIP-39 recovery phrase shown once (12-word phrases are also accepted when recovering). That phrase (or QR pairing with a device you already trust) is how new devices join your vault—so there is no email inbox to hijack and no password-reset backdoor.
 
 ### What happens if I forget my master password or lose my recovery phrase?
 
-If you forget your master password on a synced vault, tap 'Forgot Password?' and restore using your 12-word recovery phrase to set a new master password. If you lose your recovery phrase while another device is still unlocked, you can rotate to a new phrase in Settings → Security without changing your Liso ID or shared vaults. If you lose both your recovery phrase and every signed-in device, nobody—including the Liso team—can recover your vault. Save or print your Emergency Kit PDF during setup.
+If you forget your master password on a synced vault, tap 'Forgot Password?' and restore using your 24-word (or 12-word) recovery phrase to set a new master password. If you lose your recovery phrase while another device is still unlocked, you can rotate to a new phrase in Settings → Security without changing your Liso ID or shared vaults. If you lose both your recovery phrase and every signed-in device, nobody—including the Liso team—can recover your vault. Save or print your Emergency Kit PDF during setup.
 
 ### What can Liso Cloud see if I use hosted sync?
 

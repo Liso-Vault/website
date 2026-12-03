@@ -1,6 +1,6 @@
 # How to Give Claude Code Access to Secrets Safely (Without .env Files)
 
-> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/guides/claude-code-mcp-secrets
+> Last updated: 2026-12-04 | Canonical URL: https://lisovault.com/guides/claude-code-mcp-secrets
 
 Pasting API keys into plaintext .env files or Claude Code's chat context exposes production credentials to prompt injection, git leaks, and cloud conversation logs. With liso mcp, you configure Claude Code in one command using a scoped la1.<id>.<key> agent token restricted to specific vaults or folders, require human biometric/OS approval before secret reads, inject keys directly into child processes via run_with_secrets (with automatic stdout/stderr redaction), and hard-block your recovery phrase and master password at the cryptographic layer.
 
@@ -8,7 +8,7 @@ Pasting API keys into plaintext .env files or Claude Code's chat context exposes
 
 ### Step 1: Install the liso CLI and unlock a session
 
-Install the signed Apache-2.0 liso binary, sign in via QR pairing (liso login --qr) or your 12-word recovery phrase, and export a time-limited session key (12h max / 2h idle default).
+Install the signed Apache-2.0 liso binary, sign in via QR pairing (liso login --qr) or your 24-word recovery phrase, and export a time-limited session key (12h max / 2h idle default).
 
 ```bash
 # Install liso CLI (verifies SHA-256 and optional Sigstore cosign)
