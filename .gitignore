@@ -34,6 +34,9 @@ yarn-error.log*
 # cloudflare
 /.cloudflare
 
+# indexnow
+/.indexnow
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

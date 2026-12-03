@@ -19,7 +19,7 @@ Liso 2 is an open-source, zero-knowledge, local-first password manager and encry
 - Chrome 116+ and Firefox 128+ browser extension with Public Suffix List domain matching and anti-clickjacking protection
 - Declarative, schema-validated data-only Packs (templates, importers, audits, wordlists, themes) with zero third-party code execution
 - Direct import from Bitwarden, 1Password, LastPass, KeePass, Apple Passwords, Chrome, Firefox, Dashlane, NordPass, Proton Pass, CSV/JSON, and Liso v1
-- Zero ads, zero analytics, zero crash-reporting SDKs, and 34 supported languages
+- Zero ads, zero analytics, and zero crash-reporting SDKs in any Liso app, extension, CLI, or web vault; 34 supported languages
 
 ## Sync Modes Compared
 
@@ -45,7 +45,7 @@ Liso 2 is an open-source, zero-knowledge, local-first password manager and encry
 - [Migration Guide](https://lisovault.com/migrate) ([Markdown](https://lisovault.com/migrate.md)): Instructions for importing vaults from 12 password managers and browsers with preview-before-commit, exporting without lock-in, and safely upgrading from Liso v1 to Liso 2.
 - [Support](https://lisovault.com/support) ([Markdown](https://lisovault.com/support.md)): Troubleshooting hub for recovery phrases, QR device pairing, self-hosted sync setup, Liso Cloud billing, MCP diagnostics, and official support email and GitHub channels.
 - [Security Policy](https://lisovault.com/security) ([Markdown](https://lisovault.com/security.md)): Responsible vulnerability disclosure policy, response SLA (3 business days acknowledgment), in-scope cryptographic and sync components, and researcher safe harbor.
-- [Privacy Policy](https://lisovault.com/privacy) ([Markdown](https://lisovault.com/privacy.md)): Complete disclosure of Liso's zero-knowledge data handling, zero telemetry policy, operational metadata stored by Liso Cloud, and third-party payment processors.
+- [Privacy Policy](https://lisovault.com/privacy) ([Markdown](https://lisovault.com/privacy.md)): Complete disclosure of Liso's zero-knowledge data handling, zero client telemetry policy, operational metadata stored by Liso Cloud, marketing-site-only GA4 on lisovault.com, and payment processors.
 - [Terms of Service](https://lisovault.com/terms) ([Markdown](https://lisovault.com/terms.md)): Terms governing the open-source Liso apps, extension, CLI, self-hosted sync server, and hosted Liso Cloud service.
 
 ## Frequently Asked Questions

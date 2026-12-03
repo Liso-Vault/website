@@ -10,6 +10,7 @@ import {
   LAST_UPDATED,
 } from "../lib/seoData.mjs";
 import { getGithubStats } from "../lib/githubStats";
+import { trackOutboundConversion } from "../lib/analytics";
 
 const HEAD_TO_HEAD = [
   {
@@ -199,7 +200,18 @@ export default function ComparePage({ githubStats }) {
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
-            <a href={SITE.webAppUrl} className="liso-btn-primary">
+            <a
+              href={SITE.webAppUrl}
+              onClick={() =>
+                trackOutboundConversion({
+                  store: "web_app",
+                  placement: "compare_cta",
+                  linkUrl: SITE.webAppUrl,
+                  cta: "open_web_app",
+                })
+              }
+              className="liso-btn-primary"
+            >
               Open Web App
             </a>
             <Link

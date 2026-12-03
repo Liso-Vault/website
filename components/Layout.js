@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useTheme } from "next-themes";
 import { SITE } from "../lib/siteConfig";
 import { formatStarCount } from "../lib/githubStats";
+import { trackOutboundConversion } from "../lib/analytics";
 
 const NAV_LINKS = [
   { label: "Features", href: "/#features" },
@@ -96,6 +97,14 @@ export default function Layout({ children, githubStats }) {
               href={SITE.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackOutboundConversion({
+                  store: "github",
+                  placement: "header",
+                  linkUrl: SITE.repoUrl,
+                  cta: "github_repo",
+                })
+              }
               aria-label={starText ? `Liso on GitHub (${starText} stars)` : "Liso on GitHub"}
               className="h-9 inline-flex items-center gap-1.5 rounded-full px-3 border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] text-xs font-medium text-[#141414] dark:text-[#E8F5EE] hover:border-[#00A465] dark:hover:border-[#02F297] transition-colors"
             >
@@ -120,6 +129,14 @@ export default function Layout({ children, githubStats }) {
 
             <a
               href={SITE.webAppUrl}
+              onClick={() =>
+                trackOutboundConversion({
+                  store: "web_app",
+                  placement: "header",
+                  linkUrl: SITE.webAppUrl,
+                  cta: "open_web_app",
+                })
+              }
               className="hidden sm:inline-flex liso-btn-primary !px-4 !py-2 !text-xs"
             >
               Open Web App
@@ -165,7 +182,15 @@ export default function Layout({ children, githubStats }) {
               </Link>
               <a
                 href={SITE.webAppUrl}
-                onClick={() => setMenuOpen(false)}
+                onClick={() => {
+                  setMenuOpen(false);
+                  trackOutboundConversion({
+                    store: "web_app",
+                    placement: "mobile_menu",
+                    linkUrl: SITE.webAppUrl,
+                    cta: "open_web_app",
+                  });
+                }}
                 className="liso-btn-primary mt-2 text-center"
               >
                 Open Web App
@@ -192,17 +217,32 @@ export default function Layout({ children, githubStats }) {
                 <span>Liso</span>
               </div>
               <p className="mt-3 text-sm text-[#4B5751] dark:text-[#9FA8A3] max-w-sm leading-relaxed">
-                End-to-end encrypted, open-source password manager and file vault. No email sign-in, no ads, no analytics, and no tracking.
+                End-to-end encrypted, open-source password manager and file vault. No email sign-in, no ads, and zero tracking in any Liso app, extension, CLI, or web vault.
               </p>
               <p className="mt-4 text-xs text-[#6B7670] dark:text-[#7D8782]">
-                Built by Stackwares. Zero third-party scripts or fonts loaded on this site.
+                Built by Stackwares. Zero tracking in Liso apps or app.lisovault.com; lisovault.com uses privacy-respecting GA4 (honors GPC).
               </p>
             </div>
 
             <div className="lg:col-span-2">
               <h3 className="text-sm font-semibold text-[#141414] dark:text-white">Product</h3>
               <ul className="mt-3 space-y-2.5 text-sm text-[#4B5751] dark:text-[#9FA8A3]">
-                <li><a href={SITE.webAppUrl} className="hover:text-[#00A465] dark:hover:text-[#02F297]">Web App</a></li>
+                <li>
+                  <a
+                    href={SITE.webAppUrl}
+                    onClick={() =>
+                      trackOutboundConversion({
+                        store: "web_app",
+                        placement: "footer",
+                        linkUrl: SITE.webAppUrl,
+                        cta: "open_web_app",
+                      })
+                    }
+                    className="hover:text-[#00A465] dark:hover:text-[#02F297]"
+                  >
+                    Web App
+                  </a>
+                </li>
                 <li><Link href="/pricing" className="hover:text-[#00A465] dark:hover:text-[#02F297]">Pricing &amp; Plans</Link></li>
                 <li><Link href="/cli-mcp" className="hover:text-[#00A465] dark:hover:text-[#02F297]">CLI &amp; MCP Server</Link></li>
                 <li><Link href="/self-host" className="hover:text-[#00A465] dark:hover:text-[#02F297]">Self-Hosting</Link></li>

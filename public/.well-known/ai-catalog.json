@@ -150,8 +150,8 @@
       "title": "Privacy Policy",
       "url": "https://lisovault.com/privacy",
       "markdown_url": "https://lisovault.com/privacy.md",
-      "description": "Complete disclosure of Liso's zero-knowledge data handling, zero telemetry policy, operational metadata stored by Liso Cloud, and third-party payment processors.",
-      "updated_at": "2026-12-02"
+      "description": "Complete disclosure of Liso's zero-knowledge data handling, zero client telemetry policy, operational metadata stored by Liso Cloud, marketing-site-only GA4 on lisovault.com, and payment processors.",
+      "updated_at": "2026-12-03"
     },
     {
       "title": "Terms of Service",

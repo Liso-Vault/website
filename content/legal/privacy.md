@@ -8,21 +8,27 @@ Open questions for counsel are collected at the end.
 
 # Liso Privacy Policy
 
-**DRAFT — pending legal review.** Effective date: [TBD]. Last updated: 2026-12-02.
+**DRAFT — pending legal review.** Effective date: [TBD]. Last updated: 2026-12-03.
 
 Liso is an end-to-end encrypted password manager and file vault made by Stackwares
 ("we", "us") [TBD: legal entity name, form, registered address]. This policy explains what
 information Liso handles, where it goes, and your choices. It covers the Liso apps (iOS, Android,
-macOS, Windows, Linux), the Liso browser extension, the `liso` command-line tool and MCP server,
-and the hosted sync service **Liso Cloud**.
+macOS, Windows, Linux, and the web vault at `app.lisovault.com`), the Liso browser extension, the
+`liso` command-line tool and MCP server, the hosted sync service **Liso Cloud**, and the public
+marketing website **`lisovault.com`**.
 
 ## 1. The short version
 
 - **We cannot read your vault.** Your items, passwords, notes, item titles, files and keys are
   encrypted on your device (XChaCha20-Poly1305; keys derived with Argon2id) before anything is
   synced. We never receive your master password, recovery phrase or unencrypted keys.
-- **No tracking.** Liso contains no analytics, crash-reporting, advertising or attribution SDKs,
-  no session replay, and does not ask to track you across apps.
+- **No tracking in Liso clients.** Liso apps, the web vault (`app.lisovault.com`), the browser
+  extension, and the `liso` CLI/MCP server contain no analytics, crash-reporting, advertising or
+  attribution SDKs, no session replay, and do not ask to track you across apps.
+- **Marketing website analytics (`lisovault.com` only).** Our public documentation and landing site
+  at `lisovault.com` uses privacy-configured Google Analytics 4 (with Google Signals and ad
+  personalization disabled, honoring Global Privacy Control) to understand documentation visits and
+  download clicks (§4.1). It is never loaded in any Liso app or `app.lisovault.com`.
 - **No email or name needed.** A Liso account is identified by random IDs and public keys.
 - **You choose where data lives:** Liso Cloud (run by us), a server you host yourself, or only on
   your device.
@@ -110,8 +116,26 @@ phrase never leaves your device.
 
 We do not collect your name, email address, phone number, contacts, location (other than the
 transient pairing hint in §3.3), advertising identifiers, browsing history, or the contents of
-your vault. There are no analytics or crash reports. The browser extension declares to Firefox
-that it collects no data, and it reads web pages only on your device to find login forms.
+your vault. There are no analytics or crash reports in any Liso app, web vault
+(`app.lisovault.com`), browser extension, or CLI/MCP binary. The browser extension declares to
+Firefox that it collects no data, and it reads web pages only on your device to find login forms.
+
+### 4.1 Public marketing website (`lisovault.com` only)
+
+When you browse the public marketing and documentation site at **`https://lisovault.com`**, we load
+**Google Analytics 4 (GA4)** solely to measure aggregate page views, documentation usefulness, and
+outbound clicks to app stores, GitHub, or `app.lisovault.com`.
+
+- **Strictly separated from your vault:** GA4 is never loaded in `app.lisovault.com`, our iOS,
+  Android, macOS, Windows, or Linux apps, the browser extension, or the `liso` CLI/MCP server. We
+  never link website analytics to any Liso account ID or vault.
+- **Privacy-hardened configuration:** Google Signals and ad personalization signals are disabled in
+  our GA4 setup (`allow_google_signals: false`, `allow_ad_personalization_signals: false`), and we
+  do not run ads or retargeting pixels.
+- **Your browser controls are respected:** If your browser sends the **Global Privacy Control
+  (GPC)** signal (`navigator.globalPrivacyControl === true`), `lisovault.com` does not load GA4 at
+  all. You can also block `googletagmanager.com` / `google-analytics.com` with any content blocker
+  without affecting site functionality.
 
 ## 5. Breach check (Have I Been Pwned)
 
@@ -141,10 +165,12 @@ usage or diagnostic data to Google and disclose it if so.]
 
 We do not sell or rent personal information and do not share it for advertising. We use these
 processors: **Cloudflare** (hosting, databases, file storage, network security), **RevenueCat**
-(store purchase validation), **Dodo Payments** (merchant of record for web purchases), and Apple
-and Google for store purchases. We may disclose information if required by law; because vault
-content is end-to-end encrypted, we cannot disclose its contents. [TBD: list processor locations
-and transfer mechanisms (e.g. SCCs); Liso Cloud's database primary is in the Asia-Pacific region.]
+(store purchase validation), **Dodo Payments** (merchant of record for web purchases), **Google
+Analytics 4** (public marketing website `lisovault.com` only; never in Liso apps, extension, CLI,
+or `app.lisovault.com`), and Apple and Google for store purchases. We may disclose information if
+required by law; because vault content is end-to-end encrypted, we cannot disclose its contents.
+[TBD: list processor locations and transfer mechanisms (e.g. SCCs); Liso Cloud's database primary
+is in the Asia-Pacific region.]
 
 ## 9. Retention and deletion
 

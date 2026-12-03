@@ -17,7 +17,7 @@ An honest, side-by-side comparison of Liso 2 against Bitwarden, 1Password, Proto
 | Built-in 2FA (TOTP) codes | Free on Self-Hosted & Device-Only; Premium on Liso Cloud | Premium ($10/yr) on Cloud; free on Vaultwarden | Included in paid plans | Included in Free & Plus | Included free |
 | Individual pricing (USD) | Free ($0) · Premium $19.99/yr ($2.99/mo) · Lifetime $99 once | Free ($0) · Premium ~$10/yr | No free tier · Individual ~$35.88/yr ($2.99/mo billed annually) | Free ($0) · Pass Plus ~$35.88/yr (promos vary) · Lifetime occasional promos | Free (open source); some paid iOS/macOS clients |
 | Family pricing (USD) | Liso Families $39.99/yr ($3.99/mo) for 6 accounts (10 GiB files each) | Families ~$40/yr for 6 users | Families ~$59.88/yr for 5 users | Family ~$59.88/yr for 6 users | Free (manual shared .kdbx syncing) |
-| Analytics & telemetry | Zero analytics, ads, crash SDKs, or tracking in any build | Minimal telemetry (opt-out available in settings) | Opt-out diagnostic telemetry | Opt-out crash/telemetry | Zero telemetry |
+| Analytics & telemetry | Zero analytics, ads, crash SDKs, or tracking in any Liso app, extension, CLI, or web vault (marketing site lisovault.com uses GPC-respecting GA4) | Minimal telemetry (opt-out available in settings) | Opt-out diagnostic telemetry | Opt-out crash/telemetry | Zero telemetry |
 | Independent external audit | Internal self-audit complete; external crypto + sync audit planned before GA | Multiple annual third-party audits (Cure53, Insight Risk) | Multiple annual third-party audits & SOC 2 Type II | Third-party audited by Cure53 | EU-FOSSA & community audits (varies by client) |
 
 ## Balanced Verdicts

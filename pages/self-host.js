@@ -6,6 +6,7 @@ import FaqSection from "../components/FaqSection";
 import { SITE } from "../lib/siteConfig";
 import { LAST_UPDATED, SELFHOST_FAQS } from "../lib/seoData.mjs";
 import { getGithubStats } from "../lib/githubStats";
+import { trackOutboundConversion } from "../lib/analytics";
 
 const ARCH_COMPONENTS = [
   {
@@ -122,6 +123,14 @@ export default function SelfHostPage({ githubStats }) {
               href={SITE.selfHostUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackOutboundConversion({
+                  store: "github",
+                  placement: "self_host_hero",
+                  linkUrl: SITE.selfHostUrl,
+                  cta: "selfhost_github",
+                })
+              }
               className="liso-btn-primary"
             >
               Open selfhost/ on GitHub

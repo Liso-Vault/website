@@ -33,7 +33,7 @@
 ## Legal & Policy
 
 - [Security Policy](https://lisovault.com/security): Responsible vulnerability disclosure policy, response SLA (3 business days acknowledgment), in-scope cryptographic and sync components, and researcher safe harbor.
-- [Privacy Policy](https://lisovault.com/privacy): Complete disclosure of Liso's zero-knowledge data handling, zero telemetry policy, operational metadata stored by Liso Cloud, and third-party payment processors.
+- [Privacy Policy](https://lisovault.com/privacy): Complete disclosure of Liso's zero-knowledge data handling, zero client telemetry policy, operational metadata stored by Liso Cloud, marketing-site-only GA4 on lisovault.com, and payment processors.
 - [Terms of Service](https://lisovault.com/terms): Terms governing the open-source Liso apps, extension, CLI, self-hosted sync server, and hosted Liso Cloud service.
 
 ## Key Facts

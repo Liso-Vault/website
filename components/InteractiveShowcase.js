@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { trackTourScene } from "../lib/analytics";
 
 const SCENES = [
   {
@@ -689,7 +690,10 @@ export default function InteractiveShowcase() {
               type="button"
               role="tab"
               aria-selected={selected}
-              onClick={() => setActiveScene(scene.id)}
+              onClick={() => {
+                setActiveScene(scene.id);
+                trackTourScene(scene.id);
+              }}
               className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors border ${
                 selected
                   ? "bg-[#141414] text-white border-[#141414] dark:bg-[#02F297] dark:text-[#0B1410] dark:border-[#02F297]"

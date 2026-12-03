@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { SITE } from "../lib/siteConfig";
+import { trackDevMcpTab, trackOutboundConversion } from "../lib/analytics";
 
 const TABS = [
   {
@@ -86,6 +87,14 @@ export default function DevMcpSection() {
                 href={SITE.cliDocsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackOutboundConversion({
+                    store: "github",
+                    placement: "dev_mcp_section",
+                    linkUrl: SITE.cliDocsUrl,
+                    cta: "cli_mcp_github",
+                  })
+                }
                 className="text-[#A5B1AA] hover:text-white hover:underline underline-offset-4"
               >
                 Source on GitHub
@@ -107,7 +116,10 @@ export default function DevMcpSection() {
                         role="tab"
                         aria-selected={selected}
                         aria-controls={`dev-panel-${tab.id}`}
-                        onClick={() => setActiveTab(tab.id)}
+                        onClick={() => {
+                          setActiveTab(tab.id);
+                          trackDevMcpTab(tab.id);
+                        }}
                         className={`px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
                           selected
                             ? "bg-[#02F297] text-[#0B1410]"

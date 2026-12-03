@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { PRICING, SITE } from "../lib/siteConfig";
+import { trackPricingCadence, trackPricingPlanClick } from "../lib/analytics";
 
 const INCLUDED_FREE = [
   "Unlimited passwords & items",
@@ -127,7 +128,10 @@ export default function PricingSection({ standalone = false }) {
         >
           <button
             type="button"
-            onClick={() => setBilling("annual")}
+            onClick={() => {
+              setBilling("annual");
+              trackPricingCadence("annual");
+            }}
             aria-pressed={isAnnual}
             className={`px-4 py-1.5 rounded-full text-xs font-medium transition-colors flex items-center gap-1.5 ${
               isAnnual
@@ -148,7 +152,10 @@ export default function PricingSection({ standalone = false }) {
           </button>
           <button
             type="button"
-            onClick={() => setBilling("monthly")}
+            onClick={() => {
+              setBilling("monthly");
+              trackPricingCadence("monthly");
+            }}
             aria-pressed={!isAnnual}
             className={`px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
               !isAnnual
@@ -206,7 +213,18 @@ export default function PricingSection({ standalone = false }) {
           </div>
 
           <div className="mt-8">
-            <a href={SITE.webAppUrl} className="liso-btn-secondary w-full !px-4">
+            <a
+              href={SITE.webAppUrl}
+              onClick={() =>
+                trackPricingPlanClick({
+                  plan: "free",
+                  cadence: "free",
+                  linkUrl: SITE.webAppUrl,
+                  placement: standalone ? "pricing_page_card" : "home_pricing_card",
+                })
+              }
+              className="liso-btn-secondary w-full !px-4"
+            >
               Start Free
             </a>
           </div>
@@ -265,7 +283,18 @@ export default function PricingSection({ standalone = false }) {
           </div>
 
           <div className="mt-8">
-            <a href={SITE.webAppUrl} className="liso-btn-primary w-full !px-4">
+            <a
+              href={SITE.webAppUrl}
+              onClick={() =>
+                trackPricingPlanClick({
+                  plan: "premium",
+                  cadence: billing,
+                  linkUrl: SITE.webAppUrl,
+                  placement: standalone ? "pricing_page_card" : "home_pricing_card",
+                })
+              }
+              className="liso-btn-primary w-full !px-4"
+            >
               Start 14-day Trial
             </a>
           </div>
@@ -314,7 +343,18 @@ export default function PricingSection({ standalone = false }) {
           </div>
 
           <div className="mt-8">
-            <a href={SITE.webAppUrl} className="liso-btn-secondary w-full !px-4">
+            <a
+              href={SITE.webAppUrl}
+              onClick={() =>
+                trackPricingPlanClick({
+                  plan: "lifetime",
+                  cadence: "one_time",
+                  linkUrl: SITE.webAppUrl,
+                  placement: standalone ? "pricing_page_card" : "home_pricing_card",
+                })
+              }
+              className="liso-btn-secondary w-full !px-4"
+            >
               Get Started
             </a>
           </div>
@@ -364,7 +404,18 @@ export default function PricingSection({ standalone = false }) {
           </div>
 
           <div className="mt-8">
-            <a href={SITE.webAppUrl} className="liso-btn-secondary w-full !px-4">
+            <a
+              href={SITE.webAppUrl}
+              onClick={() =>
+                trackPricingPlanClick({
+                  plan: "families",
+                  cadence: billing,
+                  linkUrl: SITE.webAppUrl,
+                  placement: standalone ? "pricing_page_card" : "home_pricing_card",
+                })
+              }
+              className="liso-btn-secondary w-full !px-4"
+            >
               Get Liso Families
             </a>
           </div>

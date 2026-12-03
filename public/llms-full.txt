@@ -23,7 +23,7 @@ Liso 2 is an open-source, zero-knowledge, local-first password manager and encry
 - Chrome 116+ and Firefox 128+ browser extension with Public Suffix List domain matching and anti-clickjacking protection
 - Declarative, schema-validated data-only Packs (templates, importers, audits, wordlists, themes) with zero third-party code execution
 - Direct import from Bitwarden, 1Password, LastPass, KeePass, Apple Passwords, Chrome, Firefox, Dashlane, NordPass, Proton Pass, CSV/JSON, and Liso v1
-- Zero ads, zero analytics, zero crash-reporting SDKs, and 34 supported languages
+- Zero ads, zero analytics, and zero crash-reporting SDKs in any Liso app, extension, CLI, or web vault; 34 supported languages
 
 ## Sync Modes Compared
 
@@ -49,7 +49,7 @@ Liso 2 is an open-source, zero-knowledge, local-first password manager and encry
 - [Migration Guide](https://lisovault.com/migrate) ([Markdown](https://lisovault.com/migrate.md)): Instructions for importing vaults from 12 password managers and browsers with preview-before-commit, exporting without lock-in, and safely upgrading from Liso v1 to Liso 2.
 - [Support](https://lisovault.com/support) ([Markdown](https://lisovault.com/support.md)): Troubleshooting hub for recovery phrases, QR device pairing, self-hosted sync setup, Liso Cloud billing, MCP diagnostics, and official support email and GitHub channels.
 - [Security Policy](https://lisovault.com/security) ([Markdown](https://lisovault.com/security.md)): Responsible vulnerability disclosure policy, response SLA (3 business days acknowledgment), in-scope cryptographic and sync components, and researcher safe harbor.
-- [Privacy Policy](https://lisovault.com/privacy) ([Markdown](https://lisovault.com/privacy.md)): Complete disclosure of Liso's zero-knowledge data handling, zero telemetry policy, operational metadata stored by Liso Cloud, and third-party payment processors.
+- [Privacy Policy](https://lisovault.com/privacy) ([Markdown](https://lisovault.com/privacy.md)): Complete disclosure of Liso's zero-knowledge data handling, zero client telemetry policy, operational metadata stored by Liso Cloud, marketing-site-only GA4 on lisovault.com, and payment processors.
 - [Terms of Service](https://lisovault.com/terms) ([Markdown](https://lisovault.com/terms.md)): Terms governing the open-source Liso apps, extension, CLI, self-hosted sync server, and hosted Liso Cloud service.
 
 ## Frequently Asked Questions
@@ -429,7 +429,7 @@ An honest, side-by-side comparison of Liso 2 against Bitwarden, 1Password, Proto
 | Built-in 2FA (TOTP) codes | Free on Self-Hosted & Device-Only; Premium on Liso Cloud | Premium ($10/yr) on Cloud; free on Vaultwarden | Included in paid plans | Included in Free & Plus | Included free |
 | Individual pricing (USD) | Free ($0) · Premium $19.99/yr ($2.99/mo) · Lifetime $99 once | Free ($0) · Premium ~$10/yr | No free tier · Individual ~$35.88/yr ($2.99/mo billed annually) | Free ($0) · Pass Plus ~$35.88/yr (promos vary) · Lifetime occasional promos | Free (open source); some paid iOS/macOS clients |
 | Family pricing (USD) | Liso Families $39.99/yr ($3.99/mo) for 6 accounts (10 GiB files each) | Families ~$40/yr for 6 users | Families ~$59.88/yr for 5 users | Family ~$59.88/yr for 6 users | Free (manual shared .kdbx syncing) |
-| Analytics & telemetry | Zero analytics, ads, crash SDKs, or tracking in any build | Minimal telemetry (opt-out available in settings) | Opt-out diagnostic telemetry | Opt-out crash/telemetry | Zero telemetry |
+| Analytics & telemetry | Zero analytics, ads, crash SDKs, or tracking in any Liso app, extension, CLI, or web vault (marketing site lisovault.com uses GPC-respecting GA4) | Minimal telemetry (opt-out available in settings) | Opt-out diagnostic telemetry | Opt-out crash/telemetry | Zero telemetry |
 | Independent external audit | Internal self-audit complete; external crypto + sync audit planned before GA | Multiple annual third-party audits (Cure53, Insight Risk) | Multiple annual third-party audits & SOC 2 Type II | Third-party audited by Cure53 | EU-FOSSA & community audits (varies by client) |
 
 ## Balanced Verdicts

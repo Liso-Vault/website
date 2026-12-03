@@ -1,0 +1,24 @@
+{
+  "domain": "lisovault.com",
+  "reviewedAt": "2026-12-03",
+  "sections": [
+    {
+      "key": "business_overview",
+      "content": "Liso (https://lisovault.com, web vault https://app.lisovault.com, open-source repo https://github.com/Liso-Vault/liso) is Stackwares' open-source, zero-knowledge password manager and encrypted file vault (Liso 2). It encrypts all passwords, item titles, 2FA secrets, notes, and 64 KiB chunked files client-side with XChaCha20-Poly1305-IETF and Argon2id via libsodium before anything leaves the device. Accounts require no email address, username, or phone number (identified by random UUIDv7 IDs and a 12-word BIP-39 recovery phrase). Liso runs in three modes: hosted Liso Cloud (Free $0 forever, Premium $19.99/yr or $2.99/mo, Lifetime $99 one-time with 50 vaults and 5 GiB files, Liso Families $39.99/yr or $3.99/mo for 6 accounts), free unrestricted Cloudflare Workers self-hosting (AGPL-3.0), or completely offline This Device Only. It also includes an Apache-2.0 native CLI (liso) and 36-tool approval-gated MCP server (liso mcp) for Claude Code, Cursor, VS Code, Windsurf, and Codex using scoped la1.<id>.<key> tokens and desktop biometric or native OS approvals. Liso apps, extension, CLI, and app.lisovault.com contain zero analytics, ads, or crash SDKs; only the public marketing site lisovault.com loads GPC-respecting GA4. An independent external security audit is planned before GA—never claim a completed third-party audit or fabricated ratings/user counts.",
+      "updatedAt": "2026-12-03T05:10:00.000Z",
+      "updatedBy": "agent"
+    },
+    {
+      "key": "positioning",
+      "content": "For privacy-conscious individuals, families, self-hosters, and developers using AI coding agents, Liso 2 is the open-source, zero-email password manager and encrypted file vault that pairs modern libsodium cryptography (XChaCha20-Poly1305 + Argon2id) with serverless Cloudflare self-hosting and human-approved AI agent MCP secrets access. Differentiate transparently against Bitwarden/Vaultwarden (no email login, serverless Cloudflare Workers free-tier self-hosting without a VPS/Docker, integrated foldered file vault with local RAM previews, $99 Lifetime, approval-gated MCP), 1Password (AGPL-3.0/Apache-2.0 open source, free tier, free self-hosting, zero app telemetry), Proton Pass (standalone zero-email identity, self-hosting, CLI/MCP), and KeePassXC (realtime multi-device WebSocket sync, shared vaults with Safety Numbers, chunked file vault). Always acknowledge competitor strengths honestly (e.g., Bitwarden/1Password multi-year external audit history and enterprise SSO/SCIM; Proton Unlimited bundle; KeePass .kdbx ubiquity).",
+      "updatedAt": "2026-12-03T05:10:00.000Z",
+      "updatedBy": "agent"
+    },
+    {
+      "key": "writing_preferences",
+      "content": "Direct, technically rigorous, honest, and verifiable—written for engineers, security-minded users, and privacy advocates. Lead with concrete facts, exact numbers, cryptographic primitives, and real CLI commands verified against Liso v2 code. State trade-offs plainly (cannot recover a lost recovery phrase + lost devices; external audit is planned before GA; 2FA codes are Premium on Liso Cloud and free when self-hosting or local-only; Windows/Linux/extension/CLI are rolling out alongside live Web/iOS/Android/macOS). Avoid hype, unverified superlatives, fabricated benchmarks or user numbers, and AI filler phrases.",
+      "updatedAt": "2026-12-03T05:10:00.000Z",
+      "updatedBy": "agent"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import FaqSection from "../components/FaqSection";
 import { SITE } from "../lib/siteConfig";
 import { IMPORTERS_LIST, LAST_UPDATED, MIGRATE_FAQS } from "../lib/seoData.mjs";
 import { getGithubStats } from "../lib/githubStats";
+import { trackOutboundConversion } from "../lib/analytics";
 
 const HOW_TO = {
   name: "How to import passwords from another password manager into Liso 2",
@@ -66,7 +67,18 @@ export default function MigratePage({ githubStats }) {
             Liso 2 includes declarative, on-device importers for <strong>Bitwarden, 1Password, LastPass, KeePass, Apple Passwords, Chrome, Edge, Brave, Firefox, Dashlane, NordPass, Proton Pass, generic CSV/JSON, and Liso v1</strong>. Imports run strictly on your device with automatic format detection and a full preview before writing a single record—and you can export anytime in encrypted <code className="font-mono">.liso</code>, JSON, or CSV formats.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href={SITE.webAppUrl} className="liso-btn-primary">
+            <a
+              href={SITE.webAppUrl}
+              onClick={() =>
+                trackOutboundConversion({
+                  store: "web_app",
+                  placement: "migrate_hero",
+                  linkUrl: SITE.webAppUrl,
+                  cta: "open_web_app_import",
+                })
+              }
+              className="liso-btn-primary"
+            >
               Open Web App to Import
             </a>
             <Link href="/compare" className="liso-btn-secondary">

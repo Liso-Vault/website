@@ -10,6 +10,18 @@ import ScreenshotPlaceholder from "../components/ScreenshotPlaceholder";
 import { DOWNLOADS, SCREENSHOT_SLOTS, SITE } from "../lib/siteConfig";
 import { HOME_FAQS, LAST_UPDATED } from "../lib/seoData.mjs";
 import { formatStarCount, getGithubStats } from "../lib/githubStats";
+import { trackOutboundConversion } from "../lib/analytics";
+
+const DOWNLOAD_STORE_MAP = {
+  web: "web_app",
+  ios: "app_store",
+  android: "google_play",
+  macos: "mac_app_store",
+  windows: "github",
+  linux: "github",
+  extension: "github",
+  cli: "github",
+};
 
 const FLAGSHIP_FEATURES = [
   {
@@ -44,8 +56,8 @@ const MORE_CAPABILITIES = [
     body: "Extend Liso with item templates, importers, password policies, health audits, wordlists, and themes. Packs are schema-validated data and never execute third-party code inside the vault.",
   },
   {
-    title: "34 languages, zero tracking",
-    body: "Follows your device language across 34 locales. No ads, no analytics, no crash-reporting SDKs, no session replay, and no third-party tracking—because nothing is collected.",
+    title: "34 languages, zero app tracking",
+    body: "Follows your device language across 34 locales. Zero ads, analytics, crash-reporting SDKs, or session replay in any Liso app, browser extension, CLI, or app.lisovault.com.",
   },
 ];
 
@@ -191,7 +203,18 @@ export default function HomePage({ githubStats }) {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href={SITE.webAppUrl} className="liso-btn-primary">
+              <a
+                href={SITE.webAppUrl}
+                onClick={() =>
+                  trackOutboundConversion({
+                    store: "web_app",
+                    placement: "hero",
+                    linkUrl: SITE.webAppUrl,
+                    cta: "open_web_app",
+                  })
+                }
+                className="liso-btn-primary"
+              >
                 Open Web App
               </a>
               <a href="#downloads" className="liso-btn-secondary">
@@ -201,6 +224,14 @@ export default function HomePage({ githubStats }) {
                 href={SITE.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackOutboundConversion({
+                    store: "github",
+                    placement: "hero",
+                    linkUrl: SITE.repoUrl,
+                    cta: "github_repo",
+                  })
+                }
                 className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-medium border border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/[0.03] text-[#141414] dark:text-[#E8F5EE] hover:border-[#00A465] dark:hover:border-[#02F297] transition-colors"
               >
                 <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -225,8 +256,8 @@ export default function HomePage({ githubStats }) {
                 <dd className="mt-1 font-medium text-[#141414] dark:text-white">12-word phrase, no email</dd>
               </div>
               <div>
-                <dt className="text-[#6B7670] dark:text-[#7D8782]">Telemetry</dt>
-                <dd className="mt-1 font-medium text-[#141414] dark:text-white">Zero ads or analytics</dd>
+                <dt className="text-[#6B7670] dark:text-[#7D8782]">App telemetry</dt>
+                <dd className="mt-1 font-medium text-[#141414] dark:text-white">Zero in apps &amp; vault</dd>
               </div>
             </dl>
           </div>
@@ -616,6 +647,14 @@ export default function HomePage({ githubStats }) {
                       href={item.href}
                       target={isExternal ? "_blank" : undefined}
                       rel={isExternal ? "noopener noreferrer" : undefined}
+                      onClick={() =>
+                        trackOutboundConversion({
+                          store: DOWNLOAD_STORE_MAP[item.id] || "web_app",
+                          placement: "downloads_grid",
+                          linkUrl: item.href,
+                          cta: `download_${item.id}`,
+                        })
+                      }
                       className="liso-btn-primary w-full !px-4 !py-3 text-sm"
                     >
                       <PlatformIcon id={item.id} />
@@ -649,13 +688,32 @@ export default function HomePage({ githubStats }) {
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
-            <a href={SITE.webAppUrl} className="liso-btn-primary">
+            <a
+              href={SITE.webAppUrl}
+              onClick={() =>
+                trackOutboundConversion({
+                  store: "web_app",
+                  placement: "final_cta",
+                  linkUrl: SITE.webAppUrl,
+                  cta: "open_web_app",
+                })
+              }
+              className="liso-btn-primary"
+            >
               Open Web App
             </a>
             <a
               href={SITE.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackOutboundConversion({
+                  store: "github",
+                  placement: "final_cta",
+                  linkUrl: SITE.repoUrl,
+                  cta: "github_star",
+                })
+              }
               className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium border border-white/15 bg-white/[0.04] text-white hover:border-[#02F297] transition-colors"
             >
               <span>Star on GitHub</span>

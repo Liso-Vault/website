@@ -10,12 +10,12 @@ export default function PrivacyPage({ markdown, githubStats }) {
   return (
     <Layout githubStats={githubStats}>
       <SeoHead
-        title="Liso Privacy Policy — Zero Tracking & Cloud Metadata"
-        description="Liso Privacy Policy: client-side zero-knowledge encryption, zero ads or analytics SDKs, no email sign-in, and transparent Liso Cloud sync metadata disclosure."
+        title="Liso Privacy Policy — Zero-Knowledge Vault & Analytics"
+        description="Liso Privacy Policy: zero-knowledge encryption, zero tracking in Liso apps, extension, CLI, or app.lisovault.com, Cloud metadata, and lisovault.com GA4."
         path="/privacy"
         markdownPath="/privacy.md"
         breadcrumbLabel="Privacy Policy"
-        dateModified="2026-12-02"
+        dateModified="2026-12-03"
       />
       <article className="mx-auto max-w-3xl px-5 sm:px-8 py-14 sm:py-20">
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center justify-between gap-4 text-xs text-[#6B7670] dark:text-[#8E9993]">
@@ -25,7 +25,7 @@ export default function PrivacyPage({ markdown, githubStats }) {
             <li className="text-[#141414] dark:text-white font-medium">Privacy Policy</li>
           </ol>
           <div className="flex items-center gap-3">
-            <time dateTime="2026-12-02">Updated 2026-12-02</time>
+            <time dateTime="2026-12-03">Updated 2026-12-03</time>
             <a href="/privacy.md" className="font-mono hover:text-[#00A465] dark:hover:text-[#02F297]">.md</a>
           </div>
         </nav>

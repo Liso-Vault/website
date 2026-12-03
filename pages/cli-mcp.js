@@ -11,6 +11,7 @@ import {
   MCP_CLIENTS,
 } from "../lib/seoData.mjs";
 import { getGithubStats } from "../lib/githubStats";
+import { trackCta, trackOutboundConversion } from "../lib/analytics";
 
 const TOOL_GROUPS = [
   {
@@ -109,11 +110,23 @@ export default function CliMcpPage({ githubStats }) {
               href={SITE.cliDocsUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackOutboundConversion({
+                  store: "github",
+                  placement: "cli_mcp_hero",
+                  linkUrl: SITE.cliDocsUrl,
+                  cta: "cli_mcp_github",
+                })
+              }
               className="liso-btn-primary"
             >
               Read CLI &amp; MCP Source on GitHub
             </a>
-            <a href="/SKILL.md" className="liso-btn-secondary">
+            <a
+              href="/SKILL.md"
+              onClick={() => trackCta("download_skill_md", "cli_mcp_hero", "web")}
+              className="liso-btn-secondary"
+            >
               Download /SKILL.md for AI Agents
             </a>
           </div>

@@ -1,4 +1,5 @@
 import { HOME_FAQS } from "../lib/seoData.mjs";
+import { trackFaqOpen } from "../lib/analytics";
 
 export default function FaqSection({
   items = HOME_FAQS,
@@ -25,6 +26,11 @@ export default function FaqSection({
           <details
             key={item.q}
             open={idx === 0}
+            onToggle={(e) => {
+              if (e.currentTarget.open) {
+                trackFaqOpen(item.q);
+              }
+            }}
             className="group"
           >
             <summary className="w-full py-5 flex items-center justify-between gap-6 text-left text-base font-medium text-[#141414] dark:text-white hover:text-[#00A465] dark:hover:text-[#02F297] transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden">
