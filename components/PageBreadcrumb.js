@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { LAST_UPDATED } from "../lib/seoData.mjs";
 
-export default function PageBreadcrumb({ label, markdownHref, updated = LAST_UPDATED }) {
+export default function PageBreadcrumb({
+  label,
+  parent = null,
+  markdownHref,
+  updated = LAST_UPDATED,
+}) {
   return (
     <nav
       aria-label="Breadcrumb"
@@ -13,6 +18,16 @@ export default function PageBreadcrumb({ label, markdownHref, updated = LAST_UPD
             Home
           </Link>
         </li>
+        {parent && (
+          <>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link href={parent.path} className="hover:text-[#00A465] dark:hover:text-[#02F297]">
+                {parent.name}
+              </Link>
+            </li>
+          </>
+        )}
         <li aria-hidden="true">/</li>
         <li className="text-[#141414] dark:text-white font-medium">{label}</li>
       </ol>

@@ -1,14 +1,16 @@
 export default function ScreenshotPlaceholder({ slot, aspect = "aspect-[16/10]" }) {
   if (slot && slot.src) {
     return (
-      <div className={`relative w-full ${aspect} rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 bg-[#141414]`}>
+      <figure className={`relative w-full ${aspect} rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 bg-[#141414]`}>
         <img
           src={slot.src}
           alt={slot.alt}
-          className="h-full w-full object-cover"
+          width={slot.width}
+          height={slot.height}
+          className="h-full w-full object-cover object-top"
           loading="lazy"
         />
-      </div>
+      </figure>
     );
   }
 

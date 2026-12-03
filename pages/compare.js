@@ -109,6 +109,23 @@ export default function ComparePage({ githubStats }) {
           <p className="aeo-summary mt-5 text-base sm:text-lg text-[#4B5751] dark:text-[#A5B1AA] leading-relaxed">
             No single password manager fits every threat model. Below is an honest, verifiable comparison of <strong>Liso 2</strong> against <strong>Bitwarden</strong>, <strong>1Password</strong>, <strong>Proton Pass</strong>, and <strong>KeePass / KeePassXC</strong>—covering cryptography, open-source licensing, self-hosting, encrypted file storage, AI agent MCP support, pricing, and current external audit status.
           </p>
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            <Link href="/vs/bitwarden" className="liso-btn-secondary !px-4 !py-2 !text-xs">
+              Liso vs Bitwarden →
+            </Link>
+            <Link href="/vs/vaultwarden" className="liso-btn-secondary !px-4 !py-2 !text-xs">
+              Liso vs Vaultwarden →
+            </Link>
+            <Link href="/vs/1password" className="liso-btn-secondary !px-4 !py-2 !text-xs">
+              Liso vs 1Password →
+            </Link>
+            <Link href="/vs/keepassxc" className="liso-btn-secondary !px-4 !py-2 !text-xs">
+              Liso vs KeePassXC →
+            </Link>
+            <Link href="/vs/proton-pass" className="liso-btn-secondary !px-4 !py-2 !text-xs">
+              Liso vs Proton Pass →
+            </Link>
+          </div>
         </header>
 
         {/* Full Matrix Table */}

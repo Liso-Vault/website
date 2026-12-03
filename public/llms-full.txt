@@ -51,6 +51,14 @@ Liso 2 is an open-source, zero-knowledge, local-first password manager and encry
 - [Security Policy](https://lisovault.com/security) ([Markdown](https://lisovault.com/security.md)): Responsible vulnerability disclosure policy, response SLA (3 business days acknowledgment), in-scope cryptographic and sync components, and researcher safe harbor.
 - [Privacy Policy](https://lisovault.com/privacy) ([Markdown](https://lisovault.com/privacy.md)): Complete disclosure of Liso's zero-knowledge data handling, zero client telemetry policy, operational metadata stored by Liso Cloud, marketing-site-only GA4 on lisovault.com, and payment processors.
 - [Terms of Service](https://lisovault.com/terms) ([Markdown](https://lisovault.com/terms.md)): Terms governing the open-source Liso apps, extension, CLI, self-hosted sync server, and hosted Liso Cloud service.
+- [Liso vs Bitwarden](https://lisovault.com/vs/bitwarden) ([Markdown](https://lisovault.com/vs/bitwarden.md)): Honest 2026 comparison of Liso 2 vs Bitwarden across cryptography, zero-email accounts, encrypted file vaults, Cloudflare self-hosting, MCP, and pricing.
+- [Liso vs Vaultwarden](https://lisovault.com/vs/vaultwarden) ([Markdown](https://lisovault.com/vs/vaultwarden.md)): Compare self-hosting Liso on Cloudflare Workers Free vs running Vaultwarden in Docker: zero VPS maintenance, R2 file storage, zero-email auth, and MCP.
+- [Liso vs 1Password](https://lisovault.com/vs/1password) ([Markdown](https://lisovault.com/vs/1password.md)): Compare Liso 2 vs 1Password: open-source AGPL/Apache code, free forever & $99 Lifetime plans, zero-email accounts, free self-hosting, and approval-gated MCP.
+- [Liso vs KeePassXC](https://lisovault.com/vs/keepassxc) ([Markdown](https://lisovault.com/vs/keepassxc.md)): Compare Liso 2 vs KeePassXC: both offer open-source zero-telemetry local storage, while Liso adds realtime WebSocket sync, shared vaults, chunked files, and MCP.
+- [Liso vs Proton Pass](https://lisovault.com/vs/proton-pass) ([Markdown](https://lisovault.com/vs/proton-pass.md)): Compare Liso 2 vs Proton Pass: standalone zero-email accounts, free Cloudflare self-hosting, XChaCha20-Poly1305 encryption, AI agent MCP, and pricing.
+- [Claude Code MCP Secrets](https://lisovault.com/guides/claude-code-mcp-secrets) ([Markdown](https://lisovault.com/guides/claude-code-mcp-secrets.md)): Connect Claude Code to your encrypted Liso vault with scoped la1 tokens, desktop biometric approvals, run_with_secrets output redaction, and local audit logs.
+- [Cursor MCP Secrets](https://lisovault.com/guides/cursor-mcp-secrets) ([Markdown](https://lisovault.com/guides/cursor-mcp-secrets.md)): Wire Cursor (~/.cursor/mcp.json) to Liso's 36-tool MCP server in one command with scoped la1 tokens, human approvals, and zero-exposure command execution.
+- [Cloudflare Self-Host Guide](https://lisovault.com/guides/cloudflare-workers-password-manager) ([Markdown](https://lisovault.com/guides/cloudflare-workers-password-manager.md)): Deploy Liso's AGPL-3.0 zero-knowledge sync server on Cloudflare Workers Free with Durable Objects, D1, and optional R2 in under 5 minutes—no VPS or Docker.
 
 ## Frequently Asked Questions
 
@@ -542,6 +550,671 @@ Open Settings → Account → Delete Account in the app. Liso deletes your Accou
 ### How do I contact Liso support or report a bug?
 
 For general help or billing questions email hello@lisovault.com. For bugs or feature requests open an issue on GitHub (https://github.com/Liso-Vault/liso/issues). For security vulnerabilities email security@lisovault.com privately—never open a public GitHub issue.
+
+
+---
+
+# Liso 2 vs Bitwarden
+
+> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/vs/bitwarden
+
+Both Liso 2 and Bitwarden are open-source, zero-knowledge password managers with free unlimited-device sync. Liso 2 differs by removing email logins (12-word BIP-39 phrase), encrypting with XChaCha20-Poly1305 + Argon2id via libsodium, adding a foldered encrypted file vault with local RAM previews, offering serverless Cloudflare Workers self-hosting, and shipping a 36-tool approval-gated MCP server for AI agents. Bitwarden remains stronger today if you need an established multi-year external audit history, $10/yr hosted TOTP, or enterprise SSO/SCIM.
+
+## Side-by-Side Comparison
+
+| Criterion | Liso 2 | Bitwarden |
+| --- | --- | --- |
+| Account identity | No email or username (UUIDv7 + 12-word BIP-39 recovery phrase) | Email address + master password |
+| Encryption & KDF | XChaCha20-Poly1305-IETF + Argon2id (64 MiB default) via libsodium | AES-256-CBC + HMAC-SHA256; PBKDF2 or Argon2id |
+| Open-source license | AGPL-3.0 (apps, extension, sync server) + Apache-2.0 (spec, CLI, SDKs) | GPL-3.0 (clients/core server) + source-available commercial server parts |
+| Encrypted file storage | Dedicated foldered file vault (10 GiB Premium / 5 GiB Lifetime), 64 KiB chunked AEAD, in-RAM previews | Per-item file attachments (1 GB included on Premium; extra storage add-on) |
+| Self-hosting architecture | Serverless Cloudflare Workers + Durable Objects + D1 + optional R2 (fits free tier, no VPS) | Official Docker stack (Linux VPS + MSSQL/Postgres) or community Vaultwarden |
+| AI Agent MCP & CLI | Built-in liso CLI + 36-tool liso mcp with scoped la1 tokens, desktop biometric/OS approvals, output redaction, audit log | Official CLI (bw) + @bitwarden/mcp-server (no native desktop biometric approval IPC) |
+| Built-in 2FA (TOTP) | Free on Self-Hosted & Device-Only; Premium ($19.99/yr) on Liso Cloud | Included in Bitwarden Premium (~$10/yr) or standalone Bitwarden Authenticator |
+| Individual & Lifetime pricing | Free ($0) · Premium $19.99/yr ($2.99/mo) · Lifetime $99 once | Free ($0) · Premium ~$10/yr · No lifetime tier |
+| Families pricing | $39.99/yr ($3.99/mo) for 6 accounts (10 GiB files each) | ~$40/yr for 6 users (1 GB shared + 1 GB personal attachments) |
+| Independent external audit | Internal self-audit complete; external crypto + sync audit planned before GA | Multiple annual independent third-party audits (Cure53, Insight Risk) |
+
+## Choose Liso 2 If
+
+- You want zero-email accounts so no inbox compromise or password-reset phishing vector exists.
+- You want a unified encrypted file vault (10 GiB Premium / 5 GiB Lifetime) with local in-RAM previews for PDFs, photos, Office docs, and code.
+- You want to self-host on Cloudflare Workers Free without paying for or patching a Linux VPS.
+- You use Claude Code, Cursor, VS Code, Windsurf, or Codex and want approval-gated MCP secrets access with hard blocks on master keys.
+- You prefer a $99 one-time Lifetime cloud tier instead of a recurring annual renewal.
+
+## Choose Bitwarden If
+
+- You require an established multi-year history of independent third-party audits today.
+- You want the lowest possible hosted cloud subscription price (~$10/yr for Bitwarden Premium with TOTP).
+- Your organization requires mature enterprise SSO, SCIM directory sync, or Bitwarden Secrets Manager for large teams.
+
+## Key Architectural Differences
+
+### Zero-email identity & recovery phrase rotation
+
+Bitwarden ties every account to an email address used to derive keys and receive security emails. Liso identifies accounts strictly with random UUIDv7 IDs and public keys. Your 12-word BIP-39 recovery phrase wraps a random 256-bit Account Master Key—meaning you can rotate an exposed recovery phrase in Settings → Security without changing your Liso ID, breaking shared vaults, or resetting Safety Numbers.
+
+### Integrated encrypted file vault vs item attachments
+
+Bitwarden treats files as attachments nested inside individual login items (1 GB on Premium). Liso 2 includes a dedicated foldered encrypted file vault backed by 64 KiB streaming XChaCha20-Poly1305 chunks with bound chunk-index AAD, 10 GiB on Premium (and each member of Liso Families), and local in-memory previews for PDFs, images, audio/video, Office files, archives, Markdown, and code.
+
+### Serverless Cloudflare self-hosting & AI agent approvals
+
+Bitwarden's official self-hosted deployment requires a Docker host and SQL database. Liso's AGPL-3.0 sync server deploys in 4 commands to Cloudflare Workers Free (Durable Objects + D1 + optional R2) with zero paywalls. For developers, liso mcp adds desktop biometric/OS confirmation dialogs, cryptographically bound la1 tokens, and run_with_secrets stdout/stderr redaction.
+
+## Migrating from Bitwarden to Liso 2
+
+Recommended export format: **Bitwarden JSON (recommended — preserves folders, custom fields, and TOTP URIs) or Bitwarden CSV**.
+
+1. In Bitwarden Web Vault or Desktop, go to Tools → Export Vault and export as unencrypted .json (preferred) or .csv.
+2. Open Liso 2 (Web, Desktop, Mobile, or CLI) and navigate to Settings → Import Items.
+3. Select your Bitwarden export file—Liso auto-detects Bitwarden format on-device and previews exact item, folder, and 2FA counts before writing.
+4. Confirm the import, verify your items and TOTP codes, and permanently delete the temporary unencrypted export file.
+
+## Liso vs Bitwarden FAQ
+
+### Can I import my Bitwarden folders and 2FA TOTP secrets into Liso 2?
+
+Yes. Exporting from Bitwarden in JSON format preserves item titles, usernames, passwords, URLs, notes, custom fields, folder hierarchy, and otpauth:// TOTP secrets. Liso parses the export strictly on your device and previews every item before committing.
+
+### Why is Liso Cloud Premium $19.99/yr when Bitwarden Premium is ~$10/yr?
+
+Liso Cloud Premium includes 10 GiB of encrypted file storage (up to 2 GiB/file), 100 owned vaults with unlimited sharing, built-in 2FA, Password Health, and Emergency Access—plus there is a $99 Lifetime option and 100% free unrestricted self-hosting on Cloudflare Workers Free.
+
+### Does Liso have the same third-party audit history as Bitwarden?
+
+No—not yet. Bitwarden has completed years of annual third-party audits. Liso 2 has completed an internal security self-audit across cryptography, sync, autofill, and MCP isolation, and an independent external audit of packages/crypto-spec and server/sync is planned before GA.
+
+### Are Liso's clients and sync server completely open source?
+
+Yes. The Flutter apps, Chrome/Firefox extension, and Cloudflare sync server are AGPL-3.0-only; the Vault v2 crypto specification, cross-platform test vectors, SDKs, CLI, MCP server, packs, and selfhost scripts are Apache-2.0.
+
+
+---
+
+# Liso Self-Hosted vs Vaultwarden
+
+> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/vs/vaultwarden
+
+Vaultwarden is the gold-standard community Rust server for self-hosting Bitwarden clients via Docker on a VPS or homelab. Liso's official AGPL-3.0 sync server takes a serverless edge approach: deploy directly to Cloudflare Workers Free (Durable Objects + D1 + optional R2) with no Linux VPS to patch, no reverse proxy or TLS renewals, zero license paywalls, native Safety Numbers vault sharing, and built-in liso mcp AI agent approvals.
+
+## Side-by-Side Comparison
+
+| Criterion | Liso 2 | Vaultwarden |
+| --- | --- | --- |
+| Hosting model | Serverless Cloudflare Worker (Durable Objects + D1 + optional R2) | Docker container / Rust binary on your Linux VPS, NAS, or homelab |
+| Monthly infrastructure cost | $0/mo on Cloudflare Workers Free (100k req/day) + 10 GB/mo free R2 ($0 egress) | $4–$10/mo VPS or existing homelab hardware + electricity/backups |
+| TLS, reverse proxy & OS patching | Handled automatically by Cloudflare edge (zero server OS maintenance) | You manage Caddy/Nginx/Traefik, TLS certificates, Linux updates, and firewall |
+| Official vs third-party server | First-party official sync server (server/sync, AGPL-3.0) tested with every client release | Unofficial community Rust reimplementation of the Bitwarden API |
+| Registration lockdown | REGISTRATION_MODE: owner (default, one-time setup QR), invite, or open | SIGNUPS_ALLOWED=false + Admin panel invitations |
+| Offline & air-gapped homelab | Runs locally via wrangler dev or This Device Only offline mode; production sync targets Cloudflare | Runs 100% inside a private LAN / Tailscale network with zero cloud dependency |
+| Encrypted file storage | Optional Cloudflare R2 binding (64 KiB chunked streaming AEAD, local RAM previews) | Local disk volume attachments inside Docker container |
+| Feature paywalls | None — 2FA, Password Health, Emergency Access, unlimited vaults & sharing all unlocked free | None — Bitwarden Premium/Organization features unlocked free |
+| Shared vault verification | X25519 sealed keys + out-of-band Safety Numbers + key rotation on removal | Bitwarden Organizations & Collections |
+| AI Agent MCP & CLI | Native liso CLI + 36-tool approval-gated liso mcp server included | Bitwarden CLI + community/official MCP wrappers |
+
+## Choose Liso 2 If
+
+- You want $0 self-hosting without maintaining a Linux VPS, Docker daemon, reverse proxy, or SSL certificates.
+- You want a first-party, officially supported AGPL-3.0 sync server guaranteed to stay in sync with mobile, desktop, web, and CLI releases.
+- You want built-in encrypted file previews backed by Cloudflare R2 (10 GB free, zero egress fees).
+- You want zero-email accounts, Safety Numbers for family sharing, and native approval-gated MCP for AI coding agents.
+
+## Choose Vaultwarden If
+
+- You want 100% on-premise LAN-only hosting on a Raspberry Pi, Synology NAS, or home server with zero Cloudflare dependency.
+- You already have a mature Docker/Proxmox homelab stack with automated local SQLite/Postgres backups.
+- You specifically want to use Bitwarden's existing desktop/mobile/browser ecosystem.
+
+## Key Architectural Differences
+
+### Zero-ops Cloudflare Workers Free vs VPS operations
+
+Running Vaultwarden safely requires a VPS or home server with reverse proxy (Caddy/Nginx), automated backups, fail2ban/firewall rules, and OS security updates. Liso's sync server runs on per-account and per-vault SQLite Durable Objects with WebSocket hibernation, so idle connections cost nothing and a personal or family server fits cleanly inside Cloudflare's free tier.
+
+### First-party protocol parity & zero-knowledge guarantees
+
+Because Liso's server/sync is the exact same open-source codebase that powers Liso Cloud (minus the closed billing/quota PolicyHook), self-hosters never face API drift or broken client updates. Even though your Worker runs on Cloudflare's edge, every vault record, title, 2FA secret, and 64 KiB file chunk is encrypted on your device with XChaCha20-Poly1305 before transmission.
+
+### Locking down sign-ups with one-time setup QR codes
+
+Running selfhost/deploy.sh provisions D1, applies SQL migrations, deploys your Worker in REGISTRATION_MODE=owner by default, and prints a one-time setup code and QR code. Once you enroll your admin account, nobody else can register without an explicit invite code you mint.
+
+## Migrating from Vaultwarden to Liso 2
+
+Recommended export format: **Bitwarden / Vaultwarden JSON export**.
+
+1. Deploy your own Liso server in under 5 minutes with selfhost/deploy.sh (or start on Liso Cloud / This Device Only).
+2. In your Vaultwarden Web Vault, go to Tools → Export Vault and save as .json.
+3. Open Liso 2, connect to your self-hosted Worker URL, and go to Settings → Import Items.
+4. Select the Vaultwarden JSON export, review the preview (items, folders, 2FA secrets), commit, and securely erase the export file.
+
+## Liso vs Vaultwarden FAQ
+
+### Does Cloudflare ever see my passwords if I self-host Liso on Cloudflare Workers?
+
+No. Everything—passwords, notes, item titles, TOTP secrets, and 64 KiB file chunks—is encrypted on your device using XChaCha20-Poly1305 before leaving the client. Your Cloudflare Worker and Durable Objects only store authenticated ciphertext and operational sync metadata.
+
+### Can I self-host Liso on Docker without Cloudflare?
+
+Today Liso's production sync server is built natively for Cloudflare Workers, Durable Objects, D1, and optional R2 (you can also run it locally with wrangler dev or use completely offline This Device Only mode). If strict LAN-only Docker hosting without Cloudflare is a hard requirement, Vaultwarden is a better fit today.
+
+### How much traffic does Cloudflare Workers Free allow for a family Liso server?
+
+Cloudflare Workers Free includes 100,000 requests/day and D1 databases up to 500 MB, while Durable Object WebSocket hibernation avoids idle duration charges. For typical personal or 6-person family vault syncing, usage stays well within the free tier.
+
+### Are 2FA codes, Password Health, and Emergency Access unlocked on self-hosted Liso?
+
+Yes. Self-hosted Liso uses the open-source AGPL-3.0 PolicyHook default with zero paywalls, zero license keys, and every client capability enabled free.
+
+
+---
+
+# Liso 2 vs 1Password
+
+> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/vs/1password
+
+1Password is a polished, proprietary password manager with a strong enterprise track record, SOC 2 Type II compliance, and mature SCIM/SSO tooling. Liso 2 is a verifiable open-source alternative (AGPL-3.0 apps/sync, Apache-2.0 crypto spec/SDKs/CLI) with a free forever tier, a $99 Lifetime plan, free Cloudflare self-hosting, zero app telemetry, a 10 GiB encrypted file vault, and native approval-gated MCP access for AI coding agents.
+
+## Side-by-Side Comparison
+
+| Criterion | Liso 2 | 1Password |
+| --- | --- | --- |
+| Source code & verifiability | 100% open-source clients, sync server, byte-level crypto spec, and cross-platform test vectors | Proprietary (closed-source clients and cloud infrastructure) |
+| Free forever tier | Yes — unlimited passwords & devices on Liso Cloud Free, plus free unrestricted Self-Hosted & Device-Only | No free tier (14-day trial only, then paid subscription required) |
+| Individual & Lifetime pricing | Free ($0) · Premium $19.99/yr ($2.99/mo) · Lifetime $99 once | Individual ~$35.88/yr ($2.99/mo billed annually) · No lifetime option |
+| Family pricing | Liso Families $39.99/yr for up to 6 private accounts (10 GiB files each) | Families ~$59.88/yr for up to 5 users (1 GB document storage each) |
+| Account identity & recovery | No email required; 12-word BIP-39 recovery phrase + printable Emergency Kit PDF | Email address + 34-character Secret Key + account password + Emergency Kit |
+| Self-hosting & offline mode | Full Cloudflare Workers self-hosting OR completely offline This Device Only mode | 1Password Cloud only (no self-hosting or standalone offline vault mode in 1Password 8) |
+| Encrypted file storage | 10 GiB Premium / 5 GiB Lifetime (up to 2 GiB/file) with local RAM previews for PDFs, media, Office, code | 1 GB document storage on Individual/Families |
+| CLI & AI Agent MCP | Apache-2.0 liso CLI + built-in 36-tool liso mcp with scoped la1 tokens, biometric/OS approvals, output redaction | Official op CLI + Service Accounts + community MCP wrappers |
+| App analytics & telemetry | Zero analytics, ads, or crash-reporting SDKs in any app, extension, CLI, or web vault | Diagnostic telemetry enabled with opt-out settings |
+| Enterprise compliance & audits | Internal self-audit complete; external crypto/sync audit planned before GA; consumer/dev focused | SOC 2 Type II, ISO 27001, SCIM/SSO, Travel Mode, and a decade+ of external audits |
+
+## Choose Liso 2 If
+
+- You want verifiable open-source cryptography (XChaCha20-Poly1305 + Argon2id via libsodium) instead of trusting closed-source binaries.
+- You want a free forever sync tier, a lower-cost Premium ($19.99/yr) / Families ($39.99/yr for 6) plan, or a $99 one-time Lifetime option.
+- You want to self-host on your own Cloudflare account or run strictly offline without cloud lock-in.
+- You want 10× more encrypted file storage (10 GiB vs 1 GB) with local in-RAM previews and zero telemetry in any app.
+- You want native human-approved MCP integration for Claude Code, Cursor, VS Code, Windsurf, or Codex.
+
+## Choose 1Password If
+
+- You are buying for a company that requires SOC 2 Type II, SCIM/Okta/Entra ID directory sync, or Extended Access Management.
+- You want mature Travel Mode, Watchtower business admin dashboards, and a long-established commercial vendor SLA.
+- You rely on 1Password's SSH agent / Git commit signing integrations today.
+
+## Key Architectural Differences
+
+### Open-source verifiability vs proprietary trust
+
+1Password publishes a respected security design whitepaper, but its clients and servers remain closed source. Liso publishes the complete Vault v2 specification (packages/crypto-spec/SPEC.md), shared cross-platform JSON test vectors verified identically in Dart and TypeScript, and the full AGPL-3.0 source for every client and sync server.
+
+### 10 GiB encrypted file vault & zero-lock-in self-hosting
+
+1Password 8 removed local-only vaults and caps Individual storage at 1 GB. Liso 2 gives you three first-class modes—Liso Cloud (10 GiB files on Premium and per Families member), free unrestricted Cloudflare self-hosting (with optional R2), or offline This Device Only—and lets you export encrypted .liso backups or standard CSV/JSON anytime.
+
+### Native approval-gated MCP vs CLI wrappers
+
+Both tools offer strong developer CLIs (liso run and op run) to inject secrets without .env files. Liso goes further for AI coding agents by baking a 36-tool MCP server directly into liso with scoped la1 tokens, desktop biometric or native OS confirmation dialogs, output redaction in run_with_secrets, and a hash-chained local audit log.
+
+## Migrating from 1Password to Liso 2
+
+Recommended export format: **1Password .1pux export (recommended — preserves custom fields, tags, and 2FA secrets) or 1Password CSV**.
+
+1. In the 1Password desktop app, select your vault and choose File → Export → 1Password Unencrypted Export (.1pux).
+2. Open Liso 2 and go to Settings → Import Items (or run liso import in the CLI).
+3. Choose your .1pux file—Liso parses it locally on your device and shows a preview of logins, cards, notes, tags, and TOTP codes.
+4. Confirm the import, verify your entries, and securely delete the temporary .1pux file.
+
+## Liso vs 1Password FAQ
+
+### Does Liso have an Emergency Kit like 1Password?
+
+Yes. When you create a Liso 2 vault, Liso generates a printable Emergency Kit PDF containing your 12-word BIP-39 recovery phrase and account details so you can store an offline backup safely.
+
+### How much cheaper is Liso Families than 1Password Families?
+
+Liso Families is $39.99/year (or $3.99/month) for up to 6 private accounts—each with 10 GiB of encrypted files, built-in 2FA, Password Health, and Emergency Access—compared to roughly $59.88/year for 5 users on 1Password Families.
+
+### Can I import 1Password .1pux files directly into Liso?
+
+Yes. Liso 2 includes a declarative on-device 1Password importer supporting .1pux and CSV exports with preview-before-commit.
+
+### Does Liso support SSH agent forwarding like 1Password?
+
+Liso 2 focuses on logins, custom templates, 2FA, encrypted files, liso run secret injection, and 36-tool approval-gated MCP access for AI agents. If native OS SSH agent key signing is your primary workflow, 1Password remains ahead there today.
+
+
+---
+
+# Liso 2 vs KeePassXC
+
+> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/vs/keepassxc
+
+KeePassXC is the gold standard for single-file (.kdbx) offline password storage with zero telemetry and decades of ecosystem tooling. Liso 2 preserves that local-first, zero-app-telemetry foundation—including an offline This Device Only mode—while eliminating .kdbx sync conflicts through per-record encrypted realtime WebSocket sync (on Liso Cloud or your own Cloudflare Worker), chunked encrypted file previews, QR device pairing, Safety Number vault sharing, and an approval-gated MCP server.
+
+## Side-by-Side Comparison
+
+| Criterion | Liso 2 | KeePassXC |
+| --- | --- | --- |
+| Storage & sync model | Local encrypted SQLite + per-record CRDT/optimistic-locked WebSocket sync (Cloud, Self-Host, or Offline) | Single encrypted .kdbx database file; DIY sync via Syncthing, WebDAV, iCloud, or Dropbox |
+| Multi-device sync conflicts | Record-level sync with 20-version / 90-day revision history—no whole-file merge conflicts | Editing on two devices offline can produce conflicted .kdbx copies requiring manual merge |
+| Encryption & KDF | XChaCha20-Poly1305-IETF + Argon2id (64 MiB default) via libsodium | AES-256 / ChaCha20 / Twofish + Argon2id / Argon2d (.kdbx v4) |
+| Mobile & web support | First-party iOS, Android, macOS, Web (app.lisovault.com), plus Windows/Linux/Extension rolling out | Desktop-only (Windows/macOS/Linux); mobile relies on third-party apps (KeePassDX, Strongbox, Keepassium) |
+| Encrypted file vault | Streaming 64 KiB chunked AEAD files (up to 2 GiB/file) with local RAM previews—doesn't bloat vault DB | Binary attachments embedded directly inside the single .kdbx file (slows sync for large files) |
+| Shared vaults & Emergency Access | Role-based shared vaults (X25519 sealed keys + Safety Numbers) + Emergency Access (up to 5 contacts) | Shared .kdbx files with shared master password/keyfile (no granular per-member revocation or roles) |
+| Device onboarding | 12-word BIP-39 phrase OR hardened QR pairing (ephemeral X25519 + 6-digit HMAC confirmation) | Manually copy .kdbx file + optional keyfile to each device |
+| AI Agent MCP & CLI | Built-in liso CLI + 36-tool liso mcp with scoped tokens, biometric/OS approvals, and audit log | keepassxc-cli (no native approval-gated MCP server) |
+| Client telemetry | Zero analytics, ads, or crash SDKs in any Liso app, extension, CLI, or web vault | Zero telemetry |
+| Price | $0 forever (Offline, Self-Hosted, or Cloud Free) · Optional Cloud Premium $19.99/yr / Lifetime $99 | $0 (open source; some third-party iOS/macOS clients charge separately) |
+
+## Choose Liso 2 If
+
+- You want KeePassXC's zero-telemetry, local-first ethos without managing Syncthing/WebDAV .kdbx sync conflicts across phone and desktop.
+- You want first-party apps across Web, iOS, Android, and desktop backed by a single verified libsodium engine.
+- You want to store large encrypted files (PDFs, scans, media up to 2 GiB) without bloating a single database file.
+- You want shared vaults with Owner/Admin/Editor/Viewer roles, Safety Numbers, and Emergency Access.
+- You want a built-in, human-approved MCP server for AI coding agents.
+
+## Choose KeePassXC If
+
+- You strictly want the decades-old open .kdbx file format compatible with dozens of independent clients (KeePassDX, Strongbox, Keepassium).
+- You want hardware YubiKey HMAC-SHA1 challenge-response database unlock on an air-gapped desktop with zero server component.
+- You already have a Syncthing/Nextcloud workflow that fits your needs.
+
+## Key Architectural Differences
+
+### Record-level encrypted sync vs whole-file .kdbx syncing
+
+Because KeePassXC stores everything in one .kdbx file, editing a login on your phone and desktop simultaneously over Dropbox or Syncthing can create conflict copies. Liso encrypts every item, folder, and 64 KiB file chunk individually with XChaCha20-Poly1305 and syncs deltas in real time with optimistic locking and 20-version history—either on Liso Cloud or your own Cloudflare Worker.
+
+### True role-based vault sharing without sharing master passwords
+
+Sharing passwords with a spouse or teammate in KeePass usually means sharing a single .kdbx database password. Liso seals each shared vault's symmetric key directly to every member's X25519 public key, verifies identities with Safety Numbers, supports Owner/Admin/Editor/Viewer roles, and rotates the vault key automatically when a member is removed.
+
+### Offline This Device Only mode stays 100% free
+
+If you never want a sync server at all, Liso's This Device Only mode keeps your vault strictly inside a local encrypted SQLite database with built-in 2FA codes, Password Health, and encrypted .liso backups unlocked forever at $0.
+
+## Migrating from KeePassXC to Liso 2
+
+Recommended export format: **KeePass / KeePassXC XML 2.x export (recommended — preserves groups, custom attributes, and TOTP) or CSV**.
+
+1. In KeePassXC, open your database and go to Database → Export → XML File (KeePass 2.x format).
+2. Open Liso 2 (This Device Only, Self-Hosted, or Liso Cloud) and go to Settings → Import Items.
+3. Select the KeePass XML file—Liso auto-detects groups/folders, logins, notes, and TOTP secrets locally and shows a preview before committing.
+4. Confirm the import and securely delete the temporary unencrypted XML export.
+
+## Liso vs KeePassXC FAQ
+
+### Can I use Liso completely offline like KeePassXC?
+
+Yes. Choose This Device Only during setup and Liso never connects to a sync server. Every local feature—including 2FA TOTP codes and Password Health—is free with no paywalls, and you can export passphrase-encrypted .liso backups anytime.
+
+### Does Liso import KeePassXC .xml exports with folder hierarchy?
+
+Yes. Liso's KeePass XML importer maps KeePass groups to Liso folders and imports logins, notes, custom fields, and TOTP secrets strictly on your device.
+
+### Why does Liso use a 12-word recovery phrase instead of a .kdbx keyfile?
+
+A standard BIP-39 12-word phrase (24-word optional) is easy to write down or print on your Emergency Kit PDF and lets you restore your encrypted account across Web, mobile, desktop, and CLI without transferring binary keyfiles.
+
+### Can I leave Liso later without vendor lock-in?
+
+Yes. Export anytime as an encrypted .liso backup or unencrypted JSON/CSV, and Liso's clients, format spec, and sync server are open source.
+
+
+---
+
+# Liso 2 vs Proton Pass
+
+> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/vs/proton-pass
+
+Proton Pass is an open-source password manager tightly integrated with the Proton ecosystem (Proton Mail, VPN, Drive, and SimpleLogin email aliases) with free cloud TOTP and a Cure53 audit. Liso 2 is built for users who want standalone zero-email identity (not tied to any email account), free unrestricted self-hosting on Cloudflare Workers, completely offline device-only mode, lower standalone pricing ($19.99/yr Premium, $39.99/yr Families for 6), and a built-in 36-tool approval-gated MCP server for AI agents.
+
+## Side-by-Side Comparison
+
+| Criterion | Liso 2 | Proton Pass |
+| --- | --- | --- |
+| Account identity & ecosystem | Standalone zero-email account (random UUIDv7 + 12-word BIP-39 recovery phrase) | Requires a Proton account (tied to Proton ecosystem login) |
+| Self-hosting & offline mode | Free unrestricted Cloudflare Workers self-hosting OR completely offline This Device Only mode | Proton Cloud only (no self-hosting) |
+| Cryptography | XChaCha20-Poly1305-IETF + Argon2id (64 MiB) via libsodium (public SPEC.md + shared test vectors) | AES-256-GCM + OpenPGP (Argon2 / bcrypt) |
+| Encrypted file storage | Foldered encrypted file vault (10 GiB Premium & per Families seat / 5 GiB Lifetime) with local RAM previews | File attachments (10 GB on Pass Plus) |
+| Built-in 2FA (TOTP) | Free on Self-Hosted & Device-Only; Premium ($19.99/yr) on Liso Cloud | Included on Free & Pass Plus (up to 3/unlimited depending on tier) |
+| Hide-My-Email aliases | Not bundled (pair with any external alias service) | Built-in SimpleLogin aliases (10 Free / unlimited on Pass Plus) |
+| AI Agent MCP & CLI | Apache-2.0 liso CLI + 36-tool liso mcp with scoped la1 tokens, biometric/OS approvals, output redaction | CLI beta; no built-in human-approved MCP server |
+| Individual & Lifetime pricing | Free ($0) · Premium $19.99/yr ($2.99/mo) · Lifetime $99 once | Free ($0) · Pass Plus ~$35.88/yr (promos vary) · Occasional Lifetime promos |
+| Family pricing | Liso Families $39.99/yr for 6 accounts (10 GiB files each) | Pass Family ~$59.88/yr for 6 users |
+| Independent external audit | Internal self-audit complete; external crypto + sync audit planned before GA | Independently audited by Cure53 |
+
+## Choose Liso 2 If
+
+- You want a standalone vault with zero email dependency rather than tying passwords to an email provider.
+- You want the freedom to self-host on Cloudflare Workers Free or run completely offline on your device.
+- You want lower standalone annual pricing ($19.99/yr Premium, $39.99/yr Families for 6) or a standard $99 Lifetime plan.
+- You want zero telemetry SDKs compiled into any client build and a built-in approval-gated MCP server for AI coding agents.
+
+## Choose Proton Pass If
+
+- You already pay for Proton Unlimited and want bundled Mail, VPN, Drive, and unlimited SimpleLogin Hide-My-Email aliases.
+- You want built-in email aliasing inside your password manager.
+- You require a completed Cure53 external audit report today.
+
+## Key Architectural Differences
+
+### Standalone zero-email vaults vs single-provider bundles
+
+Putting your email, recovery inbox, and password vault under a single account increases blast radius if that account is ever locked or compromised. Liso decouples your vault from email completely—no email address is stored, and you can move between Liso Cloud, your own Cloudflare Worker, and local-only storage whenever you choose.
+
+### Self-hosting and offline freedom
+
+Proton Pass is open source on the client side, but sync requires Proton's hosted servers. Liso open-sources its sync server too (AGPL-3.0) so you can run the entire stack on your own Cloudflare account for $0 with every feature unlocked.
+
+### Built for developers and AI coding assistants
+
+Liso ships a native Apache-2.0 CLI (liso run) and a 36-tool MCP server (liso mcp) that gives Claude Code, Cursor, VS Code, Windsurf, and Codex scoped, human-approved access to non-sensitive project vaults while cryptographically hard-blocking recovery phrases and master passwords.
+
+## Migrating from Proton Pass to Liso 2
+
+Recommended export format: **Proton Pass JSON / ZIP export (recommended) or CSV**.
+
+1. In Proton Pass (Web, Extension, or Desktop), go to Settings → Export and choose JSON (unencrypted ZIP) or CSV.
+2. Open Liso 2 and navigate to Settings → Import Items.
+3. Select your Proton Pass export—Liso auto-detects Proton Pass format on-device and previews vaults, logins, notes, and TOTP codes.
+4. Confirm the import and securely delete the temporary export archive.
+
+## Liso vs Proton Pass FAQ
+
+### Can I migrate directly from Proton Pass to Liso 2?
+
+Yes. Liso 2 includes a dedicated on-device Proton Pass importer supporting Proton Pass JSON/ZIP and CSV exports with preview-before-commit.
+
+### Does Liso offer email aliases like Proton Pass / SimpleLogin?
+
+No. Liso stays focused on end-to-end encrypted passwords, 2FA, files, sharing, self-hosting, and CLI/MCP secrets workflows—you can pair it with SimpleLogin, Addy.io, DuckDuckGo Email Protection, or Fastmail masked emails.
+
+### Does Liso have a permanent Lifetime plan?
+
+Yes. Liso Cloud Lifetime is $99 one-time for 1 account, including 5 GiB of encrypted files (800 MiB/file), 50 owned vaults, built-in 2FA, Password Health, Emergency Access, and unlimited sharing.
+
+### Does Liso Cloud store my email address for billing?
+
+Liso accounts have no email address. App Store / Google Play purchases validate via RevenueCat using only your random Liso account ID; Web/Desktop purchases use Dodo Payments as Merchant of Record for tax receipts while linking your plan strictly to your random account ID.
+
+
+---
+
+# How to Give Claude Code Access to Secrets Safely (Without .env Files)
+
+> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/guides/claude-code-mcp-secrets
+
+Pasting API keys into plaintext .env files or Claude Code's chat context exposes production credentials to prompt injection, git leaks, and cloud conversation logs. With liso mcp, you configure Claude Code in one command using a scoped la1.<id>.<key> agent token restricted to specific vaults or folders, require human biometric/OS approval before secret reads, inject keys directly into child processes via run_with_secrets (with automatic stdout/stderr redaction), and hard-block your recovery phrase and master password at the cryptographic layer.
+
+## Step-by-Step Setup
+
+### Step 1: Install the liso CLI and unlock a session
+
+Install the signed Apache-2.0 liso binary, sign in via QR pairing (liso login --qr) or your 12-word recovery phrase, and export a time-limited session key (12h max / 2h idle default).
+
+```bash
+# Install liso CLI (verifies SHA-256 and optional Sigstore cosign)
+curl -fsSLO https://raw.githubusercontent.com/Liso-Vault/liso/main/dart/cli/install/install.sh
+bash install.sh --require-cosign
+
+# Pair with your unlocked Liso app and start a local session
+liso login --qr
+export LISO_SESSION="$(liso unlock --raw)"
+```
+
+### Step 2: Create a least-privilege profile for Claude Code
+
+Scope Claude Code strictly to a non-production vault, folder, or tag—and enable --exec so Claude can run commands with injected secrets without reading raw values into context.
+
+```bash
+# Restrict Claude Code to the "Staging" folder in your "Work" vault
+liso mcp profile add claude-dev \
+  --vault Work \
+  --folder Staging \
+  --exec \
+  --approval first-use \
+  --ttl 12h
+```
+
+### Step 3: Write Claude Code's MCP config automatically
+
+Run liso mcp setup to mint a cryptographically bound la1.<id>.<key> token for that profile, back up ~/.claude.json, and merge the liso MCP server entry with private 0600 file permissions.
+
+```bash
+liso mcp setup \
+  --client claude-code \
+  --profile claude-dev \
+  --create-token \
+  --write
+```
+
+### Step 4: Link desktop biometric approvals and run doctor
+
+Optionally link the Liso desktop app over HMAC-SHA256 local IPC for Touch ID / biometric confirmations (otherwise Liso falls back to a native macOS/Linux/Windows OS dialog), then verify with liso mcp doctor.
+
+```bash
+# Route approvals to the Liso desktop app (optional; native OS dialog works out of the box)
+liso mcp link-app
+
+# Verify account, token validity, approver health, and ~/.claude.json wiring
+liso mcp doctor
+```
+
+### Step 5: Use run_with_secrets and audit every call locally
+
+Ask Claude Code to execute deploy or test commands via run_with_secrets with liso:// references so credentials never enter the LLM transcript, and inspect the hash-chained local audit log anytime.
+
+```bash
+# Tail the hash-chained local audit log (never uploaded to any server)
+liso mcp audit tail
+
+# Immediately revoke every active session key and agent token on this machine
+liso lock
+```
+
+## Security Model & Threat Defenses
+
+| Threat / Scenario | How Liso 2 Mitigates It |
+| --- | --- |
+| Prompt injection asks Claude for your recovery phrase | Hard-blocked in every mode (even --approval none): arguments, labels, BIP-39 checksums against your Recovery Auth key, Argon2id password slot, and encoded in-memory keys are all blocked before output. |
+| Agent prints an injected API key to stdout/stderr | run_with_secrets injects liso:// secrets into argv (no shell), strips LISO_* env vars, and redacts raw, base64, URL-encoded, JSON-escaped, and hex forms of every secret from command output. |
+| Compromised script tries to run liso export with the agent token | Normal CLI commands reject la1.<id>.<key> tokens with exit code 8. Editing the profile policy on disk invalidates the token's authenticated XChaCha20 kid hash. |
+| Agent probes for secrets in your personal or finance vaults | Items outside the profile's --vault / --folder / --tag scope return identical not-found responses so the agent cannot enumerate restricted vaults. |
+
+## Claude Code MCP Secrets FAQ
+
+### Where does liso mcp setup write Claude Code's configuration?
+
+liso mcp setup --client claude-code --create-token --write backs up ~/.claude.json, merges the liso MCP server entry with your scoped LISO_AGENT_TOKEN, and enforces private 0600 file permissions.
+
+### Does Claude Code ever see my master password or Liso session key?
+
+No. Claude Code only receives a scoped la1.<id>.<key> agent token bound to a single profile's vault/folder/tag rules and TTL. Your master password, recovery phrase, and full LISO_SESSION never enter Claude Code's environment.
+
+### What happens if I don't have the Liso desktop app running during a Claude Code session?
+
+Liso falls back automatically from desktop app IPC to a native OS confirmation dialog (osascript on macOS, zenity/kdialog on Linux, MessageBoxTimeoutW on Windows) that defaults to Deny after 60 seconds. If no interactive approver is reachable, requests fail closed.
+
+### Can I use the same Liso MCP setup with OpenAI Codex CLI or Windsurf too?
+
+Yes. liso mcp setup supports claude-code, claude-desktop, cursor, vscode, windsurf, and codex—you can mint separate scoped profiles and tokens for each AI coding tool.
+
+
+---
+
+# How to Use Liso MCP in Cursor Without Plaintext .env Files
+
+> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/guides/cursor-mcp-secrets
+
+AI IDEs like Cursor index workspace files and invoke terminal tools constantly—making plaintext .env files a high-risk target for accidental prompt inclusion or git commits. Liso's built-in Apache-2.0 liso mcp server connects directly to ~/.cursor/mcp.json in one command, confining Cursor to scoped vaults or folders, prompting you via biometric/OS dialog before sensitive reads, and injecting secrets into test or deploy commands with automatic output redaction.
+
+## Step-by-Step Setup
+
+### Step 1: Install liso CLI and authenticate your machine
+
+Install the signed liso binary and link your device via QR code pairing or your 12-word recovery phrase.
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/Liso-Vault/liso/main/dart/cli/install/install.sh
+bash install.sh --require-cosign
+liso login --qr
+export LISO_SESSION="$(liso unlock --raw)"
+```
+
+### Step 2: Create a scoped Cursor MCP profile
+
+Create a dedicated profile limited to your development folder or tag so Cursor can never touch personal logins, banking cards, or production keys.
+
+```bash
+liso mcp profile add cursor-dev \
+  --vault Work \
+  --folder Development \
+  --tag agent \
+  --exec \
+  --approval first-use \
+  --ttl 8h
+```
+
+### Step 3: Configure ~/.cursor/mcp.json automatically
+
+Run liso mcp setup --client cursor to mint the profile-bound la1.<id>.<key> token, back up your existing Cursor MCP config, and write the entry with 0600 permissions.
+
+```bash
+liso mcp setup \
+  --client cursor \
+  --profile cursor-dev \
+  --create-token \
+  --write
+```
+
+### Step 4: Verify with liso mcp doctor and reload Cursor
+
+Run liso mcp doctor to verify your token, profile scope, and approver path (Liso desktop IPC or native OS dialog), then reload Cursor's MCP servers.
+
+```bash
+liso mcp link-app   # optional: biometric approval in Liso desktop app
+liso mcp doctor
+liso mcp audit tail
+```
+
+## Security Model & Threat Defenses
+
+| Threat / Scenario | How Liso 2 Mitigates It |
+| --- | --- |
+| Workspace indexing sweeps up plaintext .env secrets | Store dev/staging secrets in your encrypted Liso vault instead of on-disk .env files, and run build/test commands via liso run or MCP run_with_secrets. |
+| Cursor calls a secret tool unexpectedly during Composer / Agent mode | Default --approval first-use (or --approval each for strict mode) triggers a Liso desktop biometric prompt or native OS dialog before releasing any secret. |
+| Need to connect VS Code or Windsurf alongside Cursor | Create separate profiles per editor (--client vscode writes User/mcp.json; --client windsurf writes ~/.codeium/windsurf/mcp_config.json) so you can revoke one without affecting the others. |
+| End-of-day security hygiene on a shared laptop | Run liso lock to wipe the local session key and immediately revoke every active agent token across Cursor, Claude Code, and VS Code. |
+
+## Cursor MCP Secrets FAQ
+
+### Does liso mcp setup overwrite my existing MCP servers in ~/.cursor/mcp.json?
+
+No. liso mcp setup creates a backup of ~/.cursor/mcp.json first and merges only the liso server entry cleanly while keeping all your other MCP servers intact.
+
+### Can Cursor create or update dev credentials in Liso as well as read them?
+
+Only if you explicitly pass --write on the profile. By default profiles are read-only, and even with --write, creates and destructive actions ask for your explicit approval every time.
+
+### Does Liso work with Cursor over Streamable HTTP as well as stdio?
+
+Yes. Standard stdio is configured automatically by liso mcp setup, and liso mcp --http also supports Streamable HTTP bound strictly to 127.0.0.1 with bearer token and Host/Origin checks.
+
+### Are MCP calls uploaded to Liso Cloud or any analytics service?
+
+Never. The liso CLI and MCP server contain zero analytics or telemetry, and the hash-chained MCP audit log stays strictly on your local disk.
+
+
+---
+
+# How to Self-Host a Zero-Knowledge Password Manager on Cloudflare Workers Free
+
+> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/guides/cloudflare-workers-password-manager
+
+Most self-hosted password managers require an always-on Linux VPS, Docker Compose, reverse proxy, TLS certificate automation, and database backups. Liso's official AGPL-3.0 sync server (server/sync) runs natively on Cloudflare Workers Free using per-account and per-vault SQLite Durable Objects, D1 lookup indexes, and optional R2 storage (10 GB/mo free, $0 egress)—with zero paywalls, zero license keys, and every Liso 2 feature unlocked free.
+
+## Step-by-Step Setup
+
+### Step 1: Clone Liso and install dependencies
+
+Ensure Node.js 24+, pnpm 12, and a free Cloudflare account are ready, then clone the public Liso-Vault/liso repository.
+
+```bash
+git clone https://github.com/Liso-Vault/liso.git
+cd liso
+pnpm install
+```
+
+### Step 2: Authenticate Wrangler with Cloudflare
+
+Log in with Cloudflare's official Wrangler CLI so selfhost/deploy.sh can provision your D1 database and deploy the Worker.
+
+```bash
+pnpm --dir server/sync exec wrangler login
+```
+
+### Step 3: Run selfhost/deploy.sh to provision & deploy
+
+The script creates your D1 index database, runs SQL migrations, generates random signing secrets, deploys the Worker with AccountDO/VaultDO/PairingDO Durable Objects in REGISTRATION_MODE=owner, and prints a one-time setup code and QR code.
+
+```bash
+selfhost/deploy.sh
+# Optional: custom Worker name or dry run first
+# selfhost/deploy.sh --name my-liso-vault --dry-run
+```
+
+### Step 4: Optionally enable Cloudflare R2 for encrypted files
+
+R2 is optional—without it, passwords, 2FA, sharing, CLI, and MCP work immediately. To enable encrypted 64 KiB chunked file storage (10 GB/mo free, $0 egress), create an R2 bucket and uncomment the r2_buckets binding in selfhost/wrangler.selfhost.jsonc before redeploying.
+
+```bash
+pnpm --dir server/sync exec wrangler r2 bucket create liso-vault-files
+# Uncomment the r2_buckets block in selfhost/wrangler.selfhost.jsonc, then redeploy:
+selfhost/deploy.sh
+```
+
+### Step 5: Connect Liso apps, extension, and CLI
+
+Open Liso on Web (app.lisovault.com), iOS, Android, macOS, or CLI, pick Self-Hosted Server, scan your printed QR code (or paste your Worker URL + one-time setup code), and save your Emergency Kit PDF.
+
+```bash
+# Verify your deployed server health & capabilities
+curl -sS https://<your-worker>.workers.dev/v1/meta
+```
+
+## Security Model & Threat Defenses
+
+| Threat / Scenario | How Liso 2 Mitigates It |
+| --- | --- |
+| Unauthorized strangers try to register on your public *.workers.dev URL | Default REGISTRATION_MODE=owner accepts only the one-time setup code printed at deploy time. After creating your admin account, new accounts require explicit invite codes you mint. |
+| Cloudflare or an attacker inspects D1, Durable Objects, or R2 | Vault records, titles, 2FA secrets, notes, and 64 KiB file chunks are encrypted on your device with XChaCha20-Poly1305 before upload. The server never receives your master password, recovery phrase, or plaintext keys. |
+| Idle WebSocket connections blow through free-tier Durable Object limits | AccountDO uses Cloudflare WebSocket Hibernation (1 hibernated socket per active device), incurring zero duration charges while idle. |
+| Cost surprises from file downloads across devices | Cloudflare R2 charges $0 egress and includes 10 GB/month free storage—making personal and family encrypted file syncing free. |
+
+## Cloudflare Self-Host Guide FAQ
+
+### Does self-hosting Liso on Cloudflare really cost $0/month?
+
+Yes for personal and family use. Cloudflare Workers Free includes 100,000 requests/day, SQLite Durable Objects with WebSocket hibernation, D1 up to 500 MB, and optional R2 with 10 GB/month free storage and $0 egress.
+
+### How do I invite my spouse or family members to my self-hosted server?
+
+In default REGISTRATION_MODE=owner, your admin account can mint one-time invite codes via POST /v1/registration-invites (or switch to REGISTRATION_MODE=invite so any member can invite others). Each family member gets their own zero-knowledge account and recovery phrase.
+
+### Can I use the official App Store, Google Play, and app.lisovault.com apps with my self-hosted Worker?
+
+Yes. Every official Liso app, browser extension, and the liso CLI supports choosing a custom Self-Hosted Server URL (and turns off all Liso Cloud billing code when pointed at a self-hosted server).
+
+### How does this compare to self-hosting Vaultwarden in Docker?
+
+Cloudflare Workers eliminates Linux VPS costs, Docker management, reverse proxies, and TLS renewals, and stays 100% aligned with Liso's official clients. If you specifically want air-gapped LAN-only Docker hosting without Cloudflare, see our Liso vs Vaultwarden comparison.
 
 
 ---

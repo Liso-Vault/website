@@ -225,7 +225,7 @@ export default function Layout({ children, githubStats }) {
             </div>
 
             <div className="lg:col-span-2">
-              <h3 className="text-sm font-semibold text-[#141414] dark:text-white">Product</h3>
+              <p className="text-sm font-semibold text-[#141414] dark:text-white">Product</p>
               <ul className="mt-3 space-y-2.5 text-sm text-[#4B5751] dark:text-[#9FA8A3]">
                 <li>
                   <a
@@ -251,7 +251,7 @@ export default function Layout({ children, githubStats }) {
             </div>
 
             <div className="lg:col-span-2">
-              <h3 className="text-sm font-semibold text-[#141414] dark:text-white">Guides &amp; Trust</h3>
+              <p className="text-sm font-semibold text-[#141414] dark:text-white">Guides &amp; Trust</p>
               <ul className="mt-3 space-y-2.5 text-sm text-[#4B5751] dark:text-[#9FA8A3]">
                 <li><Link href="/cryptography" className="hover:text-[#00A465] dark:hover:text-[#02F297]">Cryptography (v2)</Link></li>
                 <li><Link href="/compare" className="hover:text-[#00A465] dark:hover:text-[#02F297]">Compare Managers</Link></li>
@@ -262,7 +262,7 @@ export default function Layout({ children, githubStats }) {
             </div>
 
             <div className="lg:col-span-2">
-              <h3 className="text-sm font-semibold text-[#141414] dark:text-white">AI &amp; Open Source</h3>
+              <p className="text-sm font-semibold text-[#141414] dark:text-white">AI &amp; Open Source</p>
               <ul className="mt-3 space-y-2.5 text-sm text-[#4B5751] dark:text-[#9FA8A3]">
                 <li><a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#00A465] dark:hover:text-[#02F297]">GitHub Repository</a></li>
                 <li><a href="/llms.txt" className="font-mono text-xs hover:text-[#00A465] dark:hover:text-[#02F297]">llms.txt</a> · <a href="/llms-full.txt" className="font-mono text-xs hover:text-[#00A465] dark:hover:text-[#02F297]">llms-full.txt</a></li>
@@ -273,7 +273,7 @@ export default function Layout({ children, githubStats }) {
             </div>
 
             <div className="lg:col-span-2">
-              <h3 className="text-sm font-semibold text-[#141414] dark:text-white">Legal &amp; Contact</h3>
+              <p className="text-sm font-semibold text-[#141414] dark:text-white">Legal &amp; Contact</p>
               <ul className="mt-3 space-y-2.5 text-sm text-[#4B5751] dark:text-[#9FA8A3]">
                 <li><Link href="/privacy" className="hover:text-[#00A465] dark:hover:text-[#02F297]">Privacy Policy</Link></li>
                 <li><Link href="/terms" className="hover:text-[#00A465] dark:hover:text-[#02F297]">Terms of Service</Link></li>

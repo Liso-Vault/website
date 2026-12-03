@@ -36,6 +36,7 @@ import {
   SITE_META,
   SUPPORT_FAQS,
 } from "../lib/seoData.mjs";
+import { DEV_GUIDES, VS_COMPARISONS } from "../lib/clusterContent.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -375,6 +376,82 @@ writeOut("security.md", `${readLegalClean("security.md")}\n\n---\nCanonical URL:
 writeOut("privacy.md", `${readLegalClean("privacy.md")}\n\n---\nCanonical URL: ${SITE_META.url}/privacy`);
 writeOut("terms.md", `${readLegalClean("terms.md")}\n\n---\nCanonical URL: ${SITE_META.url}/terms`);
 
+// 4b. Dedicated 1-on-1 comparison Markdown mirrors (/vs/*.md)
+const vsMdDocs = VS_COMPARISONS.map((v) => {
+  const md = `# ${v.h1}
+
+> Last updated: ${LAST_UPDATED} | Canonical URL: ${SITE_META.url}${v.path}
+
+${v.summary}
+
+## Side-by-Side Comparison
+
+| Criterion | Liso 2 | ${v.competitor} |
+| --- | --- | --- |
+${v.rows.map((r) => `| ${r.criterion} | ${r.liso} | ${r.other} |`).join("\n")}
+
+## Choose Liso 2 If
+
+${v.chooseLiso.map((p) => `- ${p}`).join("\n")}
+
+## Choose ${v.competitor} If
+
+${v.chooseOther.map((p) => `- ${p}`).join("\n")}
+
+## Key Architectural Differences
+
+${v.deepDives.map((d) => `### ${d.heading}\n\n${d.body}`).join("\n\n")}
+
+## Migrating from ${v.competitor} to Liso 2
+
+Recommended export format: **${v.migrateExportFormat}**.
+
+${v.migrateSteps.map((s, i) => `${i + 1}. ${s}`).join("\n")}
+
+## ${v.shortLabel} FAQ
+
+${formatFaqMd(v.faqs)}
+`;
+  writeOut(v.mdPath.replace(/^\//, ""), md);
+  return md;
+});
+
+// 4c. Technical guide Markdown mirrors (/guides/*.md)
+const guideMdDocs = DEV_GUIDES.map((g) => {
+  const md = `# ${g.h1}
+
+> Last updated: ${LAST_UPDATED} | Canonical URL: ${SITE_META.url}${g.path}
+
+${g.summary}
+
+## Step-by-Step Setup
+
+${g.steps
+  .map(
+    (s, i) => `### Step ${i + 1}: ${s.name}
+
+${s.text}
+
+\`\`\`bash
+${s.code}
+\`\`\``
+  )
+  .join("\n\n")}
+
+## Security Model & Threat Defenses
+
+| Threat / Scenario | How Liso 2 Mitigates It |
+| --- | --- |
+${g.securityRows.map((r) => `| ${r.threat} | ${r.defense} |`).join("\n")}
+
+## ${g.shortLabel} FAQ
+
+${formatFaqMd(g.faqs)}
+`;
+  writeOut(g.mdPath.replace(/^\//, ""), md);
+  return md;
+});
+
 // ---------------------------------------------------------------------------
 // 5. llms.txt (llmstxt.org compliant, concise 60-120 lines)
 // ---------------------------------------------------------------------------
@@ -469,6 +546,14 @@ ${migrateMd}
 ---
 
 ${supportMd}
+
+---
+
+${vsMdDocs.join("\n\n---\n\n")}
+
+---
+
+${guideMdDocs.join("\n\n---\n\n")}
 
 ---
 

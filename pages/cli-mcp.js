@@ -309,6 +309,12 @@ liso mcp audit tail`}</code>
           </div>
 
           <div className="mt-8 flex flex-wrap gap-4 text-sm">
+            <Link href="/guides/claude-code-mcp-secrets" className="liso-btn-secondary !px-5 !py-2.5 !text-xs">
+              Guide: Claude Code MCP Secrets
+            </Link>
+            <Link href="/guides/cursor-mcp-secrets" className="liso-btn-secondary !px-5 !py-2.5 !text-xs">
+              Guide: Cursor MCP Secrets
+            </Link>
             <Link href="/cryptography" className="liso-btn-secondary !px-5 !py-2.5 !text-xs">
               Read Vault v2 Cryptography
             </Link>

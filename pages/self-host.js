@@ -231,14 +231,17 @@ pnpm --dir server/sync dev    # http://localhost:8787/v1/meta`}</code>
           </div>
 
           <div className="mt-8 flex flex-wrap gap-4 text-sm">
+            <Link href="/guides/cloudflare-workers-password-manager" className="liso-btn-secondary !px-5 !py-2.5 !text-xs">
+              Full Cloudflare Free-Tier Tutorial
+            </Link>
+            <Link href="/vs/vaultwarden" className="liso-btn-secondary !px-5 !py-2.5 !text-xs">
+              Liso Self-Hosted vs Vaultwarden
+            </Link>
             <Link href="/cryptography" className="liso-btn-secondary !px-5 !py-2.5 !text-xs">
               Inspect Zero-Knowledge Threat Model
             </Link>
             <Link href="/cli-mcp" className="liso-btn-secondary !px-5 !py-2.5 !text-xs">
               Point liso CLI &amp; MCP to Your Server
-            </Link>
-            <Link href="/compare" className="liso-btn-secondary !px-5 !py-2.5 !text-xs">
-              Liso vs Vaultwarden &amp; Bitwarden
             </Link>
           </div>
         </section>

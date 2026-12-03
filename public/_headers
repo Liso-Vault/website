@@ -86,6 +86,14 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
 
+/vs/*.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/guides/*.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
@@ -124,6 +132,30 @@
 
 /terms
   Link: </llms.txt>; rel="describedby"; type="text/markdown", </terms.md>; rel="alternate"; type="text/markdown"
+
+/vs/bitwarden
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </vs/bitwarden.md>; rel="alternate"; type="text/markdown"
+
+/vs/vaultwarden
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </vs/vaultwarden.md>; rel="alternate"; type="text/markdown"
+
+/vs/1password
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </vs/1password.md>; rel="alternate"; type="text/markdown"
+
+/vs/keepassxc
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </vs/keepassxc.md>; rel="alternate"; type="text/markdown"
+
+/vs/proton-pass
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </vs/proton-pass.md>; rel="alternate"; type="text/markdown"
+
+/guides/claude-code-mcp-secrets
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </guides/claude-code-mcp-secrets.md>; rel="alternate"; type="text/markdown"
+
+/guides/cursor-mcp-secrets
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </guides/cursor-mcp-secrets.md>; rel="alternate"; type="text/markdown"
+
+/guides/cloudflare-workers-password-manager
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </guides/cloudflare-workers-password-manager.md>; rel="alternate"; type="text/markdown"
 
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains

@@ -55,4 +55,44 @@
     <lastmod>2026-12-02</lastmod>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://lisovault.com/vs/bitwarden</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lisovault.com/vs/vaultwarden</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lisovault.com/vs/1password</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lisovault.com/vs/keepassxc</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lisovault.com/vs/proton-pass</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lisovault.com/guides/claude-code-mcp-secrets</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lisovault.com/guides/cursor-mcp-secrets</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://lisovault.com/guides/cloudflare-workers-password-manager</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.85</priority>
+  </url>
 </urlset>

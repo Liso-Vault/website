@@ -15,6 +15,14 @@
 - [Compare](https://lisovault.com/compare): Balanced, verifiable technical and pricing comparison of Liso 2 against Bitwarden, 1Password, Proton Pass, and KeePass, including honest guidance on when to pick each tool.
 - [Migration Guide](https://lisovault.com/migrate): Instructions for importing vaults from 12 password managers and browsers with preview-before-commit, exporting without lock-in, and safely upgrading from Liso v1 to Liso 2.
 - [Support](https://lisovault.com/support): Troubleshooting hub for recovery phrases, QR device pairing, self-hosted sync setup, Liso Cloud billing, MCP diagnostics, and official support email and GitHub channels.
+- [Liso vs Bitwarden](https://lisovault.com/vs/bitwarden): Honest 2026 comparison of Liso 2 vs Bitwarden across cryptography, zero-email accounts, encrypted file vaults, Cloudflare self-hosting, MCP, and pricing.
+- [Liso vs Vaultwarden](https://lisovault.com/vs/vaultwarden): Compare self-hosting Liso on Cloudflare Workers Free vs running Vaultwarden in Docker: zero VPS maintenance, R2 file storage, zero-email auth, and MCP.
+- [Liso vs 1Password](https://lisovault.com/vs/1password): Compare Liso 2 vs 1Password: open-source AGPL/Apache code, free forever & $99 Lifetime plans, zero-email accounts, free self-hosting, and approval-gated MCP.
+- [Liso vs KeePassXC](https://lisovault.com/vs/keepassxc): Compare Liso 2 vs KeePassXC: both offer open-source zero-telemetry local storage, while Liso adds realtime WebSocket sync, shared vaults, chunked files, and MCP.
+- [Liso vs Proton Pass](https://lisovault.com/vs/proton-pass): Compare Liso 2 vs Proton Pass: standalone zero-email accounts, free Cloudflare self-hosting, XChaCha20-Poly1305 encryption, AI agent MCP, and pricing.
+- [Claude Code MCP Secrets](https://lisovault.com/guides/claude-code-mcp-secrets): Connect Claude Code to your encrypted Liso vault with scoped la1 tokens, desktop biometric approvals, run_with_secrets output redaction, and local audit logs.
+- [Cursor MCP Secrets](https://lisovault.com/guides/cursor-mcp-secrets): Wire Cursor (~/.cursor/mcp.json) to Liso's 36-tool MCP server in one command with scoped la1 tokens, human approvals, and zero-exposure command execution.
+- [Cloudflare Self-Host Guide](https://lisovault.com/guides/cloudflare-workers-password-manager): Deploy Liso's AGPL-3.0 zero-knowledge sync server on Cloudflare Workers Free with Durable Objects, D1, and optional R2 in under 5 minutes—no VPS or Docker.
 
 ## Machine-Readable Resources
 

@@ -169,6 +169,7 @@ export default function PricingSection({ standalone = false }) {
       </div>
 
       {/* 4 Plan Cards: Free / Premium / Lifetime / Liso Families */}
+      {standalone && <h2 className="sr-only">Liso Cloud plans</h2>}
       <div className="mt-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
         {/* Free */}
         <div className="rounded-2xl p-6 flex flex-col justify-between border border-black/10 dark:border-white/10 bg-white/80 dark:bg-[#171717]">
