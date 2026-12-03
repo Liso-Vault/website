@@ -3,7 +3,7 @@
 Site: https://lisovault.com
 Web Vault: https://app.lisovault.com (strictly zero-tracking; do not inject marketing scripts)
 Public Repo: https://github.com/Liso-Vault/liso
-OpenSEO Instance: https://seo.stackwares.com
+OpenSEO Instance: https://seo.stackwares.com/p/2691c9fe-e153-4041-85c7-9607939713a6 (Project ID `2691c9fe-e153-4041-85c7-9607939713a6`)
 Product: Liso 2 — open-source, zero-knowledge password manager and encrypted file vault built on libsodium (XChaCha20-Poly1305-IETF + Argon2id), with zero-email BIP-39 recovery accounts, built-in 2FA, encrypted 64 KiB chunked file previews, free Cloudflare Workers self-hosting, and a built-in `liso` CLI + 36-tool approval-gated MCP server for AI coding agents.
 
 ## Conversion & Funnel Tracking (GA4 — `lisovault.com` ONLY)
@@ -11,8 +11,9 @@ Product: Liso 2 — open-source, zero-knowledge password manager and encrypted f
 - GA4 Account: Stackwares (`184101390`)
 - GA4 Property: Liso (`301679537`)
 - GA4 Web Stream: Liso Website (`13828805389`, Measurement ID `G-BGFBXHM31H`)
-- Google Search Console: `sc-domain:lisovault.com` (verified via Cloudflare DNS TXT; linked to GA4 stream `13828805389`)
-- IndexNow: Auto-ping on every deploy (`scripts/indexnow.mjs` → `https://api.indexnow.org/indexnow`) covering Bing, ChatGPT Search, and Microsoft Copilot.
+- Google Search Console: `sc-domain:lisovault.com` (verified via Cloudflare DNS TXT `a92d34f2f830002b45f6f4242fa8e25f`; linked to GA4 stream `13828805389`; `sitemap.xml` submitted — 11 URLs discovered)
+- Bing Webmaster Tools: `https://lisovault.com/` (verified via Cloudflare DNS CNAME `dfe7f1dadb8cfcadac9fbadebaf841a4` → `verify.bing.com`; `sitemap.xml` submitted)
+- IndexNow: Auto-ping on every deploy (`scripts/indexnow.mjs` → `https://api.indexnow.org/indexnow`, key `b4ebbd96b104d3b898168d8307005596`, HTTP 200 for all 11 URLs) covering Bing, ChatGPT Search, and Microsoft Copilot.
 - Key Events tracked on `lisovault.com`:
   - `store_click` (Web App `app.lisovault.com`, App Store, Mac App Store, Google Play, GitHub)
   - `cta_click` (shared Stackwares marketing funnel event)

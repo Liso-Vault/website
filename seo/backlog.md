@@ -10,8 +10,10 @@ Last updated: 2026-12-03
 - [x] HTTP `Link` headers, explicit `Content-Type` headers, and immutable static caching in `public/_headers`
 - [x] `app.lisovault.com` robots.txt, Open Graph, `WebApplication` JSON-LD, and `<noscript>` fallback (with zero tracking)
 - [x] Google Search Console domain verification (`sc-domain:lisovault.com`) + `sitemap.xml` submitted (11 URLs discovered)
-- [x] GA4 web stream (`G-BGFBXHM31H`) configured for `https://lisovault.com`, linked to GSC, and wired for marketing funnel events (strictly `lisovault.com` only, GPC-honoring)
-- [x] IndexNow key + automated snapshot/diff deploy ping (`scripts/indexnow.mjs`)
+- [x] Bing Webmaster Tools verification (`https://lisovault.com/` via Cloudflare DNS CNAME) + `sitemap.xml` submitted
+- [x] GA4 web stream (`G-BGFBXHM31H`) configured for `https://lisovault.com`, linked to GSC, Key Events (`store_click`, `cta_click`, `pricing_plan_click`) registered, and wired for marketing funnel events (strictly `lisovault.com` only, GPC-honoring)
+- [x] IndexNow key (`b4ebbd96b104d3b898168d8307005596`) + automated snapshot/diff deploy ping (`scripts/indexnow.mjs`, verified HTTP 200 for all 11 URLs)
+- [x] OpenSEO project created at `https://seo.stackwares.com/p/2691c9fe-e153-4041-85c7-9607939713a6` with Business Overview, Current Goal, Positioning, Writing Preferences, 4 competitors, 7 key pages, GSC + GA4 linked, and 23-page site audit passed (0 errors, 0 warnings)
 
 ## Next High-Impact Growth Opportunities
 - [ ] Replace `ScreenshotPlaceholder` slots in `lib/siteConfig.js` with real Liso 2 desktop & mobile WebP screenshots (`public/images/screenshots/`) and add `ImageObject` screenshots to `SoftwareApplication` JSON-LD
