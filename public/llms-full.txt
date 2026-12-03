@@ -1,0 +1,597 @@
+# Liso — Complete Product, Technical & Pricing Dossier (llms-full.txt)
+
+> Last updated: 2026-12-03 | Website: https://lisovault.com/ | Web App: https://app.lisovault.com/ | GitHub: https://github.com/Liso-Vault/liso
+
+# Liso — Zero-Knowledge Password Manager & Encrypted File Vault
+
+> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/ | Web App: https://app.lisovault.com/
+
+Liso 2 is an open-source, zero-knowledge, local-first password manager and encrypted file vault built on **XChaCha20-Poly1305-IETF** and **Argon2id (64 MiB)** via libsodium. It requires **no email address, username, or phone number**, contains **zero ads, analytics, or tracking SDKs**, includes a native **CLI and 36-tool MCP server (`liso mcp`)** for AI coding agents, and syncs through **Liso Cloud**, a **free self-hosted Cloudflare Worker**, or **offline on-device only**.
+
+## Core Capabilities
+
+- End-to-end zero-knowledge encryption with XChaCha20-Poly1305-IETF and Argon2id via libsodium
+- No email address, username, or phone number required; 12-word or 24-word BIP-39 recovery phrase
+- Three first-class sync modes: Liso Cloud, free unrestricted Cloudflare self-hosting, or fully offline local-only
+- Encrypted file vault with 64 KiB chunked AEAD and in-memory local previews (PDF, media, Office, Markdown, code)
+- Built-in 2FA authenticator (TOTP/HOTP) with QR code setup and migration
+- liso CLI and 36-tool MCP server (liso mcp) for Claude Code, Cursor, VS Code, Windsurf, and Codex with scoped tokens, human approvals, and hash-chained local audit logs
+- Shared vaults with Owner, Admin, Editor, and Viewer roles, X25519 sealed keys, Safety Numbers, and key rotation on member removal
+- Emergency Access for up to 5 trusted contacts with a 1-30 day waiting period and view-only access
+- Password Health reports and k-anonymity Have I Been Pwned breach checks with padding
+- Hardware-bound biometric unlock, device passcode, PIN unlock, and WebAuthn PRF passkey unlock
+- Chrome 116+ and Firefox 128+ browser extension with Public Suffix List domain matching and anti-clickjacking protection
+- Declarative, schema-validated data-only Packs (templates, importers, audits, wordlists, themes) with zero third-party code execution
+- Direct import from Bitwarden, 1Password, LastPass, KeePass, Apple Passwords, Chrome, Firefox, Dashlane, NordPass, Proton Pass, CSV/JSON, and Liso v1
+- Zero ads, zero analytics, zero crash-reporting SDKs, and 34 supported languages
+
+## Sync Modes Compared
+
+| Capability | Liso Cloud | Self-Hosted (AGPL-3.0) | This Device Only |
+| --- | --- | --- | --- |
+| Encryption | End-to-end encrypted on device | End-to-end encrypted on device | Encrypted on device only |
+| Realtime multi-device sync | Included (Cloudflare global edge) | Included (your Cloudflare account) | Offline only |
+| Encrypted file storage | 10 GiB Premium / Families each · 5 GiB Lifetime | Optional (Cloudflare R2) | Requires sync server |
+| Cost | Free ($0) · Premium $19.99/yr · Lifetime $99 · Families $39.99/yr | Free (every feature unlocked) | Free forever (every feature unlocked) |
+
+## Platforms & Availability
+
+- **Available now:** Web App (https://app.lisovault.com), iOS & iPadOS (https://apps.apple.com/app/id1621225567), Android (https://play.google.com/store/apps/details?id=com.liso.app), macOS (https://apps.apple.com/app/id1621225567).
+- **Rolling out next / build from source:** Windows, Linux, Chrome 116+ & Firefox 128+ browser extension, `liso` CLI & `liso mcp` server (https://github.com/Liso-Vault/liso).
+
+## Documentation & Guides
+
+- [Pricing](https://lisovault.com/pricing) ([Markdown](https://lisovault.com/pricing.md)): Complete pricing and exact quota limits for Liso Cloud (Free, Premium, Lifetime, Families), 14-day trial rules, downgrade policy, and free unrestricted self-hosting.
+- [CLI & MCP](https://lisovault.com/cli-mcp) ([Markdown](https://lisovault.com/cli-mcp.md)): Technical documentation for the liso native CLI and 36-tool MCP server: one-command setup for 6 AI coding clients, scoped agent tokens, 4 approval modes, and cryptographic hard blocks.
+- [Self-Hosting](https://lisovault.com/self-host) ([Markdown](https://lisovault.com/self-host.md)): Step-by-step guide to self-hosting Liso's AGPL-3.0 sync server on Cloudflare Workers, Durable Objects, D1, and optional R2, including registration modes and free-tier limits.
+- [Cryptography](https://lisovault.com/cryptography) ([Markdown](https://lisovault.com/cryptography.md)): Deep technical specification of Vault v2 encryption, key hierarchy, chunked file AEAD, hardened QR pairing, exact server-visible metadata disclosure, and cross-platform test vectors.
+- [Compare](https://lisovault.com/compare) ([Markdown](https://lisovault.com/compare.md)): Balanced, verifiable technical and pricing comparison of Liso 2 against Bitwarden, 1Password, Proton Pass, and KeePass, including honest guidance on when to pick each tool.
+- [Migration Guide](https://lisovault.com/migrate) ([Markdown](https://lisovault.com/migrate.md)): Instructions for importing vaults from 12 password managers and browsers with preview-before-commit, exporting without lock-in, and safely upgrading from Liso v1 to Liso 2.
+- [Support](https://lisovault.com/support) ([Markdown](https://lisovault.com/support.md)): Troubleshooting hub for recovery phrases, QR device pairing, self-hosted sync setup, Liso Cloud billing, MCP diagnostics, and official support email and GitHub channels.
+- [Security Policy](https://lisovault.com/security) ([Markdown](https://lisovault.com/security.md)): Responsible vulnerability disclosure policy, response SLA (3 business days acknowledgment), in-scope cryptographic and sync components, and researcher safe harbor.
+- [Privacy Policy](https://lisovault.com/privacy) ([Markdown](https://lisovault.com/privacy.md)): Complete disclosure of Liso's zero-knowledge data handling, zero telemetry policy, operational metadata stored by Liso Cloud, and third-party payment processors.
+- [Terms of Service](https://lisovault.com/terms) ([Markdown](https://lisovault.com/terms.md)): Terms governing the open-source Liso apps, extension, CLI, self-hosted sync server, and hosted Liso Cloud service.
+
+## Frequently Asked Questions
+
+### Why doesn't Liso ask for an email address or username?
+
+Your Liso account is identified by random UUIDv7 IDs and public cryptographic keys, not personal contact details. When you create a vault, you receive a 12-word BIP-39 recovery phrase shown once. That phrase (or QR pairing with a device you already trust) is how new devices join your vault—so there is no email inbox to hijack and no password-reset backdoor.
+
+### What happens if I forget my master password or lose my recovery phrase?
+
+If you forget your master password on a synced vault, tap 'Forgot Password?' and restore using your 12-word recovery phrase to set a new master password. If you lose your recovery phrase while another device is still unlocked, you can rotate to a new phrase in Settings → Security without changing your Liso ID or shared vaults. If you lose both your recovery phrase and every signed-in device, nobody—including the Liso team—can recover your vault. Save or print your Emergency Kit PDF during setup.
+
+### What can Liso Cloud see if I use hosted sync?
+
+Liso Cloud only stores ciphertext it cannot decrypt—your passwords, notes, item titles, 2FA secrets, files, and keys are encrypted on your device before upload. To route sync and enforce quotas, the server sees operational metadata: random account and vault IDs, record IDs and types, byte sizes, revision numbers, timestamps, device names and platforms, and shared-vault membership.
+
+### What happens when my 14-day free trial ends?
+
+Every new Liso Cloud account starts with 14 days of individual Premium with no credit card needed. When your trial ends, you automatically move to Liso Cloud Free and keep all your data—your vault never becomes read-only. Premium features (built-in 2FA codes, Password Health, new file uploads beyond Free limits) simply pause until you upgrade or switch to a free self-hosted server.
+
+### Why are 2FA codes Premium on Liso Cloud?
+
+Liso has no ads, no analytics, and no data monetization—Premium features like built-in 2FA authenticator codes, Password Health breach alerts, Emergency Access, 10 GiB encrypted file storage, and up to 100 vaults fund ongoing development and zero-knowledge cloud hosting. If you prefer every feature free, self-hosting the open-source AGPL-3.0 sync server or using This Device Only unlocks everything with no paywalls.
+
+### Can the Liso Families organizer see my passwords?
+
+No. Every member of Liso Families gets their own private, end-to-end encrypted vault with their own recovery phrase and master password. The organizer manages the family subscription and invites—never your vault keys or items.
+
+### I already pay for Premium—what if I join Liso Families?
+
+You keep the better plan automatically, so your individual Premium access stays uninterrupted.
+
+### What happens if a Liso Families plan ends?
+
+Every member drops back to their own existing plan or Liso Cloud Free, and nothing is ever deleted. Existing files stay downloadable and deletable, and vaults keep syncing.
+
+### How do I invite people to Liso Families?
+
+Invite up to 5 other people (6 accounts total) using their public Liso ID or a one-time invite code—no email address is required.
+
+### Is self-hosting really free and unrestricted?
+
+Yes. The sync server (server/sync) is open source under AGPL-3.0-only and deploys directly to your own Cloudflare account—a personal or family server fits on Cloudflare's Workers Free plan (100,000 requests/day). Self-hosted servers have no Liso Cloud billing or paywalls, and adding Cloudflare R2 enables encrypted file storage.
+
+### How does the Breach Scanner work without sending my passwords?
+
+When you tap 'Check for Breaches' in Password Health, Liso sends only the first 5 hex characters of each password's SHA-1 hash to the Have I Been Pwned range API using k-anonymity with Add-Padding enabled. Your passwords and full hashes never leave your device, and the check only runs when you initiate it.
+
+### Can AI agents read my entire vault through liso mcp?
+
+No. liso mcp requires a dedicated scoped agent token (la1.<id>.<key>) cryptographically bound to a profile that restricts vaults, folders, tags, and permissions (--read, --write, --delete, --files, --share, --exec). By default, secret reads and changes require human confirmation via the Liso desktop app (biometric/password) or a native OS dialog, recovery phrases and master passwords are hard-blocked at the cryptographic layer, and every request is recorded in a hash-chained local audit log.
+
+### How do I move from Liso v1 to Liso 2?
+
+Liso 2 is a complete cryptographic rewrite, so every migrating user receives a fresh v2 recovery phrase. Your v1 data can be imported directly on the same device or offline from a v1 .liso backup or JSON export—Liso copies your v1 database without modifying the original file and keeps your legacy v1 wallet inside a protected item called 'Liso v1 wallet (legacy)'. Active App Store and Google Play v1 Pro and Lifetime purchases carry over via Restore Purchases.
+
+
+---
+
+# Pricing — Liso Password Manager & Encrypted File Vault
+
+> Last updated: 2026-12-03 | Canonical page: https://lisovault.com/pricing | Currency: USD
+
+Liso offers three deployment modes: **Liso Cloud** (hosted by Stackwares at `api.lisovault.com`), **Self-Hosted** (open-source AGPL-3.0 Cloudflare Worker), and **This Device Only** (fully offline). Self-hosted and local-only setups unlock every Liso feature for $0 with no paywalls.
+
+## Trial & Downgrade Guarantees
+
+- **Free Trial:** Every new Liso Cloud account receives a **14-day individual Premium trial** with no credit card and no email address required.
+- **After Trial / Downgrade:** Accounts automatically move to **Liso Cloud Free** and never become read-only. Nothing is ever deleted: existing files remain downloadable and deletable, vaults keep syncing across unlimited devices, and existing shared memberships stay active. Only new uploads, vaults beyond Free limits, and new invites pause.
+- **Billing Processors:** Apple App Store & Google Play (validated via RevenueCat using only your random Liso account ID) and Dodo Payments (Merchant of Record for web, Windows, and Linux checkouts).
+
+## Plans & Exact Quotas
+
+### Liso Cloud Free
+- **Price:** $0 forever
+- **Accounts:** 1 account
+- **Passwords, Items & Devices:** Unlimited passwords, items & synced devices
+- **Owned Vaults:** 2 owned vaults
+- **Vault Sharing:** 1 other member per owned vault (join unlimited vaults shared by others)
+- **Built-in 2FA (TOTP/HOTP) Codes:** Secrets stored; live codes locked on Cloud Free (free on Self-Hosted / Device-Only)
+- **Password Health & HIBP Breach Check:** Locked on Cloud Free (free on Self-Hosted / Device-Only)
+- **Emergency Access:** Not included on Cloud Free (free on Self-Hosted)
+- **Encrypted File Storage:** 0 GiB (no cloud file uploads)
+- **Max Single File Upload:** N/A
+- **Daily Record Write Budget:** 10,000 mutations / 64 MiB record writes per UTC day
+- **Support:** Community & documentation
+- **Summary:** Unlimited items, unlimited devices, realtime WebSocket sync, password generator, 12+ importers, encrypted export, Chrome & Firefox extension, passkey/PIN/biometric unlock, liso CLI & MCP server (36 tools), declarative Packs, Encryption Tool, and a 14-day individual Premium trial.
+
+### Liso Cloud Premium
+- **Price:** $19.99/year ($1.67/month) or $2.99/month
+- **Accounts:** 1 account
+- **Passwords, Items & Devices:** Unlimited passwords, items & synced devices
+- **Owned Vaults:** 100 owned vaults
+- **Vault Sharing:** Unlimited members per shared vault
+- **Built-in 2FA (TOTP/HOTP) Codes:** Included (apps, browser extension, desktop quick panel, CLI/MCP)
+- **Password Health & HIBP Breach Check:** Included (weak, reused, old, missing 2FA, HTTP, HIBP breach check)
+- **Emergency Access:** Up to 5 trusted contacts (1–30 day wait, view-only)
+- **Encrypted File Storage:** 10 GiB encrypted file storage
+- **Max Single File Upload:** 2 GiB per file
+- **Daily Record Write Budget:** 100,000 mutations / 2 GiB record writes per UTC day
+- **Support:** Priority email support
+- **Summary:** Everything in Free plus built-in 2FA authenticator codes, Password Health & HIBP breach alerts, Emergency Access, 10 GiB encrypted file vault with local RAM previews, up to 100 vaults, unlimited sharing, and priority support.
+
+### Liso Cloud Lifetime
+- **Price:** $99 one-time payment
+- **Accounts:** 1 account
+- **Passwords, Items & Devices:** Unlimited passwords, items & synced devices
+- **Owned Vaults:** 50 owned vaults
+- **Vault Sharing:** Unlimited members per shared vault
+- **Built-in 2FA (TOTP/HOTP) Codes:** Included (apps, browser extension, desktop quick panel, CLI/MCP)
+- **Password Health & HIBP Breach Check:** Included (weak, reused, old, missing 2FA, HTTP, HIBP breach check)
+- **Emergency Access:** Up to 5 trusted contacts (1–30 day wait, view-only)
+- **Encrypted File Storage:** 5 GiB encrypted file storage (Liso v1 Lifetime carry-over rows: 1 GiB cap)
+- **Max Single File Upload:** 800 MiB per file
+- **Daily Record Write Budget:** 100,000 mutations / 2 GiB record writes per UTC day
+- **Support:** Priority email support
+- **Summary:** Individual Premium capabilities without a recurring subscription: built-in 2FA codes, Password Health, Emergency Access, 5 GiB encrypted file storage (800 MiB/file), 50 owned vaults, unlimited sharing, and priority support.
+
+### Liso Families
+- **Price:** $39.99/year ($3.33/month, save 16%) or $3.99/month
+- **Accounts:** Up to 6 accounts (organizer + 5 members)
+- **Passwords, Items & Devices:** Unlimited passwords, items & synced devices for every member
+- **Owned Vaults:** 100 owned vaults per member
+- **Vault Sharing:** Unlimited members per shared vault
+- **Built-in 2FA (TOTP/HOTP) Codes:** Included for all 6 members
+- **Password Health & HIBP Breach Check:** Included for all 6 members
+- **Emergency Access:** Up to 5 trusted contacts per member (1–30 day wait, view-only)
+- **Encrypted File Storage:** 10 GiB encrypted file storage per member (60 GiB total across 6 accounts)
+- **Max Single File Upload:** 2 GiB per file
+- **Daily Record Write Budget:** 100,000 mutations / 2 GiB record writes per UTC day per member
+- **Support:** Priority email support
+- **Summary:** One subscription for up to 6 private zero-knowledge accounts. Each member has their own recovery phrase and full Premium limits (10 GiB files each, 100 vaults each, 2FA, Health, Emergency Access). Invite by Liso ID or invite code—no email required. Subscription only (no lifetime tier).
+
+### Self-Hosted (AGPL-3.0)
+- **Price:** $0 from Liso (runs on Cloudflare Workers Free tier)
+- **Accounts:** Unlimited (controlled by REGISTRATION_MODE: owner, invite, or open)
+- **Passwords, Items & Devices:** Unlimited passwords, items & synced devices
+- **Owned Vaults:** Unlimited
+- **Vault Sharing:** Unlimited members per shared vault
+- **Built-in 2FA (TOTP/HOTP) Codes:** Included free (no paywall)
+- **Password Health & HIBP Breach Check:** Included free (no paywall)
+- **Emergency Access:** Included free (no paywall)
+- **Encrypted File Storage:** Your own Cloudflare R2 bucket (10 GB/mo free R2 tier, $0 egress)
+- **Max Single File Upload:** Up to Cloudflare Workers / R2 multipart limits
+- **Daily Record Write Budget:** Bounded only by your Cloudflare account limits (100k req/day on Workers Free)
+- **Support:** Community & GitHub
+- **Summary:** Full open-source sync server (server/sync, AGPL-3.0-only) on your own Cloudflare account. Zero billing code, zero license keys, and every client feature unlocked.
+
+### This Device Only (Offline)
+- **Price:** $0 forever
+- **Accounts:** Local encrypted SQLite database on your device
+- **Passwords, Items & Devices:** Unlimited local items (no network sync)
+- **Owned Vaults:** Unlimited local vaults
+- **Vault Sharing:** Not applicable offline (export encrypted .liso backups anytime)
+- **Built-in 2FA (TOTP/HOTP) Codes:** Included free (no paywall)
+- **Password Health & HIBP Breach Check:** Included free (HIBP check only runs if you explicitly tap Check for Breaches)
+- **Emergency Access:** Not applicable offline
+- **Encrypted File Storage:** Requires a sync server with R2/blob storage
+- **Max Single File Upload:** N/A
+- **Daily Record Write Budget:** None (local device storage only)
+- **Support:** Community & GitHub
+- **Summary:** Zero-network mode: your vault stays strictly on your device in an encrypted Drift/SQLite database with every local feature unlocked for free.
+
+## Quick Comparison Table
+
+| Plan | Monthly | Annual | One-Time | Accounts | Vaults | Encrypted Files | 2FA & Health | Emergency Access |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Liso Cloud Free | $0 | $0 | — | 1 | 2 (1 other member/vault) | 0 GiB | Locked on Cloud Free | No |
+| Liso Cloud Premium | $2.99/mo | $19.99/yr ($1.67/mo, Save 44%) | — | 1 | 100 (unlimited sharing) | 10 GiB (2 GiB/file) | Included | Up to 5 contacts |
+| Liso Cloud Lifetime | — | — | $99 once | 1 | 50 (unlimited sharing) | 5 GiB (800 MiB/file) | Included | Up to 5 contacts |
+| Liso Families | $3.99/mo | $39.99/yr ($3.33/mo, Save 16%) | — | Up to 6 | 100 each (unlimited sharing) | 10 GiB each (2 GiB/file) | Included for all 6 | Up to 5 contacts each |
+| Self-Hosted (AGPL-3.0) | $0 | $0 | $0 | Unlimited | Unlimited | Your Cloudflare R2 | Included free | Included free |
+| This Device Only | $0 | $0 | $0 | Local | Unlimited | Requires sync server | Included free | N/A |
+
+## Pricing FAQ
+
+### Does Liso have a lifetime password manager plan?
+
+Yes. Liso Cloud Lifetime is a $99 one-time payment for 1 account. It includes built-in 2FA authenticator codes, Password Health and HIBP breach alerts, Emergency Access (up to 5 trusted contacts), 5 GiB of encrypted file storage (up to 800 MiB per file), up to 50 owned vaults, unlimited sharing, and priority support.
+
+### What happens to my files or vaults if I downgrade from Premium or Families to Free?
+
+Nothing is ever deleted. Existing files stay downloadable and deletable, existing vaults keep syncing across unlimited devices, and existing shared-vault memberships remain intact. Only new uploads, new vaults beyond 2, and new invites beyond 1 member per vault pause until you are back within Free limits or re-subscribe.
+
+### How does Liso Cloud billing work if Liso doesn't require an email address?
+
+Liso accounts have no email or username. On iOS, Android, and macOS, purchases are processed by Apple or Google and validated via RevenueCat using only your random Liso account ID. On Web, Windows, and Linux, purchases are processed by Dodo Payments (Merchant of Record), which handles tax and receipts while linking your plan to your Liso account ID.
+
+### Why are 2FA, Password Health, and files free when self-hosting?
+
+Self-hosted servers run on your own Cloudflare infrastructure with your own R2 storage, and local-only vaults use zero server resources. Liso's open-source stance is simple: pay only when you want Stackwares to host and maintain Liso Cloud for you.
+
+
+---
+
+# Liso CLI & MCP Server — Scoped, Approval-Gated Secrets for AI Agents
+
+> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/cli-mcp | License: Apache-2.0
+
+`liso mcp` is a Model Context Protocol server built into the open-source `liso` CLI (`dart/cli`). It gives AI coding assistants (Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, OpenAI Codex) scoped, human-approved access to your end-to-end encrypted Liso vault across **36 MCP tools**, over stdio or Streamable HTTP on `127.0.0.1`.
+
+## Quick Install & One-Command Client Setup
+
+```bash
+# Install signed release binary (macOS / Linux)
+curl -fsSLO https://raw.githubusercontent.com/Liso-Vault/liso/main/dart/cli/install/install.sh
+bash install.sh --require-cosign
+
+# Sign in via QR pairing and unlock a human session
+liso login --qr
+export LISO_SESSION="$(liso unlock --raw)"
+
+# Configure your AI client in one command (creates profile, mints la1 token, merges config with 0600 perms)
+liso mcp setup --client claude-code --create-token --write
+liso mcp doctor
+```
+
+## Supported MCP Clients
+
+| Client | Config Path | Setup Command |
+| --- | --- | --- |
+| Claude Code | `~/.claude.json` | `liso mcp setup --client claude-code --create-token --write` |
+| Claude Desktop | `claude_desktop_config.json` | `liso mcp setup --client claude-desktop --create-token --write` |
+| Cursor | `~/.cursor/mcp.json` | `liso mcp setup --client cursor --create-token --write` |
+| VS Code | `User/mcp.json (servers key)` | `liso mcp setup --client vscode --create-token --write` |
+| Windsurf | `~/.codeium/windsurf/mcp_config.json` | `liso mcp setup --client windsurf --create-token --write` |
+| OpenAI Codex CLI | `~/.codex/config.toml` | `liso mcp setup --client codex --create-token --write` |
+
+## Security Isolation & Approvers
+
+- **Scoped Agent Tokens (`la1.<id>.<key>`):** Each token wraps the AMK with XChaCha20-Poly1305 whose authenticated `kid` binds token ID, expiry, and profile policy hash. Modifying a profile invalidates its tokens. Normal CLI commands (`liso get`, `liso export`, `liso run`) reject agent tokens with exit code 8. `liso lock` revokes every session and agent token immediately.
+- **Approver Chain:** (1) Liso Desktop App over HMAC-SHA256 authenticated local IPC (0600 Unix socket on macOS/Linux; private loopback endpoint + key-proof hello on Windows) with biometric/password check; (2) Native OS dialog (`osascript`, `zenity`/`kdialog`, Windows `MessageBoxTimeoutW`, default Deny after 60s); (3) MCP elicitation only when explicitly opted in with `--elicitation`. Denies by default if no approver is available.
+- **Approval Modes:**
+  - `first-use (default)`: First read of each item per session, first modification of each item, first health report; creates, destructive actions, sharing, and breach checks ask every time. Best for: Day-to-day coding with Claude Code, Cursor, or Codex.
+  - `each`: Every single secret read, write, create, delete, file access, share, and command execution. Best for: High-security production environments and strict per-access review.
+  - `writes`: Mutations only (create, update, delete, share, external breach lookups); scoped reads run without prompts. Best for: Read-heavy local automation on a narrow dev/staging vault or tag.
+  - `none`: No interactive prompts (prints warning). Vault/folder/tag scope, permission flags, audit logs, and cryptographic hard blocks still apply. Best for: Trusted, sandboxed CI pipelines with narrowly scoped non-production vaults.
+- **Zero-Exposure Command Execution (`run_with_secrets`):** Runs `command` (argv, no shell) with `liso://` env values and replaces every secret—plus its base64, URL, JSON, and hex encodings—with `[redacted]` in stdout and stderr.
+- **Cryptographic Hard Blocks:** Even in `--approval none`, `liso mcp` never returns your recovery phrase, master password, AMK, Account Keyset, vault keys, or session keys (checked via argument screening, BIP-39 checksum + Recovery Auth derivation, Argon2id slot matching, and key encoding scan).
+- **Local Audit Trail:** Every call is logged locally in a hash-chained audit file (`liso mcp audit tail`) and never uploaded.
+
+## CLI & MCP FAQ
+
+### How many MCP tools does liso mcp expose?
+
+liso mcp exposes 36 MCP tools covering status and sync, item listing/search/secrets/TOTP/templates/CRUD/trash/restore/move, folders, vaults, encrypted files, shared-vault members, device listing, Password Health reports, k-anonymity HIBP breach checks, run_with_secrets command execution with output redaction, password generation, and pack inspection.
+
+### How does run_with_secrets prevent an AI agent from reading raw API keys?
+
+With --exec enabled on a profile, the agent invokes run_with_secrets with liso:// secret references mapped to environment variables. Liso injects the decrypted values directly into the child process (argv, no shell), never exposes LISO_* variables, and scrubs every secret—along with its base64, URL-encoded, JSON-escaped, and hex encodings—from stdout and stderr before returning output to the agent.
+
+### Can a prompt-injected AI agent steal my recovery phrase or master password?
+
+No. Regardless of profile flags or approval mode (even --approval none), liso mcp enforces multi-layer hard blocks: tool arguments naming recovery phrases or keys are rejected, field labels and titles are screened, and candidate output values are folded, BIP-39 checksum-checked against your account's Recovery Auth key, tested against your Argon2id password slot, and scanned for hex/base64 encodings of in-memory keys.
+
+### Does liso mcp work over Streamable HTTP as well as stdio?
+
+Yes. liso mcp runs over standard MCP stdio by default and also supports Streamable HTTP bound to 127.0.0.1 (--http) with bearer agent-token authentication and strict Host and Origin verification.
+
+
+---
+
+# Self-Host Liso on Cloudflare Workers (Free & Unrestricted)
+
+> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/self-host | License: AGPL-3.0-only
+
+The open-source Liso sync server (`server/sync`) runs on Cloudflare Workers with Durable Objects (`AccountDO`, `VaultDO`, `PairingDO`), D1 (global indexes only), and optional R2 (encrypted 64 KiB file chunks). A personal or family server fits on Cloudflare's Workers Free plan with zero billing code, no license keys, and every Liso feature unlocked free.
+
+## Deploy in 4 Commands
+
+```bash
+git clone https://github.com/Liso-Vault/liso.git && cd liso
+pnpm install
+pnpm --dir server/sync exec wrangler login
+selfhost/deploy.sh
+```
+
+The script creates your D1 database, applies migrations, deploys the Worker, and prints your server URL, one-time setup code, and scannable QR code. Open Liso, choose **Self-Hosted Server**, scan the QR code or enter your URL and setup code, and create your admin account.
+
+## Registration Control (`REGISTRATION_MODE`)
+
+- `owner` (default): Only the deployment setup code can create the first admin account; after that, only invite codes minted by the admin (`POST /v1/registration-invites`) can register.
+- `invite`: Any existing member can mint invite codes.
+- `open`: Open registration (not recommended for personal servers).
+
+## Cloudflare Free-Tier Fit
+
+- **Workers Free:** 100,000 requests/day.
+- **Durable Objects:** Hibernated WebSockets (1 socket per device to `AccountDO`) incur zero idle duration charges; SQLite-backed `VaultDO` stores ciphertext records and 20-version / 90-day revisions.
+- **D1 Free:** Up to 500 MB (indexes only, never on the hot sync path).
+- **R2 (Optional):** 10 GB/month free storage with $0 egress. Without R2, the server reports `files: false` and all password/2FA/sharing/CLI/MCP features work normally.
+
+## Self-Hosting FAQ
+
+### How much does it cost to self-host Liso on Cloudflare?
+
+A personal or family Liso sync server fits inside Cloudflare's Workers Free plan (100,000 requests/day, D1 up to 500 MB for global indexes, and Durable Object hibernation so idle WebSocket connections incur no duration charges). If you enable Cloudflare R2 for encrypted file storage, R2 includes 10 GB/month free storage with $0 egress.
+
+### How do I stop strangers from registering on my self-hosted Liso server?
+
+Set REGISTRATION_MODE in wrangler.selfhost.jsonc. The default mode is 'owner': deployment prints a one-time setup code that creates your admin account, and after that nobody else can register unless you mint an invite code. You can also choose 'invite' (any member can mint invites) or 'open'.
+
+### Do I need Cloudflare R2 to self-host Liso?
+
+No. R2 is completely optional. Without an R2 binding, the server reports files: false and all password, 2FA, sharing, CLI, MCP, and sync features work normally. Bind an R2 bucket whenever you want encrypted file storage.
+
+### Are any features paywalled when self-hosting Liso?
+
+None. Self-hosted servers use the open-source AGPL-3.0 PolicyHook default (unrestricted). Built-in 2FA codes, Password Health, breach checks, Emergency Access, unlimited vaults, unlimited sharing, and R2 file storage are all unlocked with zero license keys.
+
+
+---
+
+# Liso Vault v2 Cryptography & Zero-Knowledge Security Architecture
+
+> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/cryptography | Spec: https://github.com/Liso-Vault/liso/blob/main/packages/crypto-spec/SPEC.md
+
+Liso Vault v2 (`liso-crypto-v2`, Apache-2.0) uses exclusively standard, published cryptographic primitives via **libsodium** across both Dart (`liso_crypto`) and TypeScript (`@liso/crypto-ts`), verified byte-for-byte against shared JSON test vectors.
+
+## Primitives & Parameters
+
+| Layer | Primitive | Specification |
+| --- | --- | --- |
+| Vault records & key wraps | XChaCha20-Poly1305-IETF (libsodium crypto_aead_xchacha20poly1305_ietf) | 256-bit key, 24-byte random nonce per encryption, 16-byte Poly1305 tag, canonical length-prefixed AAD binding (domain label, vault_id, record_id, record_type, key_epoch, rev). Max record ciphertext 256 KiB. |
+| Encrypted file storage | Chunked 64 KiB streaming XChaCha20-Poly1305 AEAD | Per-file random 256-bit DEK wrapped by HKDF('liso/v2/file-wrap'). Binary header LISO2F\x00\x01 || file_id(16) || chunk_size_u32 bound into every chunk's AAD with chunk_idx_u64 and is_final_u8 to detect truncation, reordering, or splicing. |
+| Master password KDF | Argon2id v1.3 via libsodium crypto_pwhash | Default 64 MiB memory (m=65536 KiB), t=3 passes, p=1 parallelism, 16-byte random salt, 32-byte Password KEK stored with per-slot parameters so parameters can upgrade without breaking older slots. |
+| Recovery phrase & key hierarchy | BIP-39 (12 words default / 24 optional) → PBKDF2-HMAC-SHA512 (2048) → HKDF-SHA256 | Derives Recovery KEK ('liso/v2/recovery-kek') and Recovery Auth Ed25519 key ('liso/v2/recovery-auth'). Account Master Key (AMK), Identity Ed25519 key, and Sharing X25519 key are random so recovery phrases can be rotated without changing your Liso ID, shared vaults, or Safety Numbers. |
+| Device enrollment & sessions | Per-device Ed25519 keypair + signed challenge → 5-minute HMAC access token | Enrollment statement signed by account Identity Ed25519 key and verified by AccountDO. Short-lived 5-minute tokens with no refresh tokens; revoking a device closes its WebSocket with code 4001 and blocks all vault writes immediately. |
+| Shared vaults & Safety Numbers | X25519 crypto_box_seal + Ed25519 signed invites + SHA-256 Safety Numbers | Vault keys are sealed directly to each member's X25519 public key. Clients refuse new keys if a member's identity key changes until re-verified. Removing a member increments key_epoch and rotates the vault key. |
+| Quick unlock (device-local, never synced) | Hardware Keychain/Keystore biometrics, Argon2id PIN (6–12 digits), WebAuthn PRF passkeys | iOS/macOS kSecAccessControlBiometryCurrentSet, Android Keystore BiometricPrompt CryptoObject, 5-attempt wiping PIN slot, and WebAuthn PRF HKDF ('liso/v2/passkey-kek'). Master password required every 14 days for PIN/passcode. |
+| Hardened QR device pairing | Ephemeral X25519 channel (PairingDO, 120s TTL) + 6-digit HMAC confirmation | Existing device re-authenticates, inspects new device platform and approximate location, shows a 6-digit code typed on the new device, and verifies HMAC(code, transcript) (3 attempts max) before sealing the AMK. |
+| Cross-platform verification | Single C libsodium core across Dart (liso_crypto) and TypeScript (@liso/crypto-ts) | Both implementations pass 100% of shared JSON test vectors in packages/crypto-spec/vectors/, including AAD tamper, truncation, reordering, and legacy Liso v1 known-answer tests. |
+
+## Threat Model & Metadata Disclosure
+
+- **Never visible to the server:** master password, BIP-39 recovery phrase, PINs, biometric keys, AMK, vault keys, file DEKs, item titles, passwords, URLs, notes, tags, 2FA secrets, file names, file contents, local RAM previews, local MCP audit logs, or email addresses.
+- **Visible operational metadata:** random UUIDv7 account/vault/record IDs, public Liso ID, public Ed25519/X25519 keys, record types, ciphertext byte sizes, revision counts and timestamps, device names/platforms/last-seen/revocation, shared-vault membership graph, and transient pairing city/country hint (held max 2 minutes, never persisted).
+- **Audit Status:** Internal security self-audit completed with all High issues fixed. An independent external cryptographic and protocol audit of `packages/crypto-spec` and `server/sync` is scheduled before general availability, and the report will be published publicly.
+
+## Cryptography FAQ
+
+### Why does Liso use XChaCha20-Poly1305 instead of AES-GCM?
+
+XChaCha20-Poly1305-IETF uses 192-bit (24-byte) random nonces instead of AES-GCM's 96-bit (12-byte) nonces, eliminating practical nonce-collision risk during distributed multi-device sync, avoiding software AES timing side channels on devices without AES-NI, and shipping consistently across every platform via libsodium.
+
+### Can I rotate my recovery phrase without breaking shared vaults or changing my Liso ID?
+
+Yes. Unlike architectures that deterministically derive identity keys from a seed phrase, Liso generates a random 256-bit Account Master Key (AMK) and random Ed25519/X25519 identity and sharing keys. The BIP-39 recovery phrase only wraps the AMK and derives a Recovery Auth key—so rotating an exposed phrase re-wraps the AMK without altering your Liso ID, shared vaults, or Safety Numbers.
+
+### Has Liso 2 undergone an independent external security audit?
+
+Not yet. Liso 2 has completed a thorough internal security self-audit covering cryptography, QR pairing, autofill clickjacking, MCP isolation, server authorization, and client hardening (all High findings fixed). An independent external review of packages/crypto-spec and server/sync is planned before general availability, and its full report will be published publicly.
+
+### How are encrypted files protected against server truncation or chunk swapping?
+
+Every file receives a random 256-bit DEK and a binary header (LISO2F\x00\x01 || file_id || chunk_size). Files are split into 64 KiB chunks encrypted with XChaCha20-Poly1305 where each chunk's AAD cryptographically binds ('liso/v2/file', file_id, chunk_idx_u64, is_final_u8, SHA256(header)). Reordering, duplicating, swapping across files, or truncating before the final chunk fails AEAD verification immediately.
+
+
+---
+
+# Liso 2 vs Bitwarden, 1Password, Proton Pass & KeePass (2026 Comparison)
+
+> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/compare
+
+An honest, side-by-side comparison of Liso 2 against Bitwarden, 1Password, Proton Pass, and KeePass / KeePassXC.
+
+## Comparison Matrix
+
+| Criterion | Liso 2 | Bitwarden | 1Password | Proton Pass | KeePass / XC |
+| --- | --- | --- | --- | --- | --- |
+| Open-source license | AGPL-3.0 (apps, extension, sync server) + Apache-2.0 (spec, SDKs, CLI/MCP, packs) | GPL-3.0 (clients/server) + source-available server features | Proprietary (closed source) | GPL-3.0 (clients) | GPL-2.0 / MIT (varies by client: KeePass, KeePassXC, Strongbox) |
+| Account identity | No email or username (random UUIDv7 + 12-word BIP-39 phrase) | Email address + master password | Email + Secret Key + account password | Proton email account | Local .kdbx file (no account) |
+| Primary encryption & KDF | XChaCha20-Poly1305-IETF + Argon2id (64 MiB) via libsodium | AES-256-CBC + HMAC-SHA256; PBKDF2 or Argon2id | AES-256-GCM + 2SKD (PBKDF2-HMAC-SHA256 + Secret Key) | AES-256-GCM + OpenPGP (Argon2/bcrypt) | AES-256 / ChaCha20 / Twofish + Argon2id / Argon2d |
+| Encrypted file vault + local preview | Built-in foldered file vault (64 KiB chunked AEAD, in-RAM previews for PDF/media/Office/code) | Item attachments (1 GB Premium) | Item attachments (1 GB Individual) | File attachments (10 GB Plus) | Binary attachments inside .kdbx file |
+| Self-hosting & sync modes | Liso Cloud, free unrestricted Cloudflare Workers self-host (fits free tier), or offline device-only | Cloud or self-hosted (Docker / Vaultwarden community server) | Cloud only (no self-hosting) | Proton Cloud only (no self-hosting) | Local-first; DIY sync via Syncthing, WebDAV, iCloud, or Dropbox |
+| AI Agent MCP server & CLI | Built-in liso CLI + 36-tool liso mcp with scoped la1 tokens, biometric/OS approvals, hard blocks, audit log | Official CLI + @bitwarden/mcp-server (no native desktop biometric approval IPC) | Official CLI (op) + Service Accounts / community MCP wrappers | CLI beta; no built-in approval-gated MCP server | keepassxc-cli; no native MCP server |
+| Built-in 2FA (TOTP) codes | Free on Self-Hosted & Device-Only; Premium on Liso Cloud | Premium ($10/yr) on Cloud; free on Vaultwarden | Included in paid plans | Included in Free & Plus | Included free |
+| Individual pricing (USD) | Free ($0) · Premium $19.99/yr ($2.99/mo) · Lifetime $99 once | Free ($0) · Premium ~$10/yr | No free tier · Individual ~$35.88/yr ($2.99/mo billed annually) | Free ($0) · Pass Plus ~$35.88/yr (promos vary) · Lifetime occasional promos | Free (open source); some paid iOS/macOS clients |
+| Family pricing (USD) | Liso Families $39.99/yr ($3.99/mo) for 6 accounts (10 GiB files each) | Families ~$40/yr for 6 users | Families ~$59.88/yr for 5 users | Family ~$59.88/yr for 6 users | Free (manual shared .kdbx syncing) |
+| Analytics & telemetry | Zero analytics, ads, crash SDKs, or tracking in any build | Minimal telemetry (opt-out available in settings) | Opt-out diagnostic telemetry | Opt-out crash/telemetry | Zero telemetry |
+| Independent external audit | Internal self-audit complete; external crypto + sync audit planned before GA | Multiple annual third-party audits (Cure53, Insight Risk) | Multiple annual third-party audits & SOC 2 Type II | Third-party audited by Cure53 | EU-FOSSA & community audits (varies by client) |
+
+## Balanced Verdicts
+
+- **Liso 2 vs Bitwarden:** Choose Liso for zero-email BIP-39 accounts, XChaCha20-Poly1305 + Argon2id, built-in 10 GiB encrypted file vault with in-RAM previews, serverless Cloudflare Workers self-hosting without a VPS, 36-tool `liso mcp` with desktop biometric approvals, and a $99 Lifetime option. Choose Bitwarden if you need multi-year external audit history today, $10/yr hosted Premium, or enterprise SSO/SCIM.
+- **Liso 2 vs 1Password:** Choose Liso for AGPL-3.0/Apache-2.0 open source, free forever tier, free self-hosting, zero telemetry, and native approval-gated MCP support. Choose 1Password for mature proprietary enterprise features (SOC 2 Type II, SCIM/SSO, Travel Mode).
+- **Liso 2 vs Proton Pass:** Choose Liso for standalone zero-email identity, self-hosting, encrypted foldered file previews, and `liso mcp`. Choose Proton Pass if you already use Proton Unlimited (Mail, VPN, Drive) and want bundled Hide-My-Email aliases and free cloud TOTP.
+- **Liso 2 vs KeePass / KeePassXC:** Choose Liso for realtime multi-device WebSocket sync, shared vaults with Safety Numbers, streaming encrypted file storage, and AI agent MCP tools with the same zero-telemetry ethos. Choose KeePassXC if you want the classic standalone `.kdbx` file standard with manual Syncthing/WebDAV sync.
+
+## Comparison FAQ
+
+### How is Liso different from Bitwarden and Vaultwarden?
+
+Liso shares Bitwarden's open-source ethos and free unlimited-device sync tier, but differs in five key ways: (1) zero-email accounts identified by a 12-word BIP-39 phrase instead of an email login; (2) XChaCha20-Poly1305 + Argon2id via libsodium with a unified encrypted file vault and in-RAM previews; (3) serverless self-hosting on Cloudflare Workers Free without running a VPS or Docker host; (4) built-in 36-tool liso mcp with desktop biometric approvals for AI agents; and (5) a $99 Lifetime option. Bitwarden remains stronger today if you need an established multi-year external audit history or enterprise SSO/SCIM.
+
+### When should I choose 1Password instead of Liso?
+
+Choose 1Password if you want a mature, proprietary enterprise suite with SOC 2 Type II compliance, SCIM/SSO directory provisioning, Travel Mode, Watchtower business dashboards, and years of external audits—and you do not need open-source code, self-hosting, or a free tier.
+
+### When should I choose KeePass or KeePassXC instead of Liso?
+
+Choose KeePassXC if you want the classic single-file .kdbx standard with decades of ecosystem tooling and prefer managing sync manually across Syncthing, WebDAV, or USB drives. Choose Liso if you want that same local-first zero-tracking privacy plus realtime WebSocket sync, encrypted file previews, QR device pairing, shared vaults with Safety Numbers, and an approval-gated MCP server for AI agents.
+
+
+---
+
+# Migrate to Liso 2 — Importers, Zero Lock-In Exports & Liso v1 Upgrade
+
+> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/migrate
+
+Liso 2 imports locally on your device from 12+ password managers and browsers with automatic format detection and a full preview before writing a single record.
+
+## Supported Import Sources
+
+| Source | Accepted Formats | Notes |
+| --- | --- | --- |
+| Bitwarden | JSON (unencrypted) or CSV export | Preserves logins, cards, identities, notes, folders, TOTP secrets, and URIs. |
+| 1Password | 1PUX (recommended) or CSV export | 1PUX preserves custom fields, tags, TOTP codes, and section layout. |
+| LastPass | CSV export | Imports logins, folders, TOTP secrets, favorites, and secure notes. |
+| KeePass / KeePassXC | XML (2.x) or CSV export | Preserves group hierarchy, TOTP URIs, custom attributes, and notes. |
+| Apple Passwords (iCloud Keychain) | CSV export (macOS Passwords / Safari) | Imports logins, URLs, notes, and TOTP verification codes. |
+| Chrome / Edge / Brave | CSV export from Password Manager | Imports site URLs, usernames, passwords, and notes. |
+| Firefox | CSV export from about:logins | Imports origins, usernames, and passwords. |
+| Dashlane | CSV / JSON export | Imports logins, notes, payment items, and TOTP fields. |
+| NordPass | CSV export | Imports logins, folders, and notes. |
+| Proton Pass | JSON / ZIP or CSV export | Imports logins, TOTP secrets, aliases/notes, and vault structure. |
+| Generic CSV / JSON | Standard CSV or Liso JSON | Column auto-detection with full preview before writing. |
+| Liso v1 (1.x) | In-place device upgrade, .liso encrypted backup, .wallet.json, or JSON | Non-destructive copy-first migration; issues a fresh v2 recovery phrase and preserves legacy wallet inside a protected item. |
+
+## Upgrading from Liso v1 (1.x)
+
+- Liso v2 is a complete cryptographic rewrite; `dart/liso_legacy_v1` is read-only and copies original `.hive` files before opening.
+- Every migrating user gets a fresh v2 BIP-39 recovery phrase. Your v1 phrase and Ethereum wallet are preserved safely inside a protected item named **Liso v1 wallet (legacy)**.
+- Active App Store and Google Play v1 Pro and Lifetime purchases carry over via Restore Purchases (v1 Lifetime carries over with a 1 GiB file storage cap).
+
+## Zero Lock-In Exports
+
+Export anytime from **Settings → Export Vault** as a passphrase-encrypted portable `.liso` backup, or unencrypted JSON / CSV.
+
+## Migration FAQ
+
+### Does importing overwrite my existing Liso vault items?
+
+No. Liso's pack-driven importer engine always parses your file locally on-device and displays a full preview of item counts, folders, and detected categories before committing anything atomically to your vault.
+
+### Why does upgrading from Liso v1 give me a new recovery phrase?
+
+Liso 2 is a complete cryptographic rewrite moving from legacy v1 AES-CTR / Ethereum wallet derivation to Vault v2 XChaCha20-Poly1305 + Argon2id + BIP-39 HKDF. Every migrating user receives a fresh v2 recovery phrase, while your original v1 phrase and address are safely preserved inside a protected item named 'Liso v1 wallet (legacy)'.
+
+### Can I export my vault later if I decide to leave Liso?
+
+Yes—zero lock-in. Open Settings → Export Vault anytime to export a passphrase-encrypted portable .liso backup, or unencrypted JSON / CSV files that you control completely.
+
+
+---
+
+# Liso Support, Troubleshooting & Contact Channels
+
+> Last updated: 2026-12-03 | Canonical URL: https://lisovault.com/support
+
+## Official Contact Channels
+
+- **General Support & Billing:** hello@lisovault.com
+- **Security Vulnerabilities (Private):** security@lisovault.com (acknowledged within 3 business days; see https://lisovault.com/security)
+- **Privacy & Data Requests:** privacy@lisovault.com
+- **Open-Source Bugs & Feature Requests:** https://github.com/Liso-Vault/liso/issues
+- **Community Discussions:** https://github.com/Liso-Vault/liso/discussions
+
+## Quick Fixes
+
+- **Forgot Master Password:** Tap *Forgot Password?* on a synced vault and restore with your 12-word (or 24-word) BIP-39 recovery phrase to set a new master password.
+- **Lost Recovery Phrase (while unlocked):** Open **Settings → Security → Rotate Recovery Phrase** to issue a new phrase without changing your Liso ID or shared vaults.
+- **MCP Diagnostics:** Run `liso mcp doctor` to verify your session, agent token expiry, profile scope, and approver chain.
+- **Self-Hosted Registration Denied:** Default `REGISTRATION_MODE=owner` accepts only the initial setup code; admins mint additional invite codes via `POST /v1/registration-invites`.
+
+## Support FAQ
+
+### How do I pair a new phone, desktop, or browser extension with my vault?
+
+On your new device, choose 'Pair with Existing Device' (or run 'liso login --qr' in the CLI) to display an ephemeral QR code. On an unlocked device, scan the code, confirm with biometrics or your master password, verify the device platform and location, and enter the 6-digit confirmation code on the new device.
+
+### Why is my AI coding agent getting denied by liso mcp?
+
+Run 'liso mcp doctor' in your terminal. Common causes: the agent token expired or was revoked by 'liso lock', the requested item is outside the profile's --vault / --folder / --tag scope, the profile lacks --write / --exec permissions, the desktop app is locked and no native OS dialog is available on a headless host, or the item matches a cryptographic hard block (recovery phrase / master password).
+
+### How do I delete my Liso Cloud account and data?
+
+Open Settings → Account → Delete Account in the app. Liso deletes your AccountDO, owned VaultDOs, encrypted files in R2, and index rows from Liso Cloud and your device. If you purchased a subscription through Apple App Store or Google Play, cancel the recurring subscription in your store account settings.
+
+### How do I contact Liso support or report a bug?
+
+For general help or billing questions email hello@lisovault.com. For bugs or feature requests open an issue on GitHub (https://github.com/Liso-Vault/liso/issues). For security vulnerabilities email security@lisovault.com privately—never open a public GitHub issue.
+
+
+---
+
+# Security Policy
+
+Liso protects people's passwords, recovery phrases, TOTP secrets, and encrypted files, so we take
+security reports seriously and treat every cryptographic or isolation report as top priority.
+
+## Reporting a vulnerability
+
+Email **security@lisovault.com**, or use GitHub's
+[private vulnerability reporting](https://github.com/Liso-Vault/liso/security/advisories/new) on
+this repository. Please do not open public issues or discussions for security vulnerabilities.
+
+Include:
+
+- what the issue is and its security impact,
+- steps to reproduce or a minimal proof of concept,
+- the affected version or commit SHA.
+
+## What to expect
+
+- We acknowledge your report within 3 business days.
+- We keep you updated during investigation and coordinate a responsible disclosure timeline.
+- We aim to ship fixes for high- and critical-severity issues within 14–30 days.
+- We credit reporters in release notes and advisories unless anonymity is requested.
+
+## Scope
+
+In scope:
+
+- Vault v2 cryptography (`packages/crypto-spec`, `dart/liso_crypto`, `packages/liso-crypto-ts`)
+- Flutter app (`client/`), MV3 browser extension (`apps/extension`), CLI & `liso mcp` (`dart/cli`)
+- Sync server (`server/sync`) and Liso Cloud (`api.lisovault.com`)
+- Declarative Pack validator (`packages/pack-check`, `dart/liso_packs`) and SVG/importer sandboxing
+
+We especially care about:
+
+- key recovery, nonce reuse, AAD bypass, or plaintext leakage to disk/logs/network,
+- cross-vault or cross-account authorization bypasses in `VaultDO` or `PairingDO`,
+- pack validation bypasses allowing script execution, network exfiltration, or secret leakage,
+- agent MCP scope or approval bypasses,
+- authentication, device revocation, and session flaws.
+
+Out of scope: physical device compromise, denial of service by raw volume, and missing headers
+without demonstrated security impact.
+
+## Safe harbor
+
+We will not pursue legal action against good-faith security research that follows this policy: test
+only against accounts and self-hosted instances you own, do not access other users' data, do not
+degrade availability for others, and give us reasonable time to patch before public disclosure.

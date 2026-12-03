@@ -1,15 +1,16 @@
 {
-  "name": "landing-next",
-  "homepage": "https://liso.dev",
-  "version": "0.1.0",
+  "name": "liso-website",
+  "homepage": "https://lisovault.com",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "seo:generate": "node scripts/generate-seo-assets.mjs",
+    "prebuild": "node scripts/generate-seo-assets.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "deploy": "npm run build && cf deploy ./out"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
@@ -23,6 +24,7 @@
   "devDependencies": {
     "@types/react": "^18.0.17",
     "autoprefixer": "^10.4.24",
+    "cf": "^1.0.0-rc.7",
     "eslint": "^10.0.0",
     "eslint-config-next": "^16.1.6",
     "postcss": "^8.5.6",

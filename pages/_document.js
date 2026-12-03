@@ -3,24 +3,16 @@ import Document, { Html, Head, Main, NextScript } from "next/document";
 export default class MyDocument extends Document {
   render() {
     return (
-      <Html>
+      <Html lang="en">
         <Head>
-          <script
-            async
-            src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}`}
-          />
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}', {
-              page_path: window.location.pathname,
-            });
-          `,
-            }}
-          />
+          <meta name="theme-color" content="#141414" />
+          <meta name="author" content="Stackwares" />
+          <link rel="icon" href="/favicon.ico" />
+          <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+          <link rel="manifest" href="/manifest.json" />
+          <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+          <link rel="describedby" type="text/markdown" title="llms.txt" href="/llms.txt" />
+          <link rel="ai-catalog" type="application/json" href="/.well-known/ai-catalog.json" />
         </Head>
         <body>
           <Main />

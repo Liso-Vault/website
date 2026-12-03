@@ -1,0 +1,56 @@
+# Liso
+
+> Open-source, zero-knowledge password manager and encrypted file vault (XChaCha20-Poly1305 & Argon2id) with no email sign-in, zero tracking, CLI & MCP, and free self-hosting.
+
+## Product & Docs
+
+- [Home](https://lisovault.com/): Product overview of Liso 2: zero-knowledge password manager, encrypted file vault, 2FA authenticator, CLI/MCP server, sync modes, pricing summary, and downloads.
+- [Pricing](https://lisovault.com/pricing): Complete pricing and exact quota limits for Liso Cloud (Free, Premium, Lifetime, Families), 14-day trial rules, downgrade policy, and free unrestricted self-hosting.
+- [CLI & MCP](https://lisovault.com/cli-mcp): Technical documentation for the liso native CLI and 36-tool MCP server: one-command setup for 6 AI coding clients, scoped agent tokens, 4 approval modes, and cryptographic hard blocks.
+- [Self-Hosting](https://lisovault.com/self-host): Step-by-step guide to self-hosting Liso's AGPL-3.0 sync server on Cloudflare Workers, Durable Objects, D1, and optional R2, including registration modes and free-tier limits.
+- [Cryptography](https://lisovault.com/cryptography): Deep technical specification of Vault v2 encryption, key hierarchy, chunked file AEAD, hardened QR pairing, exact server-visible metadata disclosure, and cross-platform test vectors.
+
+## Comparisons & Guides
+
+- [Compare](https://lisovault.com/compare): Balanced, verifiable technical and pricing comparison of Liso 2 against Bitwarden, 1Password, Proton Pass, and KeePass, including honest guidance on when to pick each tool.
+- [Migration Guide](https://lisovault.com/migrate): Instructions for importing vaults from 12 password managers and browsers with preview-before-commit, exporting without lock-in, and safely upgrading from Liso v1 to Liso 2.
+- [Support](https://lisovault.com/support): Troubleshooting hub for recovery phrases, QR device pairing, self-hosted sync setup, Liso Cloud billing, MCP diagnostics, and official support email and GitHub channels.
+
+## Machine-Readable Resources
+
+- [Complete Site Knowledge Dossier (llms-full.txt)](https://lisovault.com/llms-full.txt): Single-file plain-text reference covering all Liso 2 features, pricing, quotas, cryptography, CLI/MCP commands, self-hosting, comparisons, and FAQs.
+- [Structured Pricing Specification (pricing.md)](https://lisovault.com/pricing.md): Exact USD prices, GiB/MiB file quotas, vault limits, trial terms, and free self-hosting guarantees for automated evaluation.
+- [AI Agent Product Skill (SKILL.md)](https://lisovault.com/SKILL.md): Actionable instructions for coding agents (Claude Code, Cursor, Codex) to help users evaluate Liso, install the CLI, configure liso mcp, or self-host on Cloudflare.
+- [AI Catalog Manifest (ai-catalog.json)](https://lisovault.com/.well-known/ai-catalog.json): Machine-readable JSON index of all agent-facing documentation, specs, and endpoints.
+- [Open Knowledge Format Bundle (/okf/index.md)](https://lisovault.com/okf/index.md): Cross-linked OKF v0.1 concept directory with YAML frontmatter covering every Liso topic.
+
+## Open Source & Specifications
+
+- [GitHub Repository (Liso-Vault/liso)](https://github.com/Liso-Vault/liso): Public source code for Flutter apps, MV3 browser extension, Cloudflare sync server (AGPL-3.0-only), and crypto spec, SDKs, CLI/MCP, packs, and self-host scripts (Apache-2.0).
+- [Vault v2 Cryptography Specification (SPEC.md)](https://github.com/Liso-Vault/liso/blob/main/packages/crypto-spec/SPEC.md): Byte-level normative spec for key hierarchy, XChaCha20-Poly1305 AEAD, 64 KiB file chunks, Ed25519 enrollment, and shared test vectors.
+- [Web App (app.lisovault.com)](https://app.lisovault.com/): Live client-side encrypted Liso 2 web vault (Flutter Web + libsodium WASM + OPFS SQLite).
+
+## Legal & Policy
+
+- [Security Policy](https://lisovault.com/security): Responsible vulnerability disclosure policy, response SLA (3 business days acknowledgment), in-scope cryptographic and sync components, and researcher safe harbor.
+- [Privacy Policy](https://lisovault.com/privacy): Complete disclosure of Liso's zero-knowledge data handling, zero telemetry policy, operational metadata stored by Liso Cloud, and third-party payment processors.
+- [Terms of Service](https://lisovault.com/terms): Terms governing the open-source Liso apps, extension, CLI, self-hosted sync server, and hosted Liso Cloud service.
+
+## Key Facts
+
+- Maker: Stackwares (open-source product: Liso 2)
+- License: AGPL-3.0-only (Flutter apps, browser extension, sync server); Apache-2.0 (crypto spec, SDKs, CLI & MCP server, packs, self-host scripts)
+- Cryptography: XChaCha20-Poly1305-IETF, Argon2id (64 MiB default), BIP-39 (12/24 words), HKDF-SHA256, Ed25519, X25519 sealed boxes via libsodium
+- Privacy: Zero email/username required; zero ads, analytics, crash-reporting, or attribution SDKs in any client; 34 languages
+- Liso Cloud Pricing (USD): Free ($0 forever), Premium ($2.99/mo or $19.99/yr), Lifetime ($99 once, 5 GiB, 50 vaults), Liso Families ($3.99/mo or $39.99/yr for up to 6 accounts, 10 GiB each); 14-day individual Premium trial, no card needed
+- Self-Hosted & Device-Only Pricing: $0 forever with every feature unlocked (no paywalls, fits Cloudflare Workers Free tier)
+- AI Agent Integration: Built-in liso CLI + 36-tool liso mcp server for Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, and Codex with scoped la1 tokens, biometric/OS approvals, and cryptographic hard blocks
+- Last Updated: 2026-12-03
+
+## Contact
+
+- Website: https://lisovault.com/
+- Support & General: hello@lisovault.com
+- Security Disclosure: security@lisovault.com
+- Privacy: privacy@lisovault.com
+- Issues: https://github.com/Liso-Vault/liso/issues

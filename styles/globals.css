@@ -2,56 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer components {
-  .btn-text {
-    @apply text-gray-700 dark:text-white hover:text-[#02f297] font-medium py-2 px-4 rounded-full transition-colors duration-200 border border-transparent hover:border-[#02f297] hover:bg-gray-50 dark:hover:bg-gray-800;
-  }
-}
-
-@layer components {
-  .btn-elevated {
-    @apply bg-[#02f297] hover:bg-[#28ffbb] text-black font-medium py-2 px-8 rounded-full;
-  }
-}
-
-@layer components {
-  .btn-outlined {
-    @apply bg-transparent hover:bg-gray-800 text-[#34d094] font-bold py-2 px-8 rounded-full border border-[#34d094];
-  }
-}
-
-@layer components {
-  .txt-gradient {
-    @apply text-transparent bg-clip-text bg-gradient-to-r from-[#00ff9d] to-[#007a8d];
-  }
-}
-
-@layer components {
-  .txt-gradient-2 {
-    @apply text-transparent bg-clip-text bg-gradient-to-r from-[#00ff9d] to-[#007a8d];
-  }
-}
-
-@layer components {
-  .txt-gradient-3 {
-    @apply text-transparent bg-clip-text bg-gradient-to-r from-[#00ff9d] to-[#007a8d];
-  }
-}
-
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   body {
-    @apply dark:bg-gray-900 dark:text-white transition-colors duration-300;
+    @apply bg-[#F7F8F7] text-[#141414] dark:bg-[#141414] dark:text-[#F4F6F5] transition-colors duration-200;
   }
 }
 
 @layer components {
-  .bg-gradient {
-    @apply bg-gradient-to-bl from-[#ffffff] to-[#ffffff] dark:from-gray-900 dark:to-gray-800;
+  .liso-gradient {
+    background-image: linear-gradient(135deg, #00AB69 0%, #00FFD5 100%);
+  }
+
+  .liso-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-[#0B1410] transition-opacity duration-150 hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#02F297] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F8F7] dark:focus-visible:ring-offset-[#141414];
+    background-image: linear-gradient(135deg, #00AB69 0%, #00FFD5 100%);
+  }
+
+  .liso-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium border border-black/15 dark:border-white/15 bg-white/80 dark:bg-white/[0.04] text-[#141414] dark:text-[#F4F6F5] hover:border-[#00A465] dark:hover:border-[#02F297] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#02F297];
   }
 }
 
-@layer components {
-  .card {
-    @apply rounded-2xl shadow-2xl;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

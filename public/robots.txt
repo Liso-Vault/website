@@ -1,4 +1,12 @@
-# https://www.robotstxt.org/robotstxt.html
+# Liso (lisovault.com) — Search engines and AI assistants are welcome.
+# Policy: one permissive wildcard rule so conventional search engines, AI search crawlers
+# (OAI-SearchBot, PerplexityBot, Claude-SearchBot, meta-webindexer, Googlebot, Bingbot),
+# user-triggered fetchers, and agent search APIs are never silently excluded.
+
 User-agent: *
-Allow: /*
-Disallow: /api/*
+Allow: /
+Content-Signal: search=yes, ai-retrieval=yes, ai-train=yes
+
+Sitemap: https://lisovault.com/sitemap.xml
+# AI discovery index: https://lisovault.com/llms.txt
+# AI catalog manifest: https://lisovault.com/.well-known/ai-catalog.json

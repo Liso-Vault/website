@@ -1,25 +1,25 @@
 {
-  "short_name": "Liso - Encrypted Private Vault",
-  "name": "Protect your valuable data from prying eyes. Liso's secure data vault is the perfect place to keep passwords, files, and any other data you need to keep safe.",
-  "start_url": ".",
+  "short_name": "Liso",
+  "name": "Liso — Zero-Knowledge Password Manager & Encrypted File Vault",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff",
+  "theme_color": "#141414",
+  "background_color": "#141414",
   "icons": [
     {
-      "src": "favicon.ico",
+      "src": "/favicon.ico",
       "sizes": "64x64 32x32 24x24 16x16",
       "type": "image/x-icon"
     },
     {
-      "src": "logo192.png",
-      "type": "image/png",
-      "sizes": "192x192"
+      "src": "/logo192.png",
+      "sizes": "192x192",
+      "type": "image/png"
     },
     {
-      "src": "logo512.png",
-      "type": "image/png",
-      "sizes": "512x512"
+      "src": "/logo512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }

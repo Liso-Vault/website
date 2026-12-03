@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "name": "Liso",
+  "description": "Open-source, zero-knowledge password manager and encrypted file vault with native CLI & 36-tool MCP server and free Cloudflare self-hosting.",
+  "publisher": {
+    "name": "Stackwares",
+    "url": "https://lisovault.com/",
+    "contact": "hello@lisovault.com"
+  },
+  "updated_at": "2026-12-03T00:00:00Z",
+  "resources": [
+    {
+      "type": "llms-txt",
+      "url": "https://lisovault.com/llms.txt",
+      "media_type": "text/markdown",
+      "description": "Concise site map and key facts for AI assistants."
+    },
+    {
+      "type": "llms-full-txt",
+      "url": "https://lisovault.com/llms-full.txt",
+      "media_type": "text/markdown",
+      "description": "Complete single-file plain-text documentation, pricing, crypto spec summary, CLI/MCP docs, comparisons, and FAQs."
+    },
+    {
+      "type": "pricing",
+      "url": "https://lisovault.com/pricing.md",
+      "html_url": "https://lisovault.com/pricing",
+      "media_type": "text/markdown",
+      "description": "Exact USD pricing, GiB/MiB file quotas, vault limits, trial terms, and free self-hosting details."
+    },
+    {
+      "type": "agent-skill",
+      "url": "https://lisovault.com/SKILL.md",
+      "media_type": "text/markdown",
+      "description": "Installable agent skill file for evaluating Liso, configuring liso mcp, or self-hosting on Cloudflare."
+    },
+    {
+      "type": "okf-bundle",
+      "url": "https://lisovault.com/okf/index.md",
+      "media_type": "text/markdown",
+      "description": "Open Knowledge Format (OKF v0.1) cross-linked Markdown concept bundle."
+    },
+    {
+      "type": "mcp-server-docs",
+      "url": "https://lisovault.com/cli-mcp.md",
+      "html_url": "https://lisovault.com/cli-mcp",
+      "media_type": "text/markdown",
+      "transport": [
+        "stdio",
+        "streamable-http-loopback"
+      ],
+      "tool_count": 36,
+      "description": "Local Model Context Protocol server (liso mcp) for scoped, human-approved vault access."
+    },
+    {
+      "type": "specification",
+      "url": "https://github.com/Liso-Vault/liso/blob/main/packages/crypto-spec/SPEC.md",
+      "html_url": "https://lisovault.com/cryptography",
+      "media_type": "text/markdown",
+      "description": "Normative byte-level Vault v2 cryptography specification (liso-crypto-v2)."
+    },
+    {
+      "type": "sitemap",
+      "url": "https://lisovault.com/sitemap.xml",
+      "media_type": "application/xml",
+      "description": "Canonical XML sitemap for all indexable pages."
+    },
+    {
+      "type": "security-policy",
+      "url": "https://lisovault.com/.well-known/security.txt",
+      "html_url": "https://lisovault.com/security",
+      "media_type": "text/plain",
+      "description": "RFC 9116 vulnerability disclosure metadata."
+    }
+  ],
+  "pages": [
+    {
+      "title": "Home",
+      "url": "https://lisovault.com/",
+      "markdown_url": "https://lisovault.com/index.md",
+      "okf_url": "https://lisovault.com/okf/overview.md",
+      "description": "Product overview of Liso 2: zero-knowledge password manager, encrypted file vault, 2FA authenticator, CLI/MCP server, sync modes, pricing summary, and downloads.",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "title": "Pricing",
+      "url": "https://lisovault.com/pricing",
+      "markdown_url": "https://lisovault.com/pricing.md",
+      "okf_url": "https://lisovault.com/okf/pricing.md",
+      "description": "Complete pricing and exact quota limits for Liso Cloud (Free, Premium, Lifetime, Families), 14-day trial rules, downgrade policy, and free unrestricted self-hosting.",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "title": "CLI & MCP",
+      "url": "https://lisovault.com/cli-mcp",
+      "markdown_url": "https://lisovault.com/cli-mcp.md",
+      "okf_url": "https://lisovault.com/okf/cli-mcp.md",
+      "description": "Technical documentation for the liso native CLI and 36-tool MCP server: one-command setup for 6 AI coding clients, scoped agent tokens, 4 approval modes, and cryptographic hard blocks.",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "title": "Self-Hosting",
+      "url": "https://lisovault.com/self-host",
+      "markdown_url": "https://lisovault.com/self-host.md",
+      "okf_url": "https://lisovault.com/okf/self-host.md",
+      "description": "Step-by-step guide to self-hosting Liso's AGPL-3.0 sync server on Cloudflare Workers, Durable Objects, D1, and optional R2, including registration modes and free-tier limits.",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "title": "Cryptography",
+      "url": "https://lisovault.com/cryptography",
+      "markdown_url": "https://lisovault.com/cryptography.md",
+      "okf_url": "https://lisovault.com/okf/cryptography.md",
+      "description": "Deep technical specification of Vault v2 encryption, key hierarchy, chunked file AEAD, hardened QR pairing, exact server-visible metadata disclosure, and cross-platform test vectors.",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "title": "Compare",
+      "url": "https://lisovault.com/compare",
+      "markdown_url": "https://lisovault.com/compare.md",
+      "okf_url": "https://lisovault.com/okf/compare.md",
+      "description": "Balanced, verifiable technical and pricing comparison of Liso 2 against Bitwarden, 1Password, Proton Pass, and KeePass, including honest guidance on when to pick each tool.",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "title": "Migration Guide",
+      "url": "https://lisovault.com/migrate",
+      "markdown_url": "https://lisovault.com/migrate.md",
+      "okf_url": "https://lisovault.com/okf/migrate.md",
+      "description": "Instructions for importing vaults from 12 password managers and browsers with preview-before-commit, exporting without lock-in, and safely upgrading from Liso v1 to Liso 2.",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "title": "Support",
+      "url": "https://lisovault.com/support",
+      "markdown_url": "https://lisovault.com/support.md",
+      "okf_url": "https://lisovault.com/okf/support.md",
+      "description": "Troubleshooting hub for recovery phrases, QR device pairing, self-hosted sync setup, Liso Cloud billing, MCP diagnostics, and official support email and GitHub channels.",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "title": "Security Policy",
+      "url": "https://lisovault.com/security",
+      "markdown_url": "https://lisovault.com/security.md",
+      "okf_url": "https://lisovault.com/okf/security.md",
+      "description": "Responsible vulnerability disclosure policy, response SLA (3 business days acknowledgment), in-scope cryptographic and sync components, and researcher safe harbor.",
+      "updated_at": "2026-12-03"
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://lisovault.com/privacy",
+      "markdown_url": "https://lisovault.com/privacy.md",
+      "description": "Complete disclosure of Liso's zero-knowledge data handling, zero telemetry policy, operational metadata stored by Liso Cloud, and third-party payment processors.",
+      "updated_at": "2026-12-02"
+    },
+    {
+      "title": "Terms of Service",
+      "url": "https://lisovault.com/terms",
+      "markdown_url": "https://lisovault.com/terms.md",
+      "description": "Terms governing the open-source Liso apps, extension, CLI, self-hosted sync server, and hosted Liso Cloud service.",
+      "updated_at": "2026-12-02"
+    }
+  ]
+}
