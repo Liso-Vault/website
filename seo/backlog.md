@@ -24,8 +24,9 @@ Last updated: 2026-12-03
 - [x] Localized App Store & Google Play metadata for top 10 global markets (11 locales total) and synced to App Store Connect (`1.3.6` iOS & macOS drafts) and Google Play (`com.liso.app`)
 - [x] Exported `glama.json` + `server.json` to `Liso-Vault/liso` and opened `awesome-selfhosted/awesome-selfhosted-data` PR #3390
 
+- [x] Redesigned & replaced App Store (`IPHONE_67`, `IPAD_PRO_3GEN_129`, `DESKTOP`) and Google Play (`phoneScreenshots`, `sevenInchScreenshots`, `tenInchScreenshots`, `featureGraphic`) screenshots with the **Midnight Glow Pro** (Liso Emerald) suite using real Apple frames and native Liso 2 captures
+
 ## Next High-Impact Growth Opportunities
-- [ ] **Redesign & replace App Store, Mac App Store, and Google Play screenshots + Feature Graphic** (owner feedback: current v1 rendered set in `metadata/{asc,gplay}/en-US/` and uploaded to Play `en-US` is a placeholder — needs proper custom visual design pass & re-upload to both stores before Liso 2.0 release)
 - [ ] Execute remaining directory submissions from `seo/directories/submission-tracker.csv` (claim Glama → open `punkpeye/awesome-mcp-servers` PR, run `mcp-publisher publish`, post Dev.to/Hashnode cross-posts from `seo/distribution/`, then AlternativeTo, SaaSHub, Product Hunt, Show HN, r/selfhosted)
 - [ ] Flip `available: true` in `lib/siteConfig.js` as Windows, Linux, Chrome/Firefox extension, and `liso` CLI releases ship
 - [ ] Publish Stackwares' Google OAuth client (`578003999476`) out of Testing mode in Google Cloud Console so OpenSEO's GSC/GA4 tokens don't expire weekly
