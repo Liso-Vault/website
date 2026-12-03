@@ -20,11 +20,14 @@ Last updated: 2026-12-03
 - [x] Prepared directory submission kit (`seo/directories/listing-kit.md`, `positioning-variants.md`, `submission-tracker.csv`) and added `glama.json` + `server.json` to `liso-fluttter/public-root/`
 - [x] Completed App Store & Google Play offline ASO audit (`seo/aso-audit.md`) and optimized `liso-fluttter/metadata/{asc,gplay}/en-US/`
 
+- [x] Submitted `https://lisovault.com/` to Brave Search (`search.brave.com/submit-url`), launched `/blog` + 4 posts + `/rss.xml`, and shipped 4 free client-side tools (`/tools/*`, 28 sitemap URLs)
+- [x] Localized App Store & Google Play metadata for top 10 global markets (11 locales total) and synced to App Store Connect (`1.3.6` iOS & macOS drafts) and Google Play (`com.liso.app`)
+- [x] Exported `glama.json` + `server.json` to `Liso-Vault/liso` and opened `awesome-selfhosted/awesome-selfhosted-data` PR #3390
+
 ## Next High-Impact Growth Opportunities
-- [ ] Execute directory submissions from `seo/directories/submission-tracker.csv` (Tier 4 MCP registries first after tagging first CLI release, then AlternativeTo, Selfh.st, awesome-selfhosted, DevHunt, BetaList, Crunchbase, Wikidata)
-- [ ] Publish Liso 2.0 to App Store & Google Play with the optimized `metadata/{asc,gplay}/en-US` copy, localized across Liso's 34 supported languages (`asc-localize-metadata` + `gplay-metadata-sync`) and captioned screenshots
+- [ ] **Redesign & replace App Store, Mac App Store, and Google Play screenshots + Feature Graphic** (owner feedback: current v1 rendered set in `metadata/{asc,gplay}/en-US/` and uploaded to Play `en-US` is a placeholder — needs proper custom visual design pass & re-upload to both stores before Liso 2.0 release)
+- [ ] Execute remaining directory submissions from `seo/directories/submission-tracker.csv` (claim Glama → open `punkpeye/awesome-mcp-servers` PR, run `mcp-publisher publish`, post Dev.to/Hashnode cross-posts from `seo/distribution/`, then AlternativeTo, SaaSHub, Product Hunt, Show HN, r/selfhosted)
 - [ ] Flip `available: true` in `lib/siteConfig.js` as Windows, Linux, Chrome/Firefox extension, and `liso` CLI releases ship
 - [ ] Publish Stackwares' Google OAuth client (`578003999476`) out of Testing mode in Google Cloud Console so OpenSEO's GSC/GA4 tokens don't expire weekly
-- [ ] Submit `https://lisovault.com/` manually at `https://search.brave.com/submit-url`
 - [ ] Publish the independent third-party security audit report when completed before GA and link it from `/cryptography`, `/security`, `/compare`, and `sameAs`/OKF
 - [ ] Review first 30 days of GSC queries, GA4 `store_click` / `pricing_plan_click` funnel rates, and OpenSEO AI visibility baseline across the 24 prompts in `seo/ai-prompts.md`
