@@ -50,6 +50,21 @@
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
 
+/film.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+# Remote config for the Liso apps (scripts/film-publish.mjs writes it; the schema is a contract).
+/app/film.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+
+/film/*
+  Content-Type: text/vtt; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+
 /cli-mcp.md
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=3600
@@ -114,6 +129,9 @@
 
 /
   Link: </llms.txt>; rel="describedby"; type="text/markdown", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json", </index.md>; rel="alternate"; type="text/markdown"
+
+/film
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </film.md>; rel="alternate"; type="text/markdown"
 
 /pricing
   Link: </llms.txt>; rel="describedby"; type="text/markdown", </pricing.md>; rel="alternate"; type="text/markdown"
@@ -186,7 +204,7 @@
 
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-ajLvBa5Ur+hqZI0uwiHWuQhxljkv0lQHhfrIecjsJQo=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-ajLvBa5Ur+hqZI0uwiHWuQhxljkv0lQHhfrIecjsJQo=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://media.lisovault.com https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; media-src 'self' https://media.lisovault.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

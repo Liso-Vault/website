@@ -1,0 +1,73 @@
+{
+  "version": "v5",
+  "durationS": 102,
+  "updated": "2026-12-04",
+  "media": "https://media.lisovault.com",
+  "vtt": "/film/liso-film-v5.en.vtt",
+  "landscape": {
+    "width": 1920,
+    "height": 1080,
+    "sources": [
+      {
+        "url": "https://media.lisovault.com/film/liso-film-v5-a55ccff8-1920x1080.webm",
+        "type": "video/webm",
+        "codecs": "av01.0.09M.08, opus",
+        "bytes": 20514329
+      },
+      {
+        "url": "https://media.lisovault.com/film/liso-film-v5-7f1d2da6-1920x1080-hevc.mp4",
+        "type": "video/mp4",
+        "codecs": "hvc1.1.6.L123.B0, mp4a.40.2",
+        "bytes": 26548188
+      },
+      {
+        "url": "https://media.lisovault.com/film/liso-film-v5-af42837f-1920x1080.mp4",
+        "type": "video/mp4",
+        "codecs": "avc1.64002A, mp4a.40.2",
+        "bytes": 37352695
+      }
+    ],
+    "mp4": "https://media.lisovault.com/film/liso-film-v5-af42837f-1920x1080.mp4",
+    "webm": "https://media.lisovault.com/film/liso-film-v5-a55ccff8-1920x1080.webm",
+    "hevc": "https://media.lisovault.com/film/liso-film-v5-7f1d2da6-1920x1080-hevc.mp4",
+    "posterJpg": "https://media.lisovault.com/film/liso-film-v5-4977f275-1920x1080-poster.jpg",
+    "posterWebp": "https://media.lisovault.com/film/liso-film-v5-36057c7f-1920x1080-poster.webp",
+    "posterWebpSmall": {
+      "url": "https://media.lisovault.com/film/liso-film-v5-5de6ea03-1920x1080-poster-960w.webp",
+      "width": 960
+    }
+  },
+  "portrait": {
+    "width": 1080,
+    "height": 1920,
+    "sources": [
+      {
+        "url": "https://media.lisovault.com/film/liso-film-v5-fa1653a2-1080x1920.webm",
+        "type": "video/webm",
+        "codecs": "av01.0.09M.08, opus",
+        "bytes": 19294421
+      },
+      {
+        "url": "https://media.lisovault.com/film/liso-film-v5-a2118d7a-1080x1920-hevc.mp4",
+        "type": "video/mp4",
+        "codecs": "hvc1.1.6.L123.B0, mp4a.40.2",
+        "bytes": 25750998
+      },
+      {
+        "url": "https://media.lisovault.com/film/liso-film-v5-05cae996-1080x1920.mp4",
+        "type": "video/mp4",
+        "codecs": "avc1.64002A, mp4a.40.2",
+        "bytes": 34344731
+      }
+    ],
+    "mp4": "https://media.lisovault.com/film/liso-film-v5-05cae996-1080x1920.mp4",
+    "webm": "https://media.lisovault.com/film/liso-film-v5-fa1653a2-1080x1920.webm",
+    "hevc": "https://media.lisovault.com/film/liso-film-v5-a2118d7a-1080x1920-hevc.mp4",
+    "posterJpg": "https://media.lisovault.com/film/liso-film-v5-f87592c1-1080x1920-poster.jpg",
+    "posterWebp": "https://media.lisovault.com/film/liso-film-v5-bce53a83-1080x1920-poster.webp",
+    "posterWebpSmall": {
+      "url": "https://media.lisovault.com/film/liso-film-v5-48a5fe00-1080x1920-poster-540w.webp",
+      "width": 540
+    }
+  }
+}
