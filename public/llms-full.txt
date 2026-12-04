@@ -34,6 +34,10 @@ Liso 2 is an open-source, zero-knowledge, local-first password manager and encry
 | Encrypted file storage | 10 GiB Premium / Families each · 5 GiB Lifetime | Optional (Cloudflare R2) | Requires sync server |
 | Cost | Free ($0) · Premium $19.99/yr · Lifetime $99 · Families $39.99/yr | Free (every feature unlocked) | Free forever (every feature unlocked) |
 
+## Watch the Film
+
+[Liso: the film](https://lisovault.com/film) (1:42): A 102-second tour of Liso: a password manager that encrypts your vault on your device with post-quantum encryption, syncs it to all your devices in real time, and keeps the key with you. Transcript: https://lisovault.com/film.md
+
 ## Platforms & Availability
 
 - **Available now:** Web App (https://app.lisovault.com), iOS & iPadOS (https://apps.apple.com/app/id1621225567), Android (https://play.google.com/store/apps/details?id=com.liso.app), macOS (https://apps.apple.com/app/id1621225567).
@@ -41,6 +45,7 @@ Liso 2 is an open-source, zero-knowledge, local-first password manager and encry
 
 ## Documentation & Guides
 
+- [The Film](https://lisovault.com/film) ([Markdown](https://lisovault.com/film.md)): The 102-second Liso film (16:9 and 9:16 MP4 downloads) with its full narration transcript: on-device post-quantum encryption, real-time sync, QR pairing, 2FA, breach checks, encrypted files, sharing, autofill, and AI agent approvals.
 - [Pricing](https://lisovault.com/pricing) ([Markdown](https://lisovault.com/pricing.md)): Complete pricing and exact quota limits for Liso Cloud (Free, Premium, Lifetime, Families), 14-day trial rules, downgrade policy, and free unrestricted self-hosting.
 - [CLI & MCP](https://lisovault.com/cli-mcp) ([Markdown](https://lisovault.com/cli-mcp.md)): Technical documentation for the liso native CLI and 36-tool MCP server: one-command setup for 6 AI coding clients, scoped agent tokens, 4 approval modes, and cryptographic hard blocks.
 - [Self-Hosting](https://lisovault.com/self-host) ([Markdown](https://lisovault.com/self-host.md)): Step-by-step guide to self-hosting Liso's AGPL-3.0 sync server on Cloudflare Workers, Durable Objects, D1, and optional R2, including registration modes and free-tier limits.
@@ -122,6 +127,49 @@ No. liso mcp requires a dedicated scoped agent token (la1.<id>.<key>) cryptograp
 ### How do I move from Liso v1 to Liso 2?
 
 Liso 2 is a complete cryptographic rewrite, so every migrating user receives a fresh v2 recovery phrase. Your v1 data can be imported directly on the same device or offline from a v1 .liso backup or JSON export—Liso copies your v1 database without modifying the original file and keeps your legacy v1 wallet inside a protected item called 'Liso v1 wallet (legacy)'. Active App Store and Google Play v1 Pro and Lifetime purchases carry over via Restore Purchases.
+
+
+---
+
+# Liso: the film
+
+> Updated: 2026-12-04 | Canonical URL: https://lisovault.com/film | Length: 1:42 (102 s) | Language: English (captions burned into the picture)
+
+A 102-second tour of Liso: a password manager that encrypts your vault on your device with post-quantum encryption, syncs it to all your devices in real time, and keeps the key with you.
+
+## Watch or download
+
+- Page with player: https://lisovault.com/film
+- 16:9 (1920×1080) H.264 MP4, 36 MB: https://media.lisovault.com/film/liso-film-v5-af42837f-1920x1080.mp4
+- 9:16 (1080×1920) H.264 MP4, 33 MB: https://media.lisovault.com/film/liso-film-v5-05cae996-1080x1920.mp4
+- Poster: https://media.lisovault.com/film/liso-film-v5-4977f275-1920x1080-poster.jpg
+- Captions (WebVTT): https://lisovault.com/film/liso-film-v5.en.vtt
+- App remote config (JSON): https://lisovault.com/app/film.json
+
+## Transcript
+
+- **0:00** One password, used everywhere.
+- **0:04** One leak, and it opens everything.
+- **0:10** Meet Liso.
+- **0:12** Every password, card and note, in one vault.
+- **0:18** Bring everything over from your old password manager in minutes.
+- **0:22** It's encrypted on your device, post-quantum, so our server only sees noise.
+- **0:28** Then it syncs to all your devices, in real time.
+- **0:34** No email, no username. Just scan.
+- **0:38** Two-factor codes, built in. Strong passwords, in one tap.
+- **0:44** Breach checks never send your passwords.
+- **0:48** Your files are encrypted too.
+- **0:52** Keep your crypto seed phrases safe, and check addresses before you send.
+- **0:56** Share vaults with the people you trust,
+- **1:00** even in an emergency.
+- **1:02** On your desktop, it's one shortcut away.
+- **1:06** In your browser, it fills your logins.
+- **1:10** On your phone, it fills your logins with a glance.
+- **1:14** When an AI agent or your terminal needs a secret, you approve it.
+- **1:20** Use our cloud, your own server, or no cloud at all.
+- **1:26** It's open source, with no tracking. Ever.
+- **1:30** On every device you own.
+- **1:34** Liso. Only you hold the key.
 
 
 ---

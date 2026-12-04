@@ -3,6 +3,8 @@ import { SITE } from "../lib/siteConfig";
 import { DATE_PUBLISHED, LAST_UPDATED } from "../lib/seoData.mjs";
 import { buildPageGraph, canonicalUrl } from "../lib/schema";
 import { ogImagePath } from "../lib/ogImages.mjs";
+import { FILM } from "../lib/film.mjs";
+import filmManifest from "../lib/filmManifest.json";
 
 export default function SeoHead({
   title = "Liso — Zero-Knowledge Password Manager & Encrypted Vault",
@@ -21,6 +23,8 @@ export default function SeoHead({
   howTo = null,
   noindex = false,
   ogImageAlt = null,
+  includeVideo = false,
+  ogVideo = false,
 }) {
   const canonical = canonicalUrl(path);
   const ogImage = `${SITE.url}${ogImagePath(path)}`;
@@ -40,6 +44,7 @@ export default function SeoHead({
         includeSoftware: includeSoftware || includeSchema,
         faqs,
         howTo,
+        includeVideo,
       });
 
   return (
@@ -77,6 +82,17 @@ export default function SeoHead({
       <meta property="og:image:height" content="630" />
       <meta property="og:image:type" content="image/png" />
       <meta property="og:image:alt" content={imageAlt} />
+
+      {ogVideo && (
+        <>
+          <meta property="og:video" content={filmManifest.landscape.mp4} />
+          <meta property="og:video:secure_url" content={filmManifest.landscape.mp4} />
+          <meta property="og:video:type" content="video/mp4" />
+          <meta property="og:video:width" content={String(filmManifest.landscape.width)} />
+          <meta property="og:video:height" content={String(filmManifest.landscape.height)} />
+          <meta property="video:duration" content={String(FILM.durationS)} />
+        </>
+      )}
 
       {ogType === "article" && (
         <>

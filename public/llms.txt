@@ -5,6 +5,7 @@
 ## Product & Docs
 
 - [Home](https://lisovault.com/): Product overview of Liso 2: zero-knowledge password manager, encrypted file vault, 2FA authenticator, CLI/MCP server, sync modes, pricing summary, and downloads.
+- [The Film](https://lisovault.com/film): The 102-second Liso film (16:9 and 9:16 MP4 downloads) with its full narration transcript: on-device post-quantum encryption, real-time sync, QR pairing, 2FA, breach checks, encrypted files, sharing, autofill, and AI agent approvals.
 - [Pricing](https://lisovault.com/pricing): Complete pricing and exact quota limits for Liso Cloud (Free, Premium, Lifetime, Families), 14-day trial rules, downgrade policy, and free unrestricted self-hosting.
 - [CLI & MCP](https://lisovault.com/cli-mcp): Technical documentation for the liso native CLI and 36-tool MCP server: one-command setup for 6 AI coding clients, scoped agent tokens, 4 approval modes, and cryptographic hard blocks.
 - [Self-Hosting](https://lisovault.com/self-host): Step-by-step guide to self-hosting Liso's AGPL-3.0 sync server on Cloudflare Workers, Durable Objects, D1, and optional R2, including registration modes and free-tier limits.

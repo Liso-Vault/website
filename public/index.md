@@ -30,6 +30,10 @@ Liso 2 is an open-source, zero-knowledge, local-first password manager and encry
 | Encrypted file storage | 10 GiB Premium / Families each · 5 GiB Lifetime | Optional (Cloudflare R2) | Requires sync server |
 | Cost | Free ($0) · Premium $19.99/yr · Lifetime $99 · Families $39.99/yr | Free (every feature unlocked) | Free forever (every feature unlocked) |
 
+## Watch the Film
+
+[Liso: the film](https://lisovault.com/film) (1:42): A 102-second tour of Liso: a password manager that encrypts your vault on your device with post-quantum encryption, syncs it to all your devices in real time, and keeps the key with you. Transcript: https://lisovault.com/film.md
+
 ## Platforms & Availability
 
 - **Available now:** Web App (https://app.lisovault.com), iOS & iPadOS (https://apps.apple.com/app/id1621225567), Android (https://play.google.com/store/apps/details?id=com.liso.app), macOS (https://apps.apple.com/app/id1621225567).
@@ -37,6 +41,7 @@ Liso 2 is an open-source, zero-knowledge, local-first password manager and encry
 
 ## Documentation & Guides
 
+- [The Film](https://lisovault.com/film) ([Markdown](https://lisovault.com/film.md)): The 102-second Liso film (16:9 and 9:16 MP4 downloads) with its full narration transcript: on-device post-quantum encryption, real-time sync, QR pairing, 2FA, breach checks, encrypted files, sharing, autofill, and AI agent approvals.
 - [Pricing](https://lisovault.com/pricing) ([Markdown](https://lisovault.com/pricing.md)): Complete pricing and exact quota limits for Liso Cloud (Free, Premium, Lifetime, Families), 14-day trial rules, downgrade policy, and free unrestricted self-hosting.
 - [CLI & MCP](https://lisovault.com/cli-mcp) ([Markdown](https://lisovault.com/cli-mcp.md)): Technical documentation for the liso native CLI and 36-tool MCP server: one-command setup for 6 AI coding clients, scoped agent tokens, 4 approval modes, and cryptographic hard blocks.
 - [Self-Hosting](https://lisovault.com/self-host) ([Markdown](https://lisovault.com/self-host.md)): Step-by-step guide to self-hosting Liso's AGPL-3.0 sync server on Cloudflare Workers, Durable Objects, D1, and optional R2, including registration modes and free-tier limits.

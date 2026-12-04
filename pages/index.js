@@ -7,6 +7,7 @@ import DevMcpSection from "../components/DevMcpSection";
 import PricingSection from "../components/PricingSection";
 import FaqSection from "../components/FaqSection";
 import ScreenshotPlaceholder from "../components/ScreenshotPlaceholder";
+import { FilmFacade, WatchFilmButton } from "../components/film/FilmPlayer";
 import { DOWNLOADS, SCREENSHOT_SLOTS, SITE } from "../lib/siteConfig";
 import { HOME_FAQS, LAST_UPDATED } from "../lib/seoData.mjs";
 import { formatStarCount, getGithubStats } from "../lib/githubStats";
@@ -186,14 +187,16 @@ export default function HomePage({ githubStats }) {
         path="/"
         markdownPath="/index.md"
         includeSoftware
+        includeVideo
         faqs={HOME_FAQS}
         dateModified={LAST_UPDATED}
       />
 
       {/* Hero */}
-      <section className="mx-auto max-w-6xl px-5 sm:px-8 pt-14 pb-20 sm:pt-20 sm:pb-28">
+      <section className="mx-auto max-w-6xl px-5 sm:px-8 pt-14 pb-14 sm:pt-20 sm:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           <div className="lg:col-span-6">
+            <WatchFilmButton placement="hero" className="mb-6" />
             <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold tracking-[-0.03em] leading-[1.06] text-[#141414] dark:text-white">
               Your passwords and files, encrypted before they ever leave your device.
             </h1>
@@ -266,6 +269,30 @@ export default function HomePage({ githubStats }) {
             <LisoVaultOrb />
           </div>
         </div>
+      </section>
+
+      {/* The film: click-to-play poster; no video bytes until a click */}
+      <section id="film" aria-labelledby="film-heading" className="mx-auto max-w-6xl px-5 sm:px-8 pb-20 sm:pb-24 scroll-mt-20">
+        <div className="mb-6 sm:mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#00A465] dark:text-[#02F297]">
+              The film · 1:42
+            </p>
+            <h2 id="film-heading" className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-[#141414] dark:text-white">
+              See Liso in 102 seconds
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-[#4B5751] dark:text-[#A5B1AA] leading-relaxed">
+              Encrypted on your device, synced to all of them in real time, and opened only by your key.
+            </p>
+          </div>
+          <Link
+            href="/film"
+            className="text-sm font-medium text-[#00A465] dark:text-[#02F297] hover:underline underline-offset-4"
+          >
+            Transcript &amp; downloads →
+          </Link>
+        </div>
+        <FilmFacade placement="home_film" />
       </section>
 
       {/* Interactive Product Tour ("See Liso at work.") */}

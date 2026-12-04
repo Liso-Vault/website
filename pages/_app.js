@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/router";
 import { ThemeProvider } from "next-themes";
 import { initAnalytics, trackPageView } from "../lib/analytics";
+import { FilmProvider } from "../components/film/FilmPlayer";
 import "../styles/globals.css";
 
 function MyApp({ Component, pageProps }) {
@@ -22,7 +23,9 @@ function MyApp({ Component, pageProps }) {
 
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-      <Component {...pageProps} />
+      <FilmProvider>
+        <Component {...pageProps} />
+      </FilmProvider>
     </ThemeProvider>
   );
 }

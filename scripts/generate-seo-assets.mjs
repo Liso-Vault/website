@@ -38,6 +38,7 @@ import {
 } from "../lib/seoData.mjs";
 import { DEV_GUIDES, VS_COMPARISONS } from "../lib/clusterContent.mjs";
 import { BLOG_POSTS } from "../lib/blogPosts.mjs";
+import { FILM, TRANSCRIPT } from "../lib/film.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -174,6 +175,10 @@ ${SITE_META.featureList.map((f) => `- ${f}`).join("\n")}
 | Encrypted file storage | 10 GiB Premium / Families each · 5 GiB Lifetime | Optional (Cloudflare R2) | Requires sync server |
 | Cost | Free ($0) · Premium $19.99/yr · Lifetime $99 · Families $39.99/yr | Free (every feature unlocked) | Free forever (every feature unlocked) |
 
+## Watch the Film
+
+[Liso: the film](${SITE_META.url}/film) (${FILM.durationLabel}): ${FILM.description} Transcript: ${SITE_META.url}/film.md
+
 ## Platforms & Availability
 
 - **Available now:** Web App (${SITE_META.webAppUrl}), iOS & iPadOS (${SITE_META.appStoreUrl}), Android (${SITE_META.googlePlayUrl}), macOS (${SITE_META.appStoreUrl}).
@@ -188,6 +193,30 @@ ${PAGE_CATALOG.filter((p) => p.path !== "/").map((p) => `- [${p.shortTitle}](${a
 ${formatFaqMd(HOME_FAQS)}
 `;
 writeOut("index.md", indexMd);
+
+const filmManifest = JSON.parse(fs.readFileSync(path.join(ROOT, "lib", "filmManifest.json"), "utf8"));
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const h264Bytes = (cut) => filmManifest[cut].sources.find((s) => s.url === filmManifest[cut].mp4).bytes;
+const filmMd = `# ${FILM.title}
+
+> Updated: ${FILM.updated} | Canonical URL: ${SITE_META.url}/film | Length: ${FILM.durationLabel} (${FILM.durationS} s) | Language: English (captions burned into the picture)
+
+${FILM.description}
+
+## Watch or download
+
+- Page with player: ${SITE_META.url}/film
+- 16:9 (1920×1080) H.264 MP4, ${Math.round(h264Bytes("landscape") / 1048576)} MB: ${filmManifest.landscape.mp4}
+- 9:16 (1080×1920) H.264 MP4, ${Math.round(h264Bytes("portrait") / 1048576)} MB: ${filmManifest.portrait.mp4}
+- Poster: ${filmManifest.landscape.posterJpg}
+- Captions (WebVTT): ${SITE_META.url}${filmManifest.vtt}
+- App remote config (JSON): ${SITE_META.url}/app/film.json
+
+## Transcript
+
+${TRANSCRIPT.map((c) => `- **${mmss(c.start)}** ${c.text}`).join("\n")}
+`;
+writeOut("film.md", filmMd);
 
 const cliMcpMd = `# Liso CLI & MCP Server — Scoped, Approval-Gated Secrets for AI Agents
 
@@ -583,6 +612,10 @@ const llmsFullTxt = `# Liso — Complete Product, Technical & Pricing Dossier (l
 > Last updated: ${LAST_UPDATED} | Website: ${SITE_META.url}/ | Web App: ${SITE_META.webAppUrl}/ | GitHub: ${SITE_META.repoUrl}
 
 ${indexMd}
+
+---
+
+${filmMd}
 
 ---
 
