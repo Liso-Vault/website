@@ -776,6 +776,7 @@ export default function LisoVaultOrb() {
   }, []);
 
   const handlePointerMove = (e) => {
+    if (e.pointerType === "touch") return;
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
     const s = stateRef.current;
@@ -798,8 +799,10 @@ export default function LisoVaultOrb() {
   };
 
   const handlePointerDown = (e) => {
+    if (e.pointerType === "touch") return;
     const s = stateRef.current;
     s.isDragging = true;
+    s.suppressClick = false;
     s.dragStartX = e.clientX;
     s.dragStartY = e.clientY;
     s.dragDistance = 0;
@@ -807,13 +810,22 @@ export default function LisoVaultOrb() {
   };
 
   const handlePointerUp = (e) => {
+    if (e.pointerType === "touch") return;
     const s = stateRef.current;
-    const wasClick = s.isDragging && s.dragDistance < 7;
+    if (s.isDragging && s.dragDistance >= 7) {
+      s.suppressClick = true;
+    }
     s.isDragging = false;
     e.currentTarget.releasePointerCapture?.(e.pointerId);
-    if (wasClick) {
-      triggerSealToggle();
+  };
+
+  const handleClick = () => {
+    const s = stateRef.current;
+    if (s.suppressClick) {
+      s.suppressClick = false;
+      return;
     }
+    triggerSealToggle();
   };
 
   const handleKeyDown = (e) => {
@@ -835,18 +847,21 @@ export default function LisoVaultOrb() {
             ? "Liso cryptographic vault orb — unlocked realtime sync state. Click to seal vault or drag to rotate."
             : "Liso cryptographic vault orb — zero-knowledge sealed state. Click to simulate unlock pulse or drag to rotate."
         }
-        onPointerEnter={() => {
+        onPointerEnter={(e) => {
+          if (e.pointerType === "touch") return;
           stateRef.current.isHovering = true;
         }}
-        onPointerLeave={() => {
+        onPointerLeave={(e) => {
+          if (e.pointerType === "touch") return;
           stateRef.current.isHovering = false;
           stateRef.current.isDragging = false;
         }}
         onPointerMove={handlePointerMove}
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
+        onClick={handleClick}
         onKeyDown={handleKeyDown}
-        className="w-full max-w-[490px] aspect-square cursor-grab active:cursor-grabbing touch-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#02F297] rounded-full"
+        className="w-full max-w-[490px] aspect-square md:cursor-grab md:active:cursor-grabbing touch-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[#02F297] rounded-full"
       >
         <canvas ref={canvasRef} className="block w-full h-full" />
       </div>
@@ -870,8 +885,11 @@ export default function LisoVaultOrb() {
             {unlocked ? "Key unlocked · realtime sync" : "Zero-knowledge vault sealed"}
           </span>
         </button>
-        <span className="text-[#6B7670] dark:text-[#7D8782]">
+        <span className="hidden md:inline text-[#6B7670] dark:text-[#7D8782]">
           Drag to inspect · Click to pulse
+        </span>
+        <span className="md:hidden text-[#6B7670] dark:text-[#7D8782]">
+          Tap to pulse
         </span>
       </div>
     </div>

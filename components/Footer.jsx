@@ -47,7 +47,7 @@ export const Footer = () => {
           }}
         />
         <a
-          href="mailto:dev@liso.dev"
+          href="mailto:hello@lisovault.com"
           className="text-sm text-gray-700 dark:text-gray-300 hover:text-[#02f297] hover:underline"
         >
           Contact
