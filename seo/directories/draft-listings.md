@@ -7,16 +7,15 @@ together when facts change.
 
 ## Before you submit anything
 
-- **Shipping platforms are Web, iOS/iPadOS, Android and macOS.** Windows, Linux, the browser
+- **Shipping platforms are Web, iOS/iPadOS, Android and macOS.** (GitHub repo description fixed 2026-12-04.) Windows, Linux, the browser
   extension and the `liso` CLI/MCP are not released (`available: false` in `lib/siteConfig.js`).
   Don't tick those platforms on any form yet.
 - **MCP directories (Smithery, MCP.so, MCP Market, Glama, Official MCP Registry, awesome-mcp-servers)
   wait for the first tagged `liso` CLI release.** Their reviewers install and run the server; a
   listing nobody can install gets rejected or flagged as broken.
-- **GitHub hygiene first.** `Liso-Vault/liso`'s latest GitHub release is still `v1.0.0+42` (2022),
-  and the repo description lists Windows, Linux and CLI. Selfh.st, SourceForge, AlternativeTo and
+- **GitHub hygiene first.** `Liso-Vault/liso`'s latest GitHub release is still `v1.0.0+42` (2022). Selfh.st, SourceForge, AlternativeTo and
   Wikidata read version and platform data from GitHub, so publish a `v2.1.0` release (even
-  source-only) and trim the description to shipping platforms before submitting there.
+  source-only) before submitting there.
 - Contact address on every form: `hello@lisovault.com`. Never a personal address.
 - awesome-selfhosted forbids AI-written entries; write that one yourself.
 
@@ -119,23 +118,43 @@ from 2022; submit only if framing Liso 2 as a new product is honest for this aud
 | Contact | `hello@lisovault.com` |
 
 ### Wikidata: https://www.wikidata.org/ (new item)
-Wikidata needs independent references for notability; without third-party coverage the item may be
-deleted. Create it only when at least one independent article or directory review exists.
-| Property | Value |
-|---|---|
-| Label (en) | `Liso` |
-| Description (en) | `open-source password manager` |
-| Also known as | `Liso Vault`, `Liso Password Manager` |
-| instance of (P31) | password manager (Q1144563), free software (Q341) |
-| developer (P178) | Stackwares (create or link) |
-| official website (P856) | `https://lisovault.com/` |
-| source code repository URL (P1324) | `https://github.com/Liso-Vault/liso` |
-| copyright license (P275) | GNU Affero General Public License, version 3.0 (Q27017232) |
-| programming language (P277) | Dart, TypeScript |
-| operating system (P306) | iOS, Android, macOS, web browser |
-| software version (P348) | `2.1.0` |
+Status 2026-12-04: the vault account (Vaultwarden item "Wikimedia / Wikidata account (Casama)")
+logs in, but creating an item hits an hCaptcha, so it has to be done in a browser. The account
+username is Casama-branded; Wikidata expects personal accounts, so consider a personal one.
+Disclose the conflict of interest in the edit summary (Wikimedia Terms of Use).
 
-Check the Q-ids in Wikidata before saving; they're from memory.
+Fastest route: sign in, open https://www.wikidata.org/wiki/Special:NewItem, create the item with
+the label, description and aliases below, then add the statements. Or paste this into
+QuickStatements (https://quickstatements.toolforge.org/, needs an autoconfirmed account):
+
+```
+CREATE
+LAST|Len|"Liso"
+LAST|Den|"open-source zero-knowledge password manager and encrypted file vault"
+LAST|Aen|"Liso Vault"
+LAST|Aen|"Liso Password Manager"
+LAST|P31|Q1281199
+LAST|P31|Q506883
+LAST|P856|"https://lisovault.com/"
+LAST|P1324|"https://github.com/Liso-Vault/liso"|P8423|Q186055
+LAST|P275|Q27017232
+LAST|P275|Q13785927
+LAST|P277|Q406009
+LAST|P277|Q978185
+LAST|P306|Q48493
+LAST|P306|Q64350339
+LAST|P306|Q94
+LAST|P306|Q14116
+LAST|P400|Q6368
+LAST|P348|"2.1.0"
+LAST|P2078|"https://docs.lisovault.com/"
+```
+
+Q-ids checked against the Wikidata API on 2026-12-04: Q1281199 password manager, Q506883 free and
+open-source software, Q186055 Git, Q27017232 AGPL-3.0, Q13785927 Apache-2.0, Q406009 Dart,
+Q978185 TypeScript, Q48493 iOS, Q64350339 iPadOS, Q94 Android, Q14116 macOS, Q6368 web browser.
+No Stackwares item exists, so developer (P178) is left out. Notability still rests on official
+sources only; independent coverage, once it exists, makes the item much safer from deletion.
 
 ### Dev.to / Hashnode: article, not a listing
 Post the same article on both, with `canonical_url` set to a lisovault.com blog post so the sites
