@@ -5,8 +5,16 @@ import sharp from "sharp";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
-const output = path.join(root, "public/og");
-const cards = JSON.parse(await readFile(path.join(here, "cards.json"), "utf8"));
+// Usage: node generate.mjs [--cards <file.json>] [--out <dir>]
+// Defaults render this site's cards.json into public/og. A card may set
+// "file" (path relative to --out), "domain" (pill text) and "brand" (wordmark).
+const arg = (name) => {
+  const i = process.argv.indexOf(name);
+  return i > -1 ? process.argv[i + 1] : null;
+};
+const cardsFile = arg("--cards") ? path.resolve(arg("--cards")) : path.join(here, "cards.json");
+const output = arg("--out") ? path.resolve(arg("--out")) : path.join(root, "public/og");
+const cards = JSON.parse(await readFile(cardsFile, "utf8"));
 const icon = (await readFile(path.join(here, "assets/liso-icon.png"))).toString("base64");
 
 const C = {
@@ -94,13 +102,17 @@ function entropyMeter() {
 
 function render(card) {
   const x0 = 66;
+  const brand = card.brand || "Liso";
+  const domain = card.domain || "lisovault.com";
+  const domainW = Math.max(160, domain.length * 7.6 + 60);
+  const domainX = brand === "Liso" ? 216 : Math.round(120 + brand.length * 14.6 + 26);
   let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="${C.bg}"/>
   <path d="M600 0v630" stroke="#17221c" stroke-width="1"/>
   <image href="data:image/png;base64,${icon}" x="64" y="54" width="44" height="44" preserveAspectRatio="xMidYMid meet"/>
-  ${text(120, 85, "Liso", 27, C.white, `${sans} font-weight="650" letter-spacing="-.5"`)}
-  <rect x="216" y="59" width="160" height="32" rx="16" fill="#101813" stroke="${C.stroke}"/>
-  ${text(296, 79.5, "lisovault.com", 12, C.muted, `text-anchor="middle" ${mono} letter-spacing=".25"`)}
+  ${text(120, 85, brand, 27, C.white, `${sans} font-weight="650" letter-spacing="-.5"`)}
+  <rect x="${domainX}" y="59" width="${domainW}" height="32" rx="16" fill="#101813" stroke="${C.stroke}"/>
+  ${text(domainX + domainW / 2, 79.5, domain, 12, C.muted, `text-anchor="middle" ${mono} letter-spacing=".25"`)}
   ${text(x0, 167, card.eyebrow, 13.5, C.green, `${mono} font-weight="600" letter-spacing=".3"`)}
   ${text(x0, 220, card.lines[0], 42, C.white, `${sans} font-weight="620" letter-spacing="-1.1"`)}
   ${text(x0, 267, card.lines[1], 42, C.green, `${sans} font-weight="620" letter-spacing="-1.1"`)}
@@ -131,10 +143,11 @@ function render(card) {
 
 await mkdir(output, { recursive: true });
 for (const card of cards) {
-  const destination = path.join(output, `${card.key}.png`);
+  const destination = path.join(output, card.file || `${card.key}.png`);
+  await mkdir(path.dirname(destination), { recursive: true });
   await sharp(Buffer.from(render(card)))
     .png({ compressionLevel: 9, adaptiveFiltering: true, palette: true, quality: 96 })
     .toFile(destination);
-  console.log(`${card.key}.png`);
+  console.log(path.relative(output, destination));
 }
-console.log(`Rendered ${cards.length} cards to public/og/`);
+console.log(`Rendered ${cards.length} cards to ${output}`);
