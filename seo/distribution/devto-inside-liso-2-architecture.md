@@ -4,7 +4,7 @@ published: true
 description: "Technical deep dive into Liso 2's rewrite: XChaCha20-Poly1305 & Argon2id cross-platform test vectors, Cloudflare Durable Objects sync, 64 KiB chunked files, and liso mcp."
 tags: cryptography, cloudflare, opensource, security
 canonical_url: https://lisovault.com/blog/inside-liso-2-architecture-libsodium-cloudflare-mcp
-cover_image: https://lisovault.com/opengraph.jpg
+cover_image: https://lisovault.com/og/blog-inside-liso-2-architecture-libsodium-cloudflare-mcp.png
 ---
 
 *Originally published at [lisovault.com/blog/inside-liso-2-architecture-libsodium-cloudflare-mcp](https://lisovault.com/blog/inside-liso-2-architecture-libsodium-cloudflare-mcp).*

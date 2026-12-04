@@ -2,6 +2,7 @@ import Head from "next/head";
 import { SITE } from "../lib/siteConfig";
 import { DATE_PUBLISHED, LAST_UPDATED } from "../lib/seoData.mjs";
 import { buildPageGraph, canonicalUrl } from "../lib/schema";
+import { ogImagePath } from "../lib/ogImages.mjs";
 
 export default function SeoHead({
   title = "Liso — Zero-Knowledge Password Manager & Encrypted Vault",
@@ -19,10 +20,11 @@ export default function SeoHead({
   faqs = null,
   howTo = null,
   noindex = false,
+  ogImageAlt = null,
 }) {
   const canonical = canonicalUrl(path);
-  const ogImage = `${SITE.url}/opengraph.jpg`;
-  const ogImageAlt = "Liso — Open-source zero-knowledge password manager and encrypted file vault";
+  const ogImage = `${SITE.url}${ogImagePath(path)}`;
+  const imageAlt = ogImageAlt || title;
 
   const graph = noindex
     ? null
@@ -73,7 +75,8 @@ export default function SeoHead({
       <meta property="og:image" content={ogImage} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content={ogImageAlt} />
+      <meta property="og:image:type" content="image/png" />
+      <meta property="og:image:alt" content={imageAlt} />
 
       {ogType === "article" && (
         <>
@@ -87,7 +90,7 @@ export default function SeoHead({
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImage} />
-      <meta name="twitter:image:alt" content={ogImageAlt} />
+      <meta name="twitter:image:alt" content={imageAlt} />
 
       {graph && (
         <script

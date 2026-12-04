@@ -4,7 +4,7 @@ published: true
 description: "Plaintext .env files leak to AI IDE indexes, logs, and prompt injection. Replace them with scoped la1 tokens, biometric approvals, and run_with_secrets via liso mcp."
 tags: security, mcp, ai, opensource
 canonical_url: https://lisovault.com/blog/stop-putting-api-keys-in-env-files-for-ai-agents
-cover_image: https://lisovault.com/opengraph.jpg
+cover_image: https://lisovault.com/og/blog-stop-putting-api-keys-in-env-files-for-ai-agents.png
 ---
 
 *Originally published at [lisovault.com/blog/stop-putting-api-keys-in-env-files-for-ai-agents](https://lisovault.com/blog/stop-putting-api-keys-in-env-files-for-ai-agents).*
