@@ -5,7 +5,7 @@ Written 2026-12-02 against commit b331881. [TBD] items need the owner or counsel
 
 # Liso Terms of Service
 
-**DRAFT — pending legal review.** Effective date: [TBD]. Last updated: 2026-12-02.
+**DRAFT — pending legal review.** Effective date: [TBD]. Last updated: 2026-12-04.
 
 These terms apply between you and Stackwares ("we", "us") [TBD: legal entity, address] when you
 use the Liso apps, browser extension, `liso` command-line tool, and the hosted sync service
@@ -47,6 +47,12 @@ final limits]. A lifetime plan is for the life of the Liso Cloud service, with t
   Refunds are handled by the seller of record (Apple, Google or Dodo) under their policies and
   applicable law.
 - Deleting your Liso account does not cancel a store subscription.
+- **Gift codes.** We may give out codes that unlock a Liso Cloud plan without payment, for a
+  stated period or for the life of the service. A gift code has no cash value; it can't be sold,
+  transferred or exchanged, can be redeemed once per account, and must be redeemed by the date
+  given with it. A gifted plan does not renew and ends on its stated date. We may switch off a code
+  shared beyond the people it was meant for, and revoke a gifted plan obtained through abuse,
+  fraud or automated means. Gifted lifetime plans follow the lifetime terms above.
 - We may change plans or prices with notice; changes apply from your next billing period.
 - We aim to keep Liso Cloud available but do not guarantee uninterrupted service. Keep your own
   encrypted backups (Settings → Export Vault).

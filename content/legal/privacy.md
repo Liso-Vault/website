@@ -107,6 +107,11 @@ RevenueCat's current documentation.]
 - We keep plan records (account ID, store or Dodo reference, product ID, status, dates) and
   billing event records to provide your plan, prevent duplicate processing and meet accounting
   obligations.
+- **Gift codes:** when you redeem a gift code we store your account ID, which code you used (we
+  keep only a one-way hash of each code, never the code) and the dates of the gifted plan. To
+  stop code guessing we keep a keyed one-way hash of the IP address with daily counts of
+  redemptions and failed attempts; the key changes every day and the counts are deleted after 7
+  days. The gift record is deleted with your account.
 - Billing code is only active in official builds when you choose Liso Cloud. Self-hosted,
   This Device Only and self-built apps never contact RevenueCat or Dodo. [UNVERIFIED: confirm
 the RevenueCat SDK, which is compiled into every build, makes no network calls until

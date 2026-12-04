@@ -44,3 +44,7 @@ next-env.d.ts
 
 # film encodes (scripts/film-publish.mjs)
 /.cache/
+
+# wrangler local vars
+.dev.vars*
+/.wrangler/

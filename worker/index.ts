@@ -10,6 +10,7 @@
  *   before anything ever reaches the model.
  */
 import { SUPPORT_SECTIONS, type SupportDocSection } from "./knowledge.generated";
+import { handleGiftRequest } from "./gift.ts";
 
 interface WorkersAiBinding {
   run(
@@ -29,6 +30,8 @@ interface Env {
   ASSETS?: { fetch(request: Request): Promise<Response> };
   AI?: WorkersAiBinding;
   SUPPORT_MODEL?: string;
+  /** Liso Cloud API origin for the gift code preview (`/g/<code>`). */
+  GIFT_API_BASE?: string;
 }
 
 interface ChatMessage {
@@ -439,6 +442,11 @@ export default {
         return jsonResponse({ error: "Method not allowed" }, 405);
       }
       return handleChat(request, env);
+    }
+
+    // Gift code landing page (lisovault.com/g/<code>); never served from static assets.
+    if (url.pathname.startsWith("/g/")) {
+      return handleGiftRequest(request, env);
     }
 
     if (url.pathname.startsWith("/api/")) {
