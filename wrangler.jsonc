@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "liso-website",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-02",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "SUPPORT_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  },
+  "routes": [
+    { "pattern": "lisovault.com", "custom_domain": true },
+    { "pattern": "www.lisovault.com", "custom_domain": true }
+  ]
+}

@@ -3,6 +3,7 @@ import Layout from "../components/Layout";
 import SeoHead from "../components/SeoHead";
 import PageBreadcrumb from "../components/PageBreadcrumb";
 import FaqSection from "../components/FaqSection";
+import SupportChat from "../components/SupportChat";
 import { SITE } from "../lib/siteConfig";
 import { LAST_UPDATED, SUPPORT_FAQS } from "../lib/seoData.mjs";
 import { getGithubStats } from "../lib/githubStats";
@@ -85,6 +86,11 @@ export default function SupportPage({ githubStats }) {
             Because Liso contains zero analytics or crash-reporting SDKs and never asks for an email address, support starts with clear documentation, local diagnostic checks (<code className="font-mono">liso mcp doctor</code> and local diagnostic exports), and direct human contact channels below.
           </p>
         </header>
+
+        {/* Inline AI Support Chat */}
+        <section className="mt-10 max-w-3xl" aria-label="Ask Liso Help">
+          <SupportChat inline />
+        </section>
 
         {/* Contact Channels */}
         <section className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5">

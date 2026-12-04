@@ -4,6 +4,7 @@ import { useTheme } from "next-themes";
 import { SITE } from "../lib/siteConfig";
 import { formatStarCount } from "../lib/githubStats";
 import { trackOutboundConversion } from "../lib/analytics";
+import SupportLauncher from "./SupportLauncher";
 
 const NAV_LINKS = [
   { label: "Features", href: "/#features" },
@@ -297,6 +298,7 @@ export default function Layout({ children, githubStats }) {
           </div>
         </div>
       </footer>
+      <SupportLauncher />
     </div>
   );
 }
