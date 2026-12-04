@@ -1,6 +1,6 @@
 # Liso
 
-> Open-source, zero-knowledge password manager and encrypted file vault (XChaCha20-Poly1305 & Argon2id) with no email sign-in, zero tracking, CLI & MCP, and free self-hosting.
+> Open-source, zero-knowledge password manager and encrypted file vault (XChaCha20-Poly1305, Argon2id, and post-quantum X-Wing + ML-DSA-65) with no email sign-in, zero tracking, CLI & MCP, and free self-hosting.
 
 ## Product & Docs
 
@@ -40,7 +40,8 @@
 ## Open Source & Specifications
 
 - [GitHub Repository (Liso-Vault/liso)](https://github.com/Liso-Vault/liso): Public source code for Flutter apps, MV3 browser extension, Cloudflare sync server (AGPL-3.0-only), and crypto spec, SDKs, CLI/MCP, packs, and self-host scripts (Apache-2.0).
-- [Vault v2 Cryptography Specification (SPEC.md)](https://github.com/Liso-Vault/liso/blob/main/packages/crypto-spec/SPEC.md): Byte-level normative spec for key hierarchy, XChaCha20-Poly1305 AEAD, 64 KiB file chunks, Ed25519 enrollment, and shared test vectors.
+- [Vault v2 Cryptography Specification (SPEC.md)](https://github.com/Liso-Vault/liso/blob/main/packages/crypto-spec/SPEC.md): Byte-level normative spec for key hierarchy, XChaCha20-Poly1305 AEAD, 64 KiB file chunks, X-Wing (X25519 + ML-KEM-768) sealed boxes, hybrid Ed25519 + ML-DSA-65 device enrollment, and shared test vectors.
+- [Documentation (docs.lisovault.com)](https://docs.lisovault.com/): Getting started, security & cryptography, migration, CLI & MCP, content packs, and self-hosting guides; has its own [llms.txt](https://docs.lisovault.com/llms.txt) and per-page Markdown mirrors.
 - [Web App (app.lisovault.com)](https://app.lisovault.com/): Live client-side encrypted Liso 2 web vault (Flutter Web + libsodium WASM + OPFS SQLite).
 
 ## Legal & Policy
@@ -53,7 +54,7 @@
 
 - Maker: Stackwares (open-source product: Liso 2)
 - License: AGPL-3.0-only (Flutter apps, browser extension, sync server); Apache-2.0 (crypto spec, SDKs, CLI & MCP server, packs, self-host scripts)
-- Cryptography: XChaCha20-Poly1305-IETF, Argon2id (64 MiB default), BIP-39 (12/24 words), HKDF-SHA256, Ed25519, X25519 sealed boxes via libsodium
+- Cryptography (liso-crypto-v2 v2.2, post-quantum): XChaCha20-Poly1305-IETF, Argon2id (64 MiB default), 24-word BIP-39 recovery phrases (12-word accepted on recovery), HKDF-SHA256, X-Wing (X25519 + ML-KEM-768) sealed boxes, hybrid Ed25519 + ML-DSA-65 signatures, TLS X25519MLKEM768
 - Privacy: Zero email/username required; zero ads, analytics, crash-reporting, or attribution SDKs in any client; 34 languages
 - Liso Cloud Pricing (USD): Free ($0 forever), Premium ($2.99/mo or $19.99/yr), Lifetime ($99 once, 5 GiB, 50 vaults), Liso Families ($3.99/mo or $39.99/yr for up to 6 accounts, 10 GiB each); 14-day individual Premium trial, no card needed
 - Self-Hosted & Device-Only Pricing: $0 forever with every feature unlocked (no paywalls, fits Cloudflare Workers Free tier)
