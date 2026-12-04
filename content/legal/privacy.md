@@ -8,7 +8,7 @@ Open questions for counsel are collected at the end.
 
 # Liso Privacy Policy
 
-**DRAFT — pending legal review.** Effective date: [TBD]. Last updated: 2026-12-03.
+**DRAFT — pending legal review.** Effective date: [TBD]. Last updated: 2026-12-04.
 
 Liso is an end-to-end encrypted password manager and file vault made by Stackwares
 ("we", "us") [TBD: legal entity name, form, registered address]. This policy explains what
@@ -67,6 +67,14 @@ To sync and secure your account, the server necessarily sees:
   or your device reported**, when it was added, when it was last seen, and whether it was revoked.
 - Daily usage totals per account (bytes written, file bytes, number of changes) for quotas.
 - Hashes of invite and setup codes.
+- **Operator alerts:** the Liso Cloud operator receives internal alerts about account and billing
+  events (for example a new account, a purchase, a refund or an account deletion), built only
+  from the metadata in this section and §3.4. No new data is collected for them. An alert record
+  holds at most the random account ID, the plan, product and price, is kept for 30 days, and loses
+  the account ID when the account is deleted. Push notifications of these alerts to the
+  operator's own phones (through Google Firebase Cloud Messaging and Apple Push Notification
+  service) contain no account ID or other identifier of you. Device names and device network
+  data are never part of them.
 
 ### 3.3 Network information
 
